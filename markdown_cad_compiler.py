@@ -134,6 +134,19 @@ class RadiantZone:
         self.length_str = length_str.strip()
 
 
+class OpeningData:
+    def __init__(self, op_id: str, op_type: str, desc: str,
+                 x1: float, y1: float, x2: float, y2: float, spec: str = ""):
+        self.op_id = op_id.strip()
+        self.op_type = op_type.strip().upper()
+        self.desc = desc.strip()
+        self.x1 = x1
+        self.y1 = y1
+        self.x2 = x2
+        self.y2 = y2
+        self.spec = spec.strip()
+
+
 # ==============================================================================
 # 2. PARSER ESTRICTO DE MARKDOWN ARQUITECTÓNICO (MULTI-CAPA)
 # ==============================================================================
@@ -161,6 +174,7 @@ class FloorTopology:
         self.aero_runs: List[PolylineRun] = []
         self.radiant_nodes: List[PointNode] = []
         self.radiant_zones: List[RadiantZone] = []
+        self.openings: List[OpeningData] = []
         self._parse()
 
     @staticmethod
@@ -168,6 +182,8 @@ class FloorTopology:
         return cell.replace("**", "").replace("`", "").strip()
 
     def _detect_section(self, heading_lower: str) -> Optional[str]:
+        if "layer-carpinterias" in heading_lower or "carpinter" in heading_lower or "puertas" in heading_lower:
+            return "carpinterias"
         if "layer-cotas" in heading_lower or ("cotas" in heading_lower and ("interior" in heading_lower or "perimetral" in heading_lower)):
             return "cotas"
         if "layer-electricidad" in heading_lower or "electricidad" in heading_lower:
@@ -332,6 +348,17 @@ class FloorTopology:
                 spec = self._clean(cols[4]) if len(cols) > 4 else ""
                 label = self._clean(cols[5]) if len(cols) > 5 else node_id
                 self.radiant_nodes.append(PointNode(node_id, node_type, room_id, x, y, spec, label))
+
+        elif section == "carpinterias":
+            m = self.RANGE_RE.search(row_text)
+            if not m:
+                return
+            x1, y1, x2, y2 = map(float, m.groups())
+            op_id = self._clean(cols[0])
+            op_type = self._clean(cols[1]) if len(cols) > 1 else "VENTANA"
+            desc = self._clean(cols[2]) if len(cols) > 2 else ""
+            spec = self._clean(cols[4]) if len(cols) > 4 else ""
+            self.openings.append(OpeningData(op_id, op_type, desc, x1, y1, x2, y2, spec))
 
     @property
     def total_useful_area(self) -> float:
@@ -537,7 +564,72 @@ class MarkdownCadRenderer:
         out = ['<g id="muros-y-cerramientos">']
         for r in self.rooms:
             rx, ry, rw, rh = self.X(r.x1), self.Y(r.y1), self.L(r.width), self.L(r.height)
-            out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>')
+            out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="none" stroke="#94a3b8" stroke-width="1.6"/>')
+        out.append('</g>')
+        out.append(self._render_layer_carpinterias())
+        return "\n".join(out)
+
+    def _render_layer_carpinterias(self) -> str:
+        out = ['<g id="layer-carpinterias">']
+        for op in self.topo.openings:
+            x1p, y1p = self.X(op.x1), self.Y(op.y1)
+            x2p, y2p = self.X(op.x2), self.Y(op.y2)
+            mx, my = (x1p + x2p) / 2.0, (y1p + y2p) / 2.0
+            is_horiz = abs(y2p - y1p) <= abs(x2p - x1p)
+            length_px = math.hypot(x2p - x1p, y2p - y1p)
+            t = op.op_type
+
+            # 1. VANO_DIAFANO: borrar la línea de muro divisorio para indicar espacio 100% abierto
+            if t == "VANO_DIAFANO":
+                out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="#0b1324" stroke-width="4.2"/>')
+                out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>')
+                continue
+
+            # Romper muro base donde va la carpintería
+            out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="#070b14" stroke-width="3.6"/>')
+
+            if t in ("PUERTA_BATIENTE", "PUERTA_PIVOTANTE"):
+                col = "#34d399" if t == "PUERTA_BATIENTE" else "#fbbf24"
+                # Determinar sentido de abatimiento desde spec (+X, -X, +Y, -Y)
+                spec_u = op.spec.upper()
+                if is_horiz:
+                    dy = -length_px if "(-Y)" in spec_u else length_px
+                    # Hoja abierta desde (x1p, y1p) hacia (x1p, y1p + dy)
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x1p:.1f}" y2="{y1p + dy:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                    sweep = 1 if dy > 0 else 0
+                    out.append(f'<path d="M {x2p:.1f},{y2p:.1f} A {length_px:.1f},{length_px:.1f} 0 0,{sweep} {x1p:.1f},{y1p + dy:.1f}" fill="none" stroke="{col}" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>')
+                else:
+                    dx = -length_px if "(-X)" in spec_u else length_px
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x1p + dx:.1f}" y2="{y1p:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                    sweep = 0 if dx > 0 else 1
+                    out.append(f'<path d="M {x2p:.1f},{y2p:.1f} A {length_px:.1f},{length_px:.1f} 0 0,{sweep} {x1p + dx:.1f},{y1p:.1f}" fill="none" stroke="{col}" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>')
+                out.append(f'<text x="{mx:.1f}" y="{my - 3:.1f}" fill="{col}" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">{esc(op.op_id)}</text>')
+
+            elif t in ("PUERTA_CORREDERA", "PUERTA_GARAJE"):
+                col = "#2dd4bf" if t == "PUERTA_CORREDERA" else "#fb923c"
+                off = 2.0
+                if is_horiz:
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p - off:.1f}" x2="{mx + 4:.1f}" y2="{y1p - off:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                    out.append(f'<line x1="{mx - 4:.1f}" y1="{y1p + off:.1f}" x2="{x2p:.1f}" y2="{y1p + off:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                else:
+                    out.append(f'<line x1="{x1p - off:.1f}" y1="{y1p:.1f}" x2="{x1p - off:.1f}" y2="{my + 4:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                    out.append(f'<line x1="{x1p + off:.1f}" y1="{my - 4:.1f}" x2="{x1p + off:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                out.append(f'<text x="{mx:.1f}" y="{my - 4:.1f}" fill="{col}" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">{esc(op.op_id)}</text>')
+
+            else:
+                # VENTANA, VENTANAL_CORREDERA, VENTANA_PASAPLATOS
+                col = "#fbbf24" if "PASAPLATOS" in t else "#38bdf8"
+                off = 2.2
+                if is_horiz:
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p - off:.1f}" x2="{x2p:.1f}" y2="{y2p - off:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p + off:.1f}" x2="{x2p:.1f}" y2="{y2p + off:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="0.7" opacity="0.7"/>')
+                else:
+                    out.append(f'<line x1="{x1p - off:.1f}" y1="{y1p:.1f}" x2="{x2p - off:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p + off:.1f}" y1="{y1p:.1f}" x2="{x2p + off:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="0.7" opacity="0.7"/>')
+                out.append(f'<text x="{mx:.1f}" y="{my - 4.5:.1f}" fill="{col}" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">{esc(op.op_id)}</text>')
+
         out.append('</g>')
         return "\n".join(out)
 
@@ -1026,6 +1118,7 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
     layers_cfg = [
         ("00_EJES", 8, "DASHDOT", 13),
         ("01_MUROS", 7, "CONTINUOUS", 35),
+        ("01B_CARPINTERIAS", 4, "CONTINUOUS", 25),
         ("02_ESTANCIAS_TEXTOS", 4, "CONTINUOUS", 18),
         ("03_COTAS", 140, "CONTINUOUS", 18),
         ("04_ELECTRICIDAD", 2, "CONTINUOUS", 25),
@@ -1095,6 +1188,45 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
         add_text(r.room_id, cx_r, cy_r + 0.24, 0.16, "02_ESTANCIAS_TEXTOS", color=4)
         add_text(r.name[:26], cx_r, cy_r, 0.14, "02_ESTANCIAS_TEXTOS", color=7)
         add_text(f"{r.area_m2:.2f} m2", cx_r, cy_r - 0.22, 0.13, "02_ESTANCIAS_TEXTOS", color=3)
+
+    # 1B. Carpinterías (puertas, correderas, ventanas y pasos diáfanos)
+    for op in topo.openings:
+        x1d, y1d = op.x1, cy(op.y1)
+        x2d, y2d = op.x2, cy(op.y2)
+        is_horiz = abs(y2d - y1d) <= abs(x2d - x1d)
+        L_op = math.hypot(x2d - x1d, y2d - y1d)
+        mx_d, my_d = (x1d + x2d) / 2.0, (y1d + y2d) / 2.0
+        t = op.op_type
+
+        if t == "VANO_DIAFANO":
+            msp.add_line((x1d, y1d), (x2d, y2d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": 8, "linetype": "DASHED"})
+            continue
+
+        if t in ("PUERTA_BATIENTE", "PUERTA_PIVOTANTE"):
+            col = 3 if t == "PUERTA_BATIENTE" else 2
+            spec_u = op.spec.upper()
+            if is_horiz:
+                # En CAD Y crece hacia arriba: (+Y en MD = Sur = -Y en CAD)
+                dy_cad = L_op if "(-Y)" in spec_u else -L_op
+                msp.add_line((x1d, y1d), (x1d, y1d + dy_cad), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                sa, ea = (0.0, 90.0) if dy_cad > 0 else (270.0, 360.0)
+                msp.add_arc((x1d, y1d), L_op, sa, ea, dxfattribs={"layer": "01B_CARPINTERIAS", "color": col, "linetype": "DASHED"})
+            else:
+                dx_cad = -L_op if "(-X)" in spec_u else L_op
+                msp.add_line((x1d, y1d), (x1d + dx_cad, y1d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                sa, ea = (180.0, 270.0) if dx_cad < 0 else (270.0, 360.0)
+                msp.add_arc((x1d, y1d), L_op, sa, ea, dxfattribs={"layer": "01B_CARPINTERIAS", "color": col, "linetype": "DASHED"})
+            add_text(op.op_id, mx_d, my_d + 0.14, 0.11, "01B_CARPINTERIAS", color=col)
+        else:
+            col = 2 if "PASAPLATOS" in t else (30 if "GARAJE" in t else 4)
+            off = 0.06
+            if is_horiz:
+                msp.add_line((x1d, y1d - off), (x2d, y2d - off), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                msp.add_line((x1d, y1d + off), (x2d, y2d + off), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+            else:
+                msp.add_line((x1d - off, y1d), (x2d - off, y2d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                msp.add_line((x1d + off, y1d), (x2d + off, y2d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+            add_text(op.op_id, mx_d, my_d + 0.14, 0.11, "01B_CARPINTERIAS", color=col)
 
     # 2. Capa Cotas (03_COTAS)
     for d in topo.dimensions:

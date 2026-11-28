@@ -150,3 +150,29 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
 | **SR-PA-07** | PA-18 | `(8.45, 17.20) -> (12.40, 20.35)` | 15 | `general` | 80 m |
 | **SR-PA-08** | PA-20 | `(12.80, 17.20) -> (16.80, 20.35)` | 15 | `general` | 82 m |
 | **SR-PA-09V** | PA-SUR | `(4.05, 20.45) -> (16.80, 21.25)` | 10 | `ventanal` | 98 m |
+
+---
+
+## 6. Carpinterías, Puertas, Ventanas y Pasos Diáfanos (`layer-carpinterias`)
+
+| ID | Tipo | Tramo / Ubicación | Coordenadas (X1, Y1) a (X2, Y2) | Apertura / Especificación |
+| :--- | :--- | :--- | :--- | :--- |
+| **VD-P1** | `VANO_DIAFANO` | Pasillo Seguro PA-09 ↔ Galería Estudio PA-16 | `(7.50, 12.50) -> (8.65, 12.50)` | Paso abierto sin puerta hacia Baño Hijos |
+| **VD-P2** | `VANO_DIAFANO` | Galería Paso Sur Claustro PA-07B ↔ PA-16 | `(10.00, 12.50) -> (13.20, 12.50)` | Galería abierta con cristalera al claustro |
+| **P-11** | `PUERTA_BATIENTE` | Pasillo Seguro PA-09 -> Baño Hijos PA-19 | `(6.15, 11.30) -> (6.15, 12.15)` | Batiente fonoaislante 0,85 m (-X) |
+| **P-12** | `PUERTA_BATIENTE` | Galería PA-16 -> Dormitorio 4 PA-25 | `(7.50, 12.80) -> (7.50, 13.70)` | Batiente acústica 0,90 m (-X) |
+| **P-13** | `PUERTA_BATIENTE` | Galería PA-16 -> Dormitorio Niña PA-17 | `(7.55, 17.00) -> (8.20, 17.00)` | Batiente acústica 0,85 m (+Y) |
+| **P-14** | `PUERTA_BATIENTE` | Galería PA-16 -> Dormitorio Niño PA-18 | `(9.60, 17.00) -> (10.45, 17.00)` | Batiente acústica 0,85 m (+Y) |
+| **P-15** | `PUERTA_BATIENTE` | Galería PA-16 -> Master Suite PA-20 | `(12.65, 17.00) -> (13.15, 17.00)` | Acceso noble Suite 0,90 m (+Y) |
+| **P-16** | `PUERTA_CORREDERA` | Master Suite PA-20 -> Vestidor PA-21 | `(14.50, 17.00) -> (15.50, 17.00)` | Corredera embutida 1,00 m |
+| **P-17** | `PUERTA_CORREDERA` | Vestidor PA-21 -> Baño Suite PA-22 | `(14.50, 12.50) -> (15.50, 12.50)` | Corredera vidrio/roble 1,00 m |
+| **C-11** | `VENTANA` | Ventana Oeste Baño Hijos PA-19 | `(3.85, 9.80) -> (3.85, 11.00)` | Oscilobatiente translúcida 1,20 m |
+| **C-12** | `VENTANAL_CORREDERA` | Gran Mirador Poniente Dorm. 4 PA-25 | `(3.85, 13.30) -> (3.85, 16.30)` | Mirador panorámico atardecer 3,00 m |
+| **C-13** | `VENTANA` | Ventana Oeste Dormitorio Niña PA-17 | `(3.85, 18.20) -> (3.85, 19.80)` | Ventana tarde 1,60 m |
+| **C-14** | `VENTANAL_CORREDERA` | Ventanal Sur Dormitorio Niña PA-17 | `(4.65, 21.45) -> (7.45, 21.45)` | Suelo a techo 2,80 m |
+| **C-15** | `VENTANAL_CORREDERA` | Ventanal Sur Dormitorio Niño PA-18 | `(9.00, 21.45) -> (11.80, 21.45)` | Suelo a techo 2,80 m |
+| **C-16** | `VENTANAL_CORREDERA` | Ventanal Sur Master Suite PA-20 | `(13.40, 21.45) -> (16.20, 21.45)` | Suelo a techo 2,80 m |
+| **C-17** | `VENTANA` | Ventana Este Vestidor PA-21 | `(17.00, 13.80) -> (17.00, 15.60)` | Ventana natural vestidor 1,80 m |
+| **C-18** | `VENTANA` | Ventana Este Baño Suite PA-22 | `(17.00, 9.60) -> (17.00, 11.20)` | Ventana baño suite 1,60 m |
+| **C-19** | `VENTANAL_CORREDERA` | Cristalera Galería Sur Claustro PA-07B | `(10.10, 11.70) -> (13.10, 11.70)` | Cristalera panorámica al arce 3,00 m |
+

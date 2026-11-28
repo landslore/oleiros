@@ -148,3 +148,31 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 | **SR-PB-07** | PB-11 | `(10.05, 12.70) -> (13.40, 17.25)` | 15 | `general` | 82 m |
 | **SR-PB-08** | PB-16 | `(13.80, 12.70) -> (16.80, 17.25)` | 15 | `general` | 76 m |
 | **SR-PB-09V** | PB-SUR | `(4.05, 17.35) -> (16.80, 18.30)` | 10 | `ventanal` | 98 m |
+
+---
+
+## 6. Carpinterías, Puertas, Ventanas y Pasos Diáfanos (`layer-carpinterias`)
+
+| ID | Tipo | Tramo / Ubicación | Coordenadas (X1, Y1) a (X2, Y2) | Apertura / Especificación |
+| :--- | :--- | :--- | :--- | :--- |
+| **VD-01** | `VANO_DIAFANO` | Salón PB-10 ↔ Comedor PB-11 (Sin muro) | `(9.85, 12.50) -> (9.85, 18.45)` | Espacio 100% diáfano sin tabique |
+| **VD-02** | `VANO_DIAFANO` | Comedor PB-11 ↔ Barra Bar PB-16 (Sin muro) | `(13.60, 12.50) -> (13.60, 18.45)` | Espacio 100% diáfano sin tabique |
+| **VD-03** | `VANO_DIAFANO` | Cocina PB-08 ↔ Barra Bar PB-16 (Sin muro) | `(13.60, 12.50) -> (17.00, 12.50)` | Conexión abierta cocina y barra |
+| **VD-04** | `VANO_DIAFANO` | Galería PB-09 ↔ Salón PB-10 (Sin muro) | `(6.15, 12.50) -> (8.65, 12.50)` | Transición diáfana hacia zona día |
+| **VD-05** | `VANO_DIAFANO` | Hall PB-04 ↔ Galería PB-09 (Sin muro) | `(7.50, 8.50) -> (8.65, 8.50)` | Paso abierto Hall → Galería |
+| **VD-06** | `VANO_DIAFANO` | Paso Sur Claustro PB-07B ↔ Comedor PB-11 | `(10.00, 12.50) -> (13.20, 12.50)` | Paso abierto galería sur claustro |
+| **P-01** | `PUERTA_PIVOTANTE` | Acceso Principal Porche Norte -> Hall | `(8.80, 5.00) -> (10.20, 5.00)` | Pivotante Iroko 1,40 m (+Y) |
+| **P-02** | `PUERTA_BATIENTE` | Hall/Galería -> Despacho PB-05 | `(7.50, 7.30) -> (7.50, 8.20)` | Batiente acústica 0,90 m (-X) |
+| **P-03** | `PUERTA_BATIENTE` | Galería PB-09 -> Baño Completo PB-06 | `(6.15, 11.30) -> (6.15, 12.15)` | Batiente enrasada 0,85 m (-X) |
+| **P-04** | `PUERTA_CORREDERA` | Cocina PB-08 -> Despensa PB-08B | `(14.50, 7.50) -> (15.50, 7.50)` | Corredera embutida 1,00 m |
+| **P-05** | `PUERTA_CORREDERA` | Hall PB-04 -> Cocina PB-08 | `(13.20, 7.55) -> (13.20, 8.45)` | Corredera acristalada 0,90 m |
+| **C-01** | `VENTANA` | Ventana Norte Despacho PB-05 | `(4.50, 5.00) -> (6.80, 5.00)` | Ventana Cortizo COR 80 2,30 m |
+| **C-02** | `VENTANA` | Ventana Oeste Baño PB-06 (Translúcida) | `(3.85, 9.60) -> (3.85, 10.80)` | Oscilobatiente mate 1,20 m |
+| **C-03** | `VENTANA` | Ventana Horizontal Este Cocina PB-08 | `(17.00, 8.40) -> (17.00, 11.40)` | Ventana corrida sobre encimera 3,00 m |
+| **C-04** | `VENTANAL_CORREDERA` | Cristalera Norte Claustro (Hall → Patio) | `(10.10, 8.50) -> (13.10, 8.50)` | Fijo/corredera suelo a techo 3,00 m |
+| **C-05** | `VENTANAL_CORREDERA` | Cristalera Este Claustro (Cocina → Patio) | `(13.20, 8.60) -> (13.20, 11.60)` | Corredera cota cero 3,00 m |
+| **C-06** | `VENTANAL_CORREDERA` | Cristalera Oeste Claustro (Escalera → Patio) | `(10.00, 8.60) -> (10.00, 11.60)` | Cristalera fija panorámica 3,00 m |
+| **C-07** | `VENTANAL_CORREDERA` | Gran Corredera Sur Salón PB-10 → Porche | `(4.40, 18.45) -> (9.50, 18.45)` | Cortizo Cor Vision Plus 5,10 m |
+| **C-08** | `VENTANAL_CORREDERA` | Corredera Sur Comedor PB-11 → Porche | `(10.10, 18.45) -> (13.30, 18.45)` | Cortizo Cor Vision Plus 3,20 m |
+| **C-09** | `VENTANA_PASAPLATOS` | Ventana Barra Bar PB-16 → Porche/Churrasqueira | `(14.00, 18.45) -> (16.60, 18.45)` | Guillotina / plegable barra In-Out 2,60 m |
+

@@ -107,3 +107,17 @@ Este documento actúa como el **Master Plan Semántico de Planta Sótano (-2,80 
 | **SR-S-01** | S-13B | `(6.35, 8.70) -> (8.45, 12.30)` | 15 | `general` | 52 m |
 | **SR-S-02A** | S-19B | `(10.20, 12.70) -> (12.50, 18.25)` | 15 | `general` | 78 m |
 | **SR-S-02B** | S-19B | `(12.60, 12.70) -> (14.80, 18.25)` | 15 | `general` | 76 m |
+
+---
+
+## 6. Carpinterías, Puertas y Pasos (`layer-carpinterias`)
+
+| ID | Tipo | Tramo / Ubicación | Coordenadas (X1, Y1) a (X2, Y2) | Apertura / Especificación |
+| :--- | :--- | :--- | :--- | :--- |
+| **P-S01** | `PUERTA_GARAJE` | Acceso Vehículos Garaje (Oeste) | `(3.85, 13.00) -> (3.85, 17.80)` | Portón seccional motorizado aislado 4,80 m |
+| **P-S02** | `PUERTA_BATIENTE` | Sala Técnica S-13 -> Lavandería S-13B | `(6.15, 11.40) -> (6.15, 12.25)` | Cortafuegos EI2-30 0,85 m (+X) |
+| **P-S03** | `PUERTA_BATIENTE` | Garaje S-01 -> Escalera S-12 (Vestíbulo) | `(8.80, 12.50) -> (9.70, 12.50)` | Cortafuegos EI2-60 estanca 0,90 m (-Y) |
+| **P-S04** | `PUERTA_BATIENTE` | Lavandería S-13B -> Escalera S-12 | `(8.65, 11.40) -> (8.65, 12.25)` | Batiente 0,85 m (+X) |
+| **P-S05** | `PUERTA_BATIENTE` | Escalera/Garaje -> Sala Cine S-19B | `(10.00, 12.70) -> (10.00, 13.60)` | Acústica Rw ≥ 55 dB 0,90 m (+X) |
+| **P-S06** | `PUERTA_BATIENTE` | Sala Cine -> Trastero / Bodega S-14 | `(15.00, 12.80) -> (15.00, 13.65)` | Batiente 0,85 m (+X) |
+
