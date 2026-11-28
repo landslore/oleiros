@@ -1,36 +1,33 @@
-# Ficha de Estancia: [PA-16] Desembarco de Escalera y Galería Claustro
-## Planta Primera (+3,15 m) · Morfología en "U" Pura ~218 m² constr. (Opción B)
+# Ficha de Estancia: [PA-16] Desembarco de Escalera, Galería Distribuidora y Rincón Estudio
+## Planta Primera (+3,15 m) · Opción A (4 Dormitorios + Patio Claustro en "U")
 
 ---
 
 ## 1. Identificación y Superficies
 
 * **Código Espacial:** `PA-16`
-* **Denominación:** Distribuidor General, Desembarco de Escalera y Gran Galería Claustro.
-* **Superficie Útil:** `11,50 m²` (Galería recta continua de **1,80 m de ancho libre** × 9,20 m de longitud Este-Oeste + desembarco de escalera en Ala Oeste).
-* **Cota de Nivel Z:** `+3,15 m` (Pavimento terminado en tarima de roble europeo natural multicapa 14 mm con barniz mate al agua de alta resistencia).
-* **Altura Libre:** `2,65 m` a falso techo continuo con foso perimetral iluminado.
-* **Ubicación:** Franja horizontal de transición (`Y = 15.20..17.00 m`, `X = 7.80..17.00 m`) y desembarco en Ala Oeste (`X = 6.15..8.50 m`, `Y = 12.50..15.20 m`).
-* **Relación con el Patio Claustro:** Gran ventanal panorámico continuo `C-15` (4,80 m de longitud × 2,40 m de alto) que bordea la cara sur del Patio Claustro Central (`Y = 15.20 m`), proporcionando vistas ininterrumpidas de 180° sobre el patio ajardinado y el *Acer palmatum* a cielo abierto.
-* **Hueco de Doble Altura:** El arranque de la escalera volada (`Y = 8.50..12.50 m`, `X = 6.15..8.50 m`) permanece abierto en doble altura con barandilla de vidrio extraclaro securizado, permitiendo la entrada de luz cenital cruzada hacia el hall de PB.
+* **Denominación:** Distribuidor General, Galería Claustro Sur y Rincón de Estudio.
+* **Superficie Útil:** `25,65 m²` (`5,70 m × 4,50 m`).
+* **Cota de Nivel Z:** `+3,15 m` (Pavimento terminado en tarima de roble europeo natural multicapa 14 mm).
+* **Altura Libre:** `2,65 m` a falso techo continuo con foso perimetral iluminado y paso de conductos VMC Zehnder.
+* **Ubicación:** `(7.50, 12.50) -> (13.20, 17.00)` m, articulando todos los accesos de P1 frente a la cara sur del Patio Claustro (`PA-07`, `3,20 × 3,20 m`).
 
 ---
 
 ## 2. Red de Accesos 100% Independientes (Cero Cruces)
 
-Todos los accesos se articulan de forma directa, ordenada y sin interferencias desde la galería y el descansillo:
-
-* **Puerta P-11 (0,80 × 2,10 m, batiente fonoabsorbente):** Acceso directo e independiente al Baño Compartido de Hijos (`PA-19`) en pared Norte del descansillo.
-* **Puerta P-19B (0,90 × 2,10 m, corredera acústica Rw ≥ 50 dB):** Acceso noble a la Sala Multiusos Atardecer / Cine / Gaming (`PA-19B`) en pared Oeste.
-* **Puerta P-12 (0,82 × 2,10 m, batiente acústica):** Acceso directo e independiente al Dormitorio Niña (`PA-17`) en pared Sur.
-* **Puerta P-13 (0,82 × 2,10 m, batiente acústica):** Acceso directo e independiente al Dormitorio Niño (`PA-18`) en pared Sur.
-* **Puerta P-14 (0,90 × 2,10 m, batiente acústica):** Acceso noble independiente a la Master Suite Privada (`PA-20..PA-22`) en pared Este.
+* **Puerta P-11 (0,80 × 2,10 m):** Acceso directo al Baño Compartido Hijos (`PA-19`).
+* **Puerta P-19B (0,90 × 2,10 m, corredera acústica):** Acceso a Sala Multiusos Atardecer / Cine (`PA-19B`).
+* **Puerta P-25 (0,82 × 2,10 m):** Acceso al Dormitorio 4 / Invitados / Despacho P1 (`PA-25`).
+* **Puerta P-12 (0,82 × 2,10 m):** Acceso al Dormitorio Infantil Niña (`PA-17`).
+* **Puerta P-13 (0,82 × 2,10 m):** Acceso al Dormitorio Infantil Niño (`PA-18`).
+* **Puerta P-14 (0,90 × 2,10 m):** Acceso independiente a Master Suite (`PA-20`, `PA-21`, `PA-22`).
 
 ---
 
-## 3. Instalaciones, Iluminación y Ergonomía
+## 3. Instalaciones Técnicas (`layer-electricidad`, `layer-aerotermia`, `layer-suelo-radiante`)
 
-* **Circulación:** Ancho libre constante de **1,80 m** en todo el recorrido horizontal, eliminando pasillos angostos y creando un paseo arquitectónico luminoso con vistas directas a la vegetación del patio.
-* **Iluminación Natural:** Máxima captación de luz norte difusa a través de la cristalera `C-15` de 4,80 m y luz cenital desde el pozo de la escalera.
-* **Iluminación Artificial:** Foso perimetral continuo con tiras LED cálidas (2700K) ocultas en foso de sombra de falso techo y balizas rasantes nocturnas de cortesía a +20 cm del suelo con sensores crepusculares de presencia.
-* **Climatización:** Suelo radiante y refrescante continuo con regulación por termostato zonificado.
+* **Subcuadro Secundario P1 (`EL-SUB-P1` en `7.75, 12.85`):** Empotrado en pared Norte junto al desembarco de escalera, alimentado con derivación 3×10 mm² desde el CGMP de `PB-13`. Protege alumbrado `C1-P1`, fuerza `C2-P1` y baños `C5-P1`.
+* **Electricidad y Red RJ45:** Bloque de 4 tomas Schuko 16A (`EL-S24`) en rincón de estudio, punto de luz foso perimetral (`EL-L25`) y **Punto de Acceso Wi-Fi 7 PoE** (`EL-R22` / `AP-P1`) en techo central (`10.35, 13.70`).
+* **Climatización VMC Zehnder:** Falso techo registrable que aloja las líneas troncales *ComfoTube Ø90 mm* de impulsión hacia los 4 dormitorios Sur y retorno desde Vestidor/Baño Suite hacia el patinillo vertical (`5.95, 10.20`).
+* **Suelo Radiante (`SR-COL-P1` en `8.50, 12.85`):** **Colector P1 de acero inoxidable (9 vías)** empotrado con armario registrable en galería distribuidora. Circuito propio `SR-PA-04` con paso **15 cm** en área general.

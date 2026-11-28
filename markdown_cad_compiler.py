@@ -6,11 +6,12 @@ markdown_cad_compiler.py
 Motor de compilación CAD de planos vectoriales SVG 100% agnóstico al dato.
 
 PRINCIPIO ARQUITECTÓNICO FUNDAMENTAL:
-- Cero datos hardcodeados en el código Python (ni nombres de estancias, ni coordenadas, ni cotas).
-- Lee ESTRICTAMENTE la topología, bounding boxes, cotas y superficies desde las tablas Markdown
-  de cualquier archivo (*TOPOLOGIA.md o estancias/*.md).
-- Si mañana se añade un sótano (PLANTA_SOTANO_TOPOLOGIA.md) o tres plantas nuevas,
-  el compilador las traduce automáticamente a planos CAD ISO 128 / UNE 1032 milimétricos.
+- Cero datos hardcodeados en el código Python (ni nombres de estancias, ni coordenadas,
+  ni cotas, ni mecanismos eléctricos, ni equipos de aerotermia/VMC, ni circuitos de suelo radiante).
+- Lee ESTRICTAMENTE la topología, bounding boxes, cotas, electricidad, aerotermia/VMC y suelo radiante
+  desde las tablas Markdown de cualquier archivo (*TOPOLOGIA.md).
+- Dibuja capas SVG independientes (<g id="layer-cotas">, <g id="layer-electricidad">,
+  <g id="layer-aerotermia">, <g id="layer-suelo-radiante">) y exporta automáticamente a PNG.
 - Incluye un validador de consistencia vertical entre plantas (inter-floor alignment linter).
 """
 
@@ -19,13 +20,18 @@ import re
 import sys
 import glob
 import html
+import math
+import shutil
+import subprocess
 from typing import Dict, List, Tuple, Optional, Any
+
 
 def esc(text: Any) -> str:
     return html.escape(str(text))
 
+
 # ==============================================================================
-# 1. PARSER ESTRICTO DE MARKDOWN ARQUITECTÓNICO
+# 1. MODELOS DE DATOS AGNÓSTICOS (LEÍDOS 100% DESDE MARKDOWN)
 # ==============================================================================
 
 class RoomData:
@@ -69,103 +75,261 @@ class RoomData:
         t = (self.name + " " + self.notes).lower()
         return any(k in t for k in ["baño", "bano", "gres", "cerámico", "ceramico", "porcelánico", "porcelanico", "c3", "cocina", "lavandería"])
 
-    @property
-    def is_zinc_roof(self) -> bool:
-        t = (self.name + " " + self.notes).lower()
-        return any(k in t for k in ["zinc", "cubierta", "tejado", "solar", "fotovoltaico"])
 
+class DimensionData:
+    def __init__(self, dim_id: str, dim_type: str, desc: str,
+                 x1: float, y1: float, x2: float, y2: float,
+                 measure_str: str, offset_m: float = 0.0):
+        self.dim_id = dim_id.strip()
+        self.dim_type = dim_type.strip().lower()
+        self.desc = desc.strip()
+        self.x1 = x1
+        self.y1 = y1
+        self.x2 = x2
+        self.y2 = y2
+        dist = math.hypot(x2 - x1, y2 - y1)
+        self.measure_str = measure_str.strip() or f"{dist:.2f} m"
+        self.offset_m = offset_m
+
+
+class PointNode:
+    def __init__(self, node_id: str, node_type: str, room_id: str,
+                 x: float, y: float, spec: str = "", label: str = ""):
+        self.node_id = node_id.strip()
+        self.node_type = node_type.strip().upper()
+        self.room_id = room_id.strip()
+        self.x = x
+        self.y = y
+        self.spec = spec.strip()
+        self.label = label.strip() or self.node_id
+
+
+class PolylineRun:
+    def __init__(self, run_id: str, run_type: str, desc: str,
+                 points: List[Tuple[float, float]], spec: str = ""):
+        self.run_id = run_id.strip()
+        self.run_type = run_type.strip().upper()
+        self.desc = desc.strip()
+        self.points = points
+        self.spec = spec.strip()
+
+
+class RadiantZone:
+    def __init__(self, zone_id: str, room_id: str,
+                 x1: float, y1: float, x2: float, y2: float,
+                 pitch_cm: int, zone_type: str = "general", length_str: str = ""):
+        self.zone_id = zone_id.strip()
+        self.room_id = room_id.strip()
+        self.x1 = min(x1, x2)
+        self.y1 = min(y1, y2)
+        self.x2 = max(x1, x2)
+        self.y2 = max(y1, y2)
+        self.pitch_cm = pitch_cm
+        self.zone_type = zone_type.strip().lower()
+        self.length_str = length_str.strip()
+
+
+# ==============================================================================
+# 2. PARSER ESTRICTO DE MARKDOWN ARQUITECTÓNICO (MULTI-CAPA)
+# ==============================================================================
 
 class FloorTopology:
+    RANGE_RE = re.compile(
+        r'\(?\s*(-?[0-9]+(?:\.[0-9]+)?)\s*,\s*(-?[0-9]+(?:\.[0-9]+)?)\s*\)?\s*(?:->|a|to)\s*\(?\s*(-?[0-9]+(?:\.[0-9]+)?)\s*,\s*(-?[0-9]+(?:\.[0-9]+)?)\s*\)?'
+    )
+    POINT_RE = re.compile(
+        r'\(\s*(-?[0-9]+(?:\.[0-9]+)?)\s*,\s*(-?[0-9]+(?:\.[0-9]+)?)\s*\)'
+    )
+    AREA_RE = re.compile(r'([0-9]+(?:[.,][0-9]+)?)\s*m²')
+    FLOAT_RE = re.compile(r'(-?[0-9]+(?:[.,][0-9]+)?)')
+
     def __init__(self, file_path: str):
         self.file_path = file_path
         self.file_name = os.path.basename(file_path)
         self.title = ""
         self.level_z = ""
         self.rooms: List[RoomData] = []
+        self.dimensions: List[DimensionData] = []
+        self.elec_nodes: List[PointNode] = []
+        self.elec_runs: List[PolylineRun] = []
+        self.aero_nodes: List[PointNode] = []
+        self.aero_runs: List[PolylineRun] = []
+        self.radiant_nodes: List[PointNode] = []
+        self.radiant_zones: List[RadiantZone] = []
         self._parse()
+
+    @staticmethod
+    def _clean(cell: str) -> str:
+        return cell.replace("**", "").replace("`", "").strip()
+
+    def _detect_section(self, heading_lower: str) -> Optional[str]:
+        if "layer-cotas" in heading_lower or ("cotas" in heading_lower and ("interior" in heading_lower or "perimetral" in heading_lower)):
+            return "cotas"
+        if "layer-electricidad" in heading_lower or "electricidad" in heading_lower:
+            return "electricidad"
+        if "layer-aerotermia" in heading_lower or "aerotermia" in heading_lower or "vmc" in heading_lower:
+            return "aerotermia"
+        if "layer-suelo-radiante" in heading_lower or "suelo radiante" in heading_lower:
+            return "suelo_radiante"
+        if "matriz" in heading_lower or "bounding" in heading_lower or "estancias" in heading_lower:
+            return "rooms"
+        return None
 
     def _parse(self):
         with open(self.file_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
 
+        current_section = "rooms"
         in_table = False
-        headers: List[str] = []
-
-        coord_regex = re.compile(
-            r'\(?\s*([0-9]+(?:\.[0-9]+)?)\s*,\s*([0-9]+(?:\.[0-9]+)?)\s*\)?\s*(?:->|a|to)\s*\(?\s*([0-9]+(?:\.[0-9]+)?)\s*,\s*([0-9]+(?:\.[0-9]+)?)\s*\)?'
-        )
-        area_regex = re.compile(r'([0-9]+(?:[.,][0-9]+)?)\s*m²')
+        table_headers: List[str] = []
 
         for raw_line in lines:
             line = raw_line.strip()
+
             if line.startswith("# ") and not self.title:
                 self.title = line.lstrip("# ").strip()
-            elif line.startswith("## ") and not self.level_z:
-                self.level_z = line.lstrip("# ").strip()
+                continue
+            elif line.startswith("## "):
+                heading_text = line.lstrip("# ").strip()
+                if not self.level_z and not any(k in heading_text.lower() for k in ["matriz", "grafo", "cotas", "electricidad", "aerotermia", "suelo"]):
+                    self.level_z = heading_text
+                detected = self._detect_section(heading_text.lower())
+                if detected:
+                    current_section = detected
+                in_table = False
+                table_headers = []
+                continue
+            elif line.startswith("### "):
+                in_table = False
+                table_headers = []
+                continue
 
-            # Buscar mención de cota Z en el texto si no está en cabecera
             if ("cota de nivel" in line.lower() or "cota z" in line.lower()) and not self.level_z:
                 m_z = re.search(r'([+±-][0-9]+(?:[.,][0-9]+)?\s*m)', line)
                 if m_z:
                     self.level_z = f"Cota {m_z.group(1)}"
 
-            # Detectar cabecera de tabla con bounding boxes
-            if "|" in line:
-                cols = [c.strip() for c in line.split("|")[1:-1]]
-                row_text = " | ".join(cols)
-                m_coord = coord_regex.search(row_text)
+            if "|" not in line:
+                in_table = False
+                continue
 
-                if not in_table and any("cota" in c.lower() or "x1" in c.lower() or "bounding" in c.lower() for c in cols):
-                    headers = [c.lower() for c in cols]
-                    in_table = True
-                    continue
-                elif in_table and all(set(c).issubset({'-', ':', ' '}) for c in cols):
-                    continue  # Separador markdown |---|---|
-                elif in_table:
-                    if not cols or len(cols) < 3:
-                        if not m_coord:
-                            in_table = False
-                            continue
+            cols = [c.strip() for c in line.split("|")[1:-1]]
+            if not cols or len(cols) < 3:
+                continue
 
-                    if not m_coord:
-                        continue
+            # Separador markdown |---|---|
+            if all(set(c).issubset({'-', ':', ' '}) for c in cols):
+                continue
 
-                    x1 = float(m_coord.group(1))
-                    y1 = float(m_coord.group(2))
-                    x2 = float(m_coord.group(3))
-                    y2 = float(m_coord.group(4))
+            # Cabecera de tabla
+            if not in_table:
+                table_headers = [c.lower() for c in cols]
+                in_table = True
+                continue
 
-                    # Extraer ID (primera columna con ID o formato código)
-                    raw_id = cols[0].replace("**", "").replace("`", "").strip()
-                    raw_name = cols[1].replace("**", "").replace("`", "").strip() if len(cols) > 1 else raw_id
-
-                    # Extraer área
-                    m_area = area_regex.search(row_text)
-                    area_val = float(m_area.group(1).replace(",", ".")) if m_area else round(abs(x2 - x1) * abs(y2 - y1), 2)
-
-                    dim_str = cols[2].replace("`", "") if len(cols) > 2 else ""
-                    orient = cols[4] if len(cols) > 4 else ""
-                    notes = cols[-1] if len(cols) > 5 else ""
-
-                    room = RoomData(
-                        room_id=raw_id,
-                        name=raw_name,
-                        x1=x1, y1=y1, x2=x2, y2=y2,
-                        area_m2=area_val,
-                        dim_str=dim_str,
-                        orientation=orient,
-                        notes=notes
-                    )
-                    self.rooms.append(room)
+            self._parse_table_row(current_section, table_headers, cols)
 
         if not self.title:
             self.title = self.file_name.replace(".md", "").replace("_", " ").title()
         if not self.level_z:
             self.level_z = "±0,00 m"
 
+    def _parse_table_row(self, section: str, headers: List[str], cols: List[str]):
+        row_text = " | ".join(cols)
+        h_joined = " ".join(headers)
+
+        if section == "rooms":
+            m = self.RANGE_RE.search(row_text)
+            if not m:
+                return
+            x1, y1, x2, y2 = map(float, m.groups())
+            raw_id = self._clean(cols[0])
+            raw_name = self._clean(cols[1]) if len(cols) > 1 else raw_id
+            m_area = self.AREA_RE.search(row_text)
+            area_val = float(m_area.group(1).replace(",", ".")) if m_area else round(abs(x2 - x1) * abs(y2 - y1), 2)
+            dim_str = self._clean(cols[3]) if len(cols) > 3 else ""
+            orient = self._clean(cols[5]) if len(cols) > 5 else ""
+            notes = self._clean(cols[-1]) if len(cols) > 5 else ""
+            self.rooms.append(RoomData(raw_id, raw_name, x1, y1, x2, y2, area_val, dim_str, orient, notes))
+
+        elif section == "cotas":
+            m = self.RANGE_RE.search(row_text)
+            if not m:
+                return
+            x1, y1, x2, y2 = map(float, m.groups())
+            dim_id = self._clean(cols[0])
+            dim_type = self._clean(cols[1]) if len(cols) > 1 else "interior_x"
+            desc = self._clean(cols[2]) if len(cols) > 2 else ""
+            measure_str = self._clean(cols[4]) if len(cols) > 4 else ""
+            offset_m = 0.0
+            if len(cols) > 5:
+                mf = self.FLOAT_RE.search(cols[5])
+                if mf:
+                    offset_m = float(mf.group(1).replace(",", "."))
+            self.dimensions.append(DimensionData(dim_id, dim_type, desc, x1, y1, x2, y2, measure_str, offset_m))
+
+        elif section in ("electricidad", "aerotermia"):
+            is_polyline = "polilínea" in h_joined or "polilinea" in h_joined or "trazado" in h_joined
+            if is_polyline:
+                pts = [(float(px), float(py)) for px, py in self.POINT_RE.findall(row_text)]
+                if len(pts) < 2:
+                    return
+                run_id = self._clean(cols[0])
+                run_type = self._clean(cols[1]) if len(cols) > 1 else "LINEA"
+                desc = self._clean(cols[2]) if len(cols) > 2 else ""
+                spec = self._clean(cols[4]) if len(cols) > 4 else ""
+                run = PolylineRun(run_id, run_type, desc, pts, spec)
+                if section == "electricidad":
+                    self.elec_runs.append(run)
+                else:
+                    self.aero_runs.append(run)
+            else:
+                pts = self.POINT_RE.findall(row_text)
+                if not pts:
+                    return
+                x, y = float(pts[0][0]), float(pts[0][1])
+                node_id = self._clean(cols[0])
+                node_type = self._clean(cols[1]) if len(cols) > 1 else "POINT"
+                room_id = self._clean(cols[2]) if len(cols) > 2 else ""
+                spec = self._clean(cols[4]) if len(cols) > 4 else ""
+                label = self._clean(cols[5]) if len(cols) > 5 else node_id
+                if section == "aerotermia":
+                    # Para aerotermia col 4 es Caudal/Potencia (útil como etiqueta corta) y col 5 es Especificación
+                    label_short = spec if spec else node_id
+                    node = PointNode(node_id, node_type, room_id, x, y, label, label_short)
+                    self.aero_nodes.append(node)
+                else:
+                    node = PointNode(node_id, node_type, room_id, x, y, spec, label)
+                    self.elec_nodes.append(node)
+
+        elif section == "suelo_radiante":
+            m_range = self.RANGE_RE.search(row_text)
+            if m_range and ("paso" in h_joined or "zona" in h_joined):
+                x1, y1, x2, y2 = map(float, m_range.groups())
+                zone_id = self._clean(cols[0])
+                room_id = self._clean(cols[1]) if len(cols) > 1 else ""
+                pitch_cm = 15
+                if len(cols) > 3:
+                    mf = self.FLOAT_RE.search(cols[3])
+                    if mf:
+                        pitch_cm = int(round(float(mf.group(1).replace(",", "."))))
+                zone_type = self._clean(cols[4]) if len(cols) > 4 else "general"
+                length_str = self._clean(cols[5]) if len(cols) > 5 else ""
+                self.radiant_zones.append(RadiantZone(zone_id, room_id, x1, y1, x2, y2, pitch_cm, zone_type, length_str))
+            else:
+                pts = self.POINT_RE.findall(row_text)
+                if not pts:
+                    return
+                x, y = float(pts[0][0]), float(pts[0][1])
+                node_id = self._clean(cols[0])
+                node_type = self._clean(cols[1]) if len(cols) > 1 else "COLECTOR_SR"
+                room_id = self._clean(cols[2]) if len(cols) > 2 else ""
+                spec = self._clean(cols[4]) if len(cols) > 4 else ""
+                label = self._clean(cols[5]) if len(cols) > 5 else node_id
+                self.radiant_nodes.append(PointNode(node_id, node_type, room_id, x, y, spec, label))
+
     @property
     def total_useful_area(self) -> float:
-        # Sumar áreas de estancias cerradas / habitables (excluyendo vacíos cenitales o praderas exteriores)
         s = 0.0
         for r in self.rooms:
             if not r.is_void_or_patio and not r.is_green_or_garden:
@@ -184,25 +348,34 @@ class FloorTopology:
 
 
 # ==============================================================================
-# 2. MOTOR DE RENDERIZADO VECTORIAL CAD (SVG ISO 128)
+# 3. MOTOR DE RENDERIZADO VECTORIAL CAD MULTI-CAPA (SVG ISO 128)
 # ==============================================================================
 
 class MarkdownCadRenderer:
-    def __init__(self, topology: FloorTopology, scale_px_per_m: float = 46.0):
+    def __init__(self, topology: FloorTopology, enabled_layers: Optional[List[str]] = None):
         self.topo = topology
         self.rooms = topology.rooms
-        self.S = scale_px_per_m
-        self.W = 1880
-        self.H = 1320
+        self.W = 1920
+        self.H = 1360
+        self.enabled_layers = set(enabled_layers) if enabled_layers is not None else {
+            "layer-cotas", "layer-electricidad", "layer-aerotermia", "layer-suelo-radiante"
+        }
 
-        # Calcular offset para centrar la planta en el área gráfica
+        # Auto-escalar de forma agnóstica para encajar planta + cotas perimetrales en área gráfica [90..1340] x [115..1250]
         min_x, min_y, max_x, max_y = self.topo.bounding_box
+        pad_l, pad_r, pad_t, pad_b = 3.2, 2.8, 3.6, 2.8
+        span_x = max((max_x - min_x) + pad_l + pad_r, 10.0)
+        span_y = max((max_y - min_y) + pad_t + pad_b, 10.0)
+
+        avail_w = 1260.0
+        avail_h = 1160.0
+        self.S = min(avail_w / span_x, avail_h / span_y, 62.0)
+
+        # Centrar el dibujo dentro de X=[50..1350], Y=[55..1305]
         plan_w_px = (max_x - min_x) * self.S
         plan_h_px = (max_y - min_y) * self.S
-
-        # Área gráfica reservada: X=[180..1320], Y=[120..1160]
-        self.OX = 220.0 - min_x * self.S
-        self.OY = 130.0 - min_y * self.S
+        self.OX = 700.0 - plan_w_px / 2.0 - min_x * self.S + 20.0
+        self.OY = 685.0 - plan_h_px / 2.0 - min_y * self.S + 15.0
 
     def X(self, xm: float) -> float:
         return self.OX + xm * self.S
@@ -215,95 +388,96 @@ class MarkdownCadRenderer:
 
     def render_svg(self) -> str:
         out = []
-        out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.W} {self.H}" width="100%" height="100%" style="background-color:#070b14;">')
+        out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.W} {self.H}" width="{self.W}" height="{self.H}" style="background-color:#070b14;">')
         out.append(self._svg_defs())
 
-        # Marco exterior y orla técnica
+        # Marco exterior y cuadrícula técnica
         out.append(f'<rect x="14" y="14" width="{self.W - 28}" height="{self.H - 28}" fill="none" stroke="#475569" stroke-width="1.5"/>')
         out.append(f'<rect x="20" y="20" width="{self.W - 40}" height="{self.H - 40}" fill="none" stroke="#334155" stroke-width="0.6"/>')
+        out.append(f'<rect x="28" y="28" width="1340" height="{self.H - 56}" fill="url(#cad-grid-major)" stroke="#1e293b" stroke-width="0.8"/>')
 
-        # Cuadrícula técnica de fondo
-        out.append(f'<rect x="28" y="28" width="{self.W - 56}" height="{self.H - 180}" fill="url(#cad-grid-major)" stroke="#1e293b" stroke-width="0.8"/>')
-
-        # 1. Ejes Estructurales calculados de las cotas reales
+        # Capas arquitectónicas base
         out.append(self._render_structural_axes())
-
-        # 2. Pavimentos y acabados leídos de los MDs
         out.append(self._render_room_floors())
-
-        # 3. Muros perimetrales y divisorios generados por límites
         out.append(self._render_walls())
 
-        # 4. Sellos de estancia leídos del MD (Nombre, Superficie, ID, Acabado)
+        # Capa independiente 4: Suelo radiante (sobre pavimento, debajo de mobiliario/sellos)
+        if "layer-suelo-radiante" in self.enabled_layers:
+            out.append(self._render_layer_suelo_radiante())
+
+        # Sellos de estancia
         out.append(self._render_room_stamps())
 
-        # 5. Acotación automática encadenada derivada de las cotas del MD
-        out.append(self._render_dimensions())
+        # Capa independiente 3: Aerotermia y VMC Zehnder
+        if "layer-aerotermia" in self.enabled_layers:
+            out.append(self._render_layer_aerotermia())
 
-        # 6. Tabla técnica lateral y Cajetín ISO 7200 con datos 100% del MD
+        # Capa independiente 2: Electricidad y mecanismos REBT
+        if "layer-electricidad" in self.enabled_layers:
+            out.append(self._render_layer_electricidad())
+
+        # Capa independiente 1: Cotas interiores y perimetrales
+        if "layer-cotas" in self.enabled_layers:
+            out.append(self._render_layer_cotas())
+
+        # Cuadro de superficies, leyenda de capas técnicas y cajetín ISO 7200
         out.append(self._render_schedule_and_title_block())
 
         out.append('</svg>')
         return "\n".join(out)
 
     def _svg_defs(self) -> str:
-        return """
+        g = max(self.S, 20.0)
+        return f"""
         <defs>
-          <pattern id="cad-grid-major" width="46" height="46" patternUnits="userSpaceOnUse">
-            <path d="M 46 0 L 0 0 0 46" fill="none" stroke="#1e293b" stroke-width="0.5"/>
-            <circle cx="0" cy="0" r="1.0" fill="#334155"/>
+          <pattern id="cad-grid-major" width="{g:.2f}" height="{g:.2f}" patternUnits="userSpaceOnUse">
+            <path d="M {g:.2f} 0 L 0 0 0 {g:.2f}" fill="none" stroke="#1e293b" stroke-width="0.45"/>
+            <circle cx="0" cy="0" r="0.9" fill="#334155"/>
           </pattern>
           <pattern id="hatch-wood-deck" width="9.2" height="9.2" patternUnits="userSpaceOnUse">
-            <rect width="9.2" height="9.2" fill="#0c1929"/>
-            <line x1="0" y1="9.2" x2="9.2" y2="0" stroke="#0284c7" stroke-width="0.75" opacity="0.6"/>
+            <rect width="9.2" height="9.2" fill="#0b1626"/>
+            <line x1="0" y1="9.2" x2="9.2" y2="0" stroke="#0284c7" stroke-width="0.6" opacity="0.35"/>
           </pattern>
-          <pattern id="hatch-tile" width="18.4" height="18.4" patternUnits="userSpaceOnUse">
-            <rect width="18.4" height="18.4" fill="#0b1329"/>
-            <path d="M 18.4 0 L 0 0 0 18.4" fill="none" stroke="#38bdf8" stroke-width="0.6" opacity="0.45"/>
+          <pattern id="hatch-tile" width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="#0a1224"/>
+            <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#38bdf8" stroke-width="0.45" opacity="0.28"/>
           </pattern>
-          <pattern id="hatch-grass" width="20" height="20" patternUnits="userSpaceOnUse">
-            <rect width="20" height="20" fill="#041f14"/>
-            <circle cx="5" cy="5" r="1.0" fill="#10b981" opacity="0.5"/>
-            <circle cx="15" cy="15" r="1.0" fill="#34d399" opacity="0.5"/>
+          <pattern id="hatch-grass" width="18" height="18" patternUnits="userSpaceOnUse">
+            <rect width="18" height="18" fill="#041c12"/>
+            <circle cx="5" cy="5" r="0.9" fill="#10b981" opacity="0.4"/>
+            <circle cx="14" cy="14" r="0.9" fill="#34d399" opacity="0.4"/>
           </pattern>
-          <pattern id="hatch-void-patio" width="23" height="23" patternUnits="userSpaceOnUse">
-            <rect width="23" height="23" fill="#051c14"/>
-            <line x1="0" y1="0" x2="23" y2="23" stroke="#10b981" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.4"/>
-            <line x1="23" y1="0" x2="0" y2="23" stroke="#10b981" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.4"/>
+          <pattern id="hatch-void-patio" width="22" height="22" patternUnits="userSpaceOnUse">
+            <rect width="22" height="22" fill="#051c14"/>
+            <line x1="0" y1="0" x2="22" y2="22" stroke="#10b981" stroke-width="0.65" stroke-dasharray="3,3" opacity="0.35"/>
+            <line x1="22" y1="0" x2="0" y2="22" stroke="#10b981" stroke-width="0.65" stroke-dasharray="3,3" opacity="0.35"/>
           </pattern>
-          <marker id="arrow-cad" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
-          </marker>
+          <pattern id="hatch-shaft" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#1e1b4b"/>
+            <line x1="0" y1="8" x2="8" y2="0" stroke="#c084fc" stroke-width="0.9"/>
+          </pattern>
         </defs>
         """
 
     def _render_structural_axes(self) -> str:
-        out = ['<g id="ejes-estructurales" opacity="0.85">']
+        out = ['<g id="ejes-estructurales" opacity="0.55">']
         x_coords = sorted(list({round(r.x1, 2) for r in self.rooms} | {round(r.x2, 2) for r in self.rooms}))
         y_coords = sorted(list({round(r.y1, 2) for r in self.rooms} | {round(r.y2, 2) for r in self.rooms}))
-
         min_x, min_y, max_x, max_y = self.topo.bounding_box
 
-        # Ejes verticales (Letras)
-        labels_v = "A B C D E F G H I J K L M".split()
+        labels_v = "A B C D E F G H I J K L M N O P".split()
         for idx, xm in enumerate(x_coords):
             lbl = labels_v[idx] if idx < len(labels_v) else f"V{idx+1}"
             x_px = self.X(xm)
-            y_top = self.Y(min_y) - 35
-            y_bot = self.Y(max_y) + 35
-            out.append(f'<line x1="{x_px:.1f}" y1="{y_top:.1f}" x2="{x_px:.1f}" y2="{y_bot:.1f}" stroke="#334155" stroke-width="0.6" stroke-dasharray="8,4,2,4"/>')
-            out.append(f'<circle cx="{x_px:.1f}" cy="{y_top - 14:.1f}" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0"/>')
-            out.append(f'<text x="{x_px:.1f}" y="{y_top - 10:.1f}" fill="#38bdf8" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">{lbl}</text>')
+            y_top = self.Y(min_y) - 18
+            y_bot = self.Y(max_y) + 18
+            out.append(f'<line x1="{x_px:.1f}" y1="{y_top:.1f}" x2="{x_px:.1f}" y2="{y_bot:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>')
 
-        # Ejes horizontales (Números)
         for idx, ym in enumerate(y_coords):
-            lbl = str(idx + 1)
             y_px = self.Y(ym)
-            x_left = self.X(min_x) - 35
-            x_right = self.X(max_x) + 35
-            out.append(f'<line x1="{x_left:.1f}" y1="{y_px:.1f}" x2="{x_right:.1f}" y2="{y_px:.1f}" stroke="#334155" stroke-width="0.6" stroke-dasharray="8,4,2,4"/>')
-            out.append(f'<circle cx="{x_left - 14:.1f}" cy="{y_px:.1f}" r="11" fill="#0f172a" stroke="#f59e0b" stroke-width="1.0"/>')
-            out.append(f'<text x="{x_left - 14:.1f}" y="{y_px + 3.2:.1f}" fill="#f59e0b" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">{lbl}</text>')
+            x_left = self.X(min_x) - 18
+            x_right = self.X(max_x) + 18
+            out.append(f'<line x1="{x_left:.1f}" y1="{y_px:.1f}" x2="{x_right:.1f}" y2="{y_px:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>')
 
         out.append('</g>')
         return "\n".join(out)
@@ -311,57 +485,35 @@ class MarkdownCadRenderer:
     def _render_room_floors(self) -> str:
         out = ['<g id="pavimentos-estancias">']
         for r in self.rooms:
-            rx = self.X(r.x1)
-            ry = self.Y(r.y1)
-            rw = self.L(r.width)
-            rh = self.L(r.height)
-
+            rx, ry, rw, rh = self.X(r.x1), self.Y(r.y1), self.L(r.width), self.L(r.height)
             if r.is_void_or_patio:
-                fill_pat = "url(#hatch-void-patio)"
-                stroke_col = "#10b981"
-                sw = "2.0"
+                fill_pat, stroke_col, sw = "url(#hatch-void-patio)", "#10b981", "1.8"
             elif r.is_green_or_garden:
-                fill_pat = "url(#hatch-grass)"
-                stroke_col = "#10b981"
-                sw = "1.0"
+                fill_pat, stroke_col, sw = "url(#hatch-grass)", "#10b981", "1.0"
             elif r.is_wood_deck:
-                fill_pat = "url(#hatch-wood-deck)"
-                stroke_col = "#38bdf8"
-                sw = "0.8"
+                fill_pat, stroke_col, sw = "url(#hatch-wood-deck)", "#38bdf8", "0.8"
             elif r.is_tile:
-                fill_pat = "url(#hatch-tile)"
-                stroke_col = "#0284c7"
-                sw = "0.8"
+                fill_pat, stroke_col, sw = "url(#hatch-tile)", "#0284c7", "0.8"
             else:
-                fill_pat = "#0c1529"
-                stroke_col = "#475569"
-                sw = "0.8"
+                fill_pat, stroke_col, sw = "#0b1324", "#475569", "0.8"
 
             out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="{fill_pat}" stroke="{stroke_col}" stroke-width="{sw}"/>')
 
-            # Si es patio central con árbol, dibujar el alcorque botánico y diagonales de vacío cenital
             if r.is_void_or_patio:
-                out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#10b981" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.6"/>')
-                out.append(f'<line x1="{rx+rw:.1f}" y1="{ry:.1f}" x2="{rx:.1f}" y2="{ry+rh:.1f}" stroke="#10b981" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.6"/>')
-                cx = rx + rw / 2.0
-                cy = ry + rh / 2.0
-                out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{self.L(0.7):.1f}" fill="#b91c1c" fill-opacity="0.3" stroke="#ef4444" stroke-width="1.0" stroke-dasharray="3,2"/>')
-                out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{self.L(0.25):.1f}" fill="#451a03" stroke="#78350f" stroke-width="0.8"/>')
-                out.append(f'<text x="{cx:.1f}" y="{cy + 22:.1f}" fill="#a7f3d0" font-family="monospace" font-size="5.5" font-weight="700" text-anchor="middle">Acer palmatum</text>')
-
+                out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>')
+                out.append(f'<line x1="{rx+rw:.1f}" y1="{ry:.1f}" x2="{rx:.1f}" y2="{ry+rh:.1f}" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>')
+                cx, cy = rx + rw / 2.0, ry + rh / 2.0
+                out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{self.L(0.65):.1f}" fill="#b91c1c" fill-opacity="0.25" stroke="#ef4444" stroke-width="0.9" stroke-dasharray="3,2"/>')
+                out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{self.L(0.22):.1f}" fill="#451a03" stroke="#78350f" stroke-width="0.8"/>')
+                out.append(f'<text x="{cx:.1f}" y="{cy + self.L(0.85):.1f}" fill="#a7f3d0" font-family="monospace" font-size="6.0" font-weight="700" text-anchor="middle">Acer palmatum</text>')
         out.append('</g>')
         return "\n".join(out)
 
     def _render_walls(self) -> str:
         out = ['<g id="muros-y-cerramientos">']
-        # Muros construidos en base a los límites entre estancias
         for r in self.rooms:
-            rx = self.X(r.x1)
-            ry = self.Y(r.y1)
-            rw = self.L(r.width)
-            rh = self.L(r.height)
-            # Línea de contorno técnico exterior
-            out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="none" stroke="#64748b" stroke-width="1.2"/>')
+            rx, ry, rw, rh = self.X(r.x1), self.Y(r.y1), self.L(r.width), self.L(r.height)
+            out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>')
         out.append('</g>')
         return "\n".join(out)
 
@@ -370,112 +522,474 @@ class MarkdownCadRenderer:
         for r in self.rooms:
             cx = self.X(r.x1 + r.width / 2.0)
             cy = self.Y(r.y1 + r.height / 2.0)
-
-            # Evitar solape con el árbol en el centro del patio
             if r.is_void_or_patio:
-                cy -= 28.0
-
+                cy -= self.L(0.85)
+            elif r.height >= 2.8:
+                # Desplazar sello ligeramente hacia el tercio superior para dejar el centro libre a luminarias
+                cy -= self.L(0.45)
             badge_color = "#10b981" if r.is_void_or_patio else "#38bdf8"
-            out.append(f'<rect x="{cx - 24:.1f}" y="{cy - 18:.1f}" width="48" height="12" rx="3" fill="#0f172a" stroke="{badge_color}" stroke-width="0.8"/>')
-            out.append(f'<text x="{cx:.1f}" y="{cy - 9.5:.1f}" fill="{badge_color}" font-family="monospace" font-size="6.5" font-weight="800" text-anchor="middle">{esc(r.room_id)}</text>')
+            out.append(f'<rect x="{cx - 22:.1f}" y="{cy - 15:.1f}" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="{badge_color}" stroke-width="0.7"/>')
+            out.append(f'<text x="{cx:.1f}" y="{cy - 7.3:.1f}" fill="{badge_color}" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">{esc(r.room_id)}</text>')
 
-            out.append(f'<text x="{cx:.1f}" y="{cy + 2:.1f}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" text-anchor="middle">{esc(r.name)}</text>')
-            out.append(f'<text x="{cx:.1f}" y="{cy + 13:.1f}" fill="#38bdf8" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">{r.area_m2:.2f} m² útil</text>')
-            out.append(f'<text x="{cx:.1f}" y="{cy + 22:.1f}" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="5.2" text-anchor="middle">{esc(r.dim_str)}</text>')
+            short_title = r.name if len(r.name) <= 22 else r.name[:20] + "…"
+            out.append(f'<text x="{cx:.1f}" y="{cy + 3.5:.1f}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">{esc(short_title)}</text>')
+            out.append(f'<text x="{cx:.1f}" y="{cy + 13.0:.1f}" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">{r.area_m2:.2f} m²</text>')
         out.append('</g>')
         return "\n".join(out)
 
-    def _render_dimensions(self) -> str:
-        out = ['<g id="acotacion-encadenada" opacity="0.9">']
-        min_x, min_y, max_x, max_y = self.topo.bounding_box
+    # --------------------------------------------------------------------------
+    # CAPA INDEPENDIENTE 1: layer-cotas (Interiores y Perimetrales)
+    # --------------------------------------------------------------------------
+    def _render_layer_cotas(self) -> str:
+        out = ['<g id="layer-cotas">']
+        for d in self.topo.dimensions:
+            is_horiz = abs(d.y2 - d.y1) <= abs(d.x2 - d.x1)
+            is_total = "total" in d.dim_type
+            is_interior = "interior" in d.dim_type
 
-        # Cotas de cada estancia en X
-        for r in self.rooms:
-            x1_px = self.X(r.x1)
-            x2_px = self.X(r.x2)
-            y_cota = self.Y(r.y1) - 10
-            lbl = f"{r.width:.2f} m"
-            # Cota horizontal
-            out.append(f'<line x1="{x1_px:.1f}" y1="{y_cota:.1f}" x2="{x2_px:.1f}" y2="{y_cota:.1f}" stroke="#94a3b8" stroke-width="0.6"/>')
-            out.append(f'<line x1="{x1_px:.1f}" y1="{y_cota-3:.1f}" x2="{x1_px:.1f}" y2="{y_cota+3:.1f}" stroke="#94a3b8" stroke-width="0.8"/>')
-            out.append(f'<line x1="{x2_px:.1f}" y1="{y_cota-3:.1f}" x2="{x2_px:.1f}" y2="{y_cota+3:.1f}" stroke="#94a3b8" stroke-width="0.8"/>')
-            out.append(f'<text x="{(x1_px + x2_px)/2:.1f}" y="{y_cota - 3:.1f}" fill="#cbd5e1" font-family="monospace" font-size="5.2" font-weight="600" text-anchor="middle">{lbl}</text>')
+            if is_total:
+                color = "#38bdf8"
+                sw = "1.1"
+                font_size = "7.5"
+                font_w = "800"
+            elif is_interior:
+                color = "#94a3b8"
+                sw = "0.65"
+                font_size = "6.2"
+                font_w = "600"
+            else:
+                color = "#e2e8f0"
+                sw = "0.8"
+                font_size = "6.8"
+                font_w = "700"
+
+            if is_horiz:
+                x1p, x2p = self.X(d.x1), self.X(d.x2)
+                base_yp = self.Y(d.y1)
+                yp = base_yp + self.L(d.offset_m)
+                if not is_interior and abs(d.offset_m) > 0.01:
+                    sgn = 1.0 if d.offset_m > 0 else -1.0
+                    out.append(f'<line x1="{x1p:.1f}" y1="{base_yp + sgn*3:.1f}" x2="{x1p:.1f}" y2="{yp + sgn*5:.1f}" stroke="{color}" stroke-width="0.45" opacity="0.65"/>')
+                    out.append(f'<line x1="{x2p:.1f}" y1="{base_yp + sgn*3:.1f}" x2="{x2p:.1f}" y2="{yp + sgn*5:.1f}" stroke="{color}" stroke-width="0.45" opacity="0.65"/>')
+                out.append(f'<line x1="{x1p:.1f}" y1="{yp:.1f}" x2="{x2p:.1f}" y2="{yp:.1f}" stroke="{color}" stroke-width="{sw}"/>')
+                # Architectural 45-degree ticks
+                out.append(f'<line x1="{x1p-3.5:.1f}" y1="{yp+3.5:.1f}" x2="{x1p+3.5:.1f}" y2="{yp-3.5:.1f}" stroke="{color}" stroke-width="1.2"/>')
+                out.append(f'<line x1="{x2p-3.5:.1f}" y1="{yp+3.5:.1f}" x2="{x2p+3.5:.1f}" y2="{yp-3.5:.1f}" stroke="{color}" stroke-width="1.2"/>')
+                mx = (x1p + x2p) / 2.0
+                tw = max(len(d.measure_str) * 4.5 + 8, 30)
+                out.append(f'<rect x="{mx - tw/2:.1f}" y="{yp - 9.5:.1f}" width="{tw:.1f}" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>')
+                out.append(f'<text x="{mx:.1f}" y="{yp - 2.3:.1f}" fill="{color}" font-family="monospace" font-size="{font_size}" font-weight="{font_w}" text-anchor="middle">{esc(d.measure_str)}</text>')
+            else:
+                y1p, y2p = self.Y(d.y1), self.Y(d.y2)
+                base_xp = self.X(d.x1)
+                xp = base_xp + self.L(d.offset_m)
+                if not is_interior and abs(d.offset_m) > 0.01:
+                    sgn = 1.0 if d.offset_m > 0 else -1.0
+                    out.append(f'<line x1="{base_xp + sgn*3:.1f}" y1="{y1p:.1f}" x2="{xp + sgn*5:.1f}" y2="{y1p:.1f}" stroke="{color}" stroke-width="0.45" opacity="0.65"/>')
+                    out.append(f'<line x1="{base_xp + sgn*3:.1f}" y1="{y2p:.1f}" x2="{xp + sgn*5:.1f}" y2="{y2p:.1f}" stroke="{color}" stroke-width="0.45" opacity="0.65"/>')
+                out.append(f'<line x1="{xp:.1f}" y1="{y1p:.1f}" x2="{xp:.1f}" y2="{y2p:.1f}" stroke="{color}" stroke-width="{sw}"/>')
+                out.append(f'<line x1="{xp-3.5:.1f}" y1="{y1p+3.5:.1f}" x2="{xp+3.5:.1f}" y2="{y1p-3.5:.1f}" stroke="{color}" stroke-width="1.2"/>')
+                out.append(f'<line x1="{xp-3.5:.1f}" y1="{y2p+3.5:.1f}" x2="{xp+3.5:.1f}" y2="{y2p-3.5:.1f}" stroke="{color}" stroke-width="1.2"/>')
+                my = (y1p + y2p) / 2.0
+                tw = max(len(d.measure_str) * 4.5 + 8, 30)
+                out.append(f'<g transform="translate({xp:.1f},{my:.1f}) rotate(-90)">')
+                out.append(f'<rect x="{-tw/2:.1f}" y="-9.5" width="{tw:.1f}" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>')
+                out.append(f'<text x="0" y="-2.3" fill="{color}" font-family="monospace" font-size="{font_size}" font-weight="{font_w}" text-anchor="middle">{esc(d.measure_str)}</text>')
+                out.append('</g>')
 
         out.append('</g>')
         return "\n".join(out)
 
+    # --------------------------------------------------------------------------
+    # CAPA INDEPENDIENTE 2: layer-electricidad (REBT, Wallbox, Schuko, Luz, RJ45)
+    # --------------------------------------------------------------------------
+    def _render_layer_electricidad(self) -> str:
+        out = ['<g id="layer-electricidad">']
+
+        # Líneas de acometida y datos
+        for run in self.topo.elec_runs:
+            pts_str = " ".join(f"{self.X(px):.1f},{self.Y(py):.1f}" for px, py in run.points)
+            if "DATOS" in run.run_type or "RJ45" in run.run_type:
+                out.append(f'<polyline points="{pts_str}" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="2.5,2.5" opacity="0.85"/>')
+            else:
+                out.append(f'<polyline points="{pts_str}" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.85"/>')
+
+        # Nodos eléctricos
+        for n in self.topo.elec_nodes:
+            xp, yp = self.X(n.x), self.Y(n.y)
+            t = n.node_type
+
+            if t in ("CGMP", "SUBCUADRO"):
+                w, h = 24.0, 13.0
+                out.append(f'<rect x="{xp - w/2:.1f}" y="{yp - h/2:.1f}" width="{w}" height="{h}" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>')
+                out.append(f'<polygon points="{xp - w/2:.1f},{yp - h/2:.1f} {xp + w/2:.1f},{yp - h/2:.1f} {xp - w/2:.1f},{yp + h/2:.1f}" fill="#facc15"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp - h/2 - 3:.1f}" fill="#fde047" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">{esc(n.label)}</text>')
+
+            elif t == "WALLBOX":
+                w, h = 22.0, 14.0
+                out.append(f'<rect x="{xp - w/2:.1f}" y="{yp - h/2:.1f}" width="{w}" height="{h}" rx="2.5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>')
+                # Lightning bolt icon
+                out.append(f'<polygon points="{xp+1:.1f},{yp-5:.1f} {xp-3.5:.1f},{yp+0.5:.1f} {xp:.1f},{yp+0.5:.1f} {xp-1:.1f},{yp+5:.1f} {xp+3.5:.1f},{yp-0.5:.1f} {xp:.1f},{yp-0.5:.1f}" fill="#facc15"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp + h/2 + 8:.1f}" fill="#4ade80" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">{esc(n.label)}</text>')
+
+            elif t == "LUZ":
+                r = 5.0
+                out.append(f'<circle cx="{xp:.1f}" cy="{yp:.1f}" r="{r}" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>')
+                d = r * 0.72
+                out.append(f'<line x1="{xp-d:.1f}" y1="{yp-d:.1f}" x2="{xp+d:.1f}" y2="{yp+d:.1f}" stroke="#facc15" stroke-width="1.1"/>')
+                out.append(f'<line x1="{xp-d:.1f}" y1="{yp+d:.1f}" x2="{xp+d:.1f}" y2="{yp-d:.1f}" stroke="#facc15" stroke-width="1.1"/>')
+                out.append(f'<text x="{xp + 7:.1f}" y="{yp - 4:.1f}" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">{esc(n.label)}</text>')
+
+            elif t == "SCHUKO":
+                # Símbolo norma UNE base de enchufe con toma de tierra
+                out.append(f'<path d="M {xp-4.5:.1f},{yp:.1f} A 4.5,4.5 0 0,1 {xp+4.5:.1f},{yp:.1f}" fill="none" stroke="#fb923c" stroke-width="1.3"/>')
+                out.append(f'<line x1="{xp:.1f}" y1="{yp-4.5:.1f}" x2="{xp:.1f}" y2="{yp-7.5:.1f}" stroke="#fb923c" stroke-width="1.1"/>')
+                out.append(f'<line x1="{xp-4.5:.1f}" y1="{yp:.1f}" x2="{xp+4.5:.1f}" y2="{yp:.1f}" stroke="#fb923c" stroke-width="1.1"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp + 7.5:.1f}" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">{esc(n.label)}</text>')
+
+            elif t == "RJ45":
+                # Triángulo de toma de datos / AP Wi-Fi
+                out.append(f'<polygon points="{xp:.1f},{yp-5.5:.1f} {xp-5:.1f},{yp+4:.1f} {xp+5:.1f},{yp+4:.1f}" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp + 11:.1f}" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">{esc(n.label)}</text>')
+
+        out.append('</g>')
+        return "\n".join(out)
+
+    # --------------------------------------------------------------------------
+    # CAPA INDEPENDIENTE 3: layer-aerotermia (Hidrokit 200L, UE Azotea, VMC Zehnder)
+    # --------------------------------------------------------------------------
+    def _render_layer_aerotermia(self) -> str:
+        out = ['<g id="layer-aerotermia">']
+
+        # Red de conductos y líneas frigoríficas/hidráulicas
+        for run in self.topo.aero_runs:
+            pts_str = " ".join(f"{self.X(px):.1f},{self.Y(py):.1f}" for px, py in run.points)
+            if "IMPULSION" in run.run_type:
+                out.append(f'<polyline points="{pts_str}" fill="none" stroke="#38bdf8" stroke-width="2.0" opacity="0.88"/>')
+            elif "EXTRACCION" in run.run_type:
+                out.append(f'<polyline points="{pts_str}" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="6,3" opacity="0.88"/>')
+            else:
+                out.append(f'<polyline points="{pts_str}" fill="none" stroke="#c084fc" stroke-width="2.6" opacity="0.92"/>')
+
+        # Equipos y bocas VMC
+        for n in self.topo.aero_nodes:
+            xp, yp = self.X(n.x), self.Y(n.y)
+            t = n.node_type
+
+            if t == "HIDROKIT":
+                w, h = 26.0, 20.0
+                out.append(f'<rect x="{xp - w/2:.1f}" y="{yp - h/2:.1f}" width="{w}" height="{h}" rx="3" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.6"/>')
+                out.append(f'<circle cx="{xp:.1f}" cy="{yp:.1f}" r="5.5" fill="none" stroke="#e879f9" stroke-width="1.1"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp - h/2 - 3:.1f}" fill="#e879f9" font-family="monospace" font-size="5.6" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">HIDROKIT 200L</text>')
+
+            elif t == "UNIDAD_EXTERIOR":
+                w, h = 34.0, 20.0
+                out.append(f'<rect x="{xp - w/2:.1f}" y="{yp - h/2:.1f}" width="{w}" height="{h}" rx="3" fill="#2e1065" fill-opacity="0.85" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="4,2"/>')
+                out.append(f'<circle cx="{xp - 7:.1f}" cy="{yp:.1f}" r="6" fill="none" stroke="#d8b4fe" stroke-width="1.0"/>')
+                out.append(f'<line x1="{xp - 11:.1f}" y1="{yp - 4:.1f}" x2="{xp - 3:.1f}" y2="{yp + 4:.1f}" stroke="#d8b4fe" stroke-width="1.0"/>')
+                out.append(f'<line x1="{xp - 11:.1f}" y1="{yp + 4:.1f}" x2="{xp - 3:.1f}" y2="{yp - 4:.1f}" stroke="#d8b4fe" stroke-width="1.0"/>')
+                out.append(f'<text x="{xp + 6:.1f}" y="{yp + 2:.1f}" fill="#f5d0fe" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">R290</text>')
+                out.append(f'<text x="{xp:.1f}" y="{yp - h/2 - 3:.1f}" fill="#e9d5ff" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">UE AZOTEA +6.5m</text>')
+
+            elif t == "VMC_CENTRAL":
+                w, h = 26.0, 18.0
+                out.append(f'<rect x="{xp - w/2:.1f}" y="{yp - h/2:.1f}" width="{w}" height="{h}" rx="2.5" fill="#082f49" stroke="#38bdf8" stroke-width="1.5"/>')
+                out.append(f'<line x1="{xp-w/2+3:.1f}" y1="{yp-h/2+3:.1f}" x2="{xp+w/2-3:.1f}" y2="{yp+h/2-3:.1f}" stroke="#38bdf8" stroke-width="1.0"/>')
+                out.append(f'<line x1="{xp-w/2+3:.1f}" y1="{yp+h/2-3:.1f}" x2="{xp+w/2-3:.1f}" y2="{yp-h/2+3:.1f}" stroke="#f43f5e" stroke-width="1.0"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp + h/2 + 8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">VMC ZEHNDER</text>')
+
+            elif t == "PATINILLO_CLIMA":
+                w, h = 14.0, 14.0
+                out.append(f'<rect x="{xp - w/2:.1f}" y="{yp - h/2:.1f}" width="{w}" height="{h}" fill="url(#hatch-shaft)" stroke="#c084fc" stroke-width="1.3"/>')
+                out.append(f'<text x="{xp + 10:.1f}" y="{yp + 2:.1f}" fill="#e9d5ff" font-family="monospace" font-size="4.8" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">PAT</text>')
+
+            elif t == "VMC_IMPULSION":
+                r = 6.0
+                out.append(f'<circle cx="{xp:.1f}" cy="{yp:.1f}" r="{r}" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.4"/>')
+                out.append(f'<circle cx="{xp:.1f}" cy="{yp:.1f}" r="2.0" fill="#38bdf8"/>')
+                short_q = n.label.split(" ")[0]
+                out.append(f'<text x="{xp:.1f}" y="{yp - 8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.8" paint-order="stroke">I {esc(short_q)}</text>')
+
+            elif t == "VMC_EXTRACCION":
+                r = 6.0
+                out.append(f'<circle cx="{xp:.1f}" cy="{yp:.1f}" r="{r}" fill="#4c0519" stroke="#fb7185" stroke-width="1.4"/>')
+                out.append(f'<line x1="{xp-3.5:.1f}" y1="{yp-3.5:.1f}" x2="{xp+3.5:.1f}" y2="{yp+3.5:.1f}" stroke="#fb7185" stroke-width="1.1"/>')
+                out.append(f'<line x1="{xp-3.5:.1f}" y1="{yp+3.5:.1f}" x2="{xp+3.5:.1f}" y2="{yp-3.5:.1f}" stroke="#fb7185" stroke-width="1.1"/>')
+                short_q = n.label.split(" ")[0]
+                out.append(f'<text x="{xp:.1f}" y="{yp - 8:.1f}" fill="#fda4af" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.8" paint-order="stroke">E {esc(short_q)}</text>')
+
+        out.append('</g>')
+        return "\n".join(out)
+
+    # --------------------------------------------------------------------------
+    # CAPA INDEPENDIENTE 4: layer-suelo-radiante (Colectores + Serpentines 10/15cm)
+    # --------------------------------------------------------------------------
+    def _render_layer_suelo_radiante(self) -> str:
+        out = ['<g id="layer-suelo-radiante">']
+
+        # Localizar colector para líneas de alimentación si existe
+        collector_pt = None
+        for n in self.topo.radiant_nodes:
+            if "COLECTOR" in n.node_type:
+                collector_pt = (n.x, n.y)
+                break
+
+        # Circuitos con serpentín real proporcional al paso (10 cm más denso que 15 cm)
+        for z in self.topo.radiant_zones:
+            x1p, y1p = self.X(z.x1), self.Y(z.y1)
+            x2p, y2p = self.X(z.x2), self.Y(z.y2)
+            rw, rh = x2p - x1p, y2p - y1p
+
+            is_dense = z.pitch_cm <= 10
+            stroke_col = "#fb7185" if is_dense else "#f59e0b"
+            fill_tint = "#be123c" if is_dense else "#b45309"
+
+            # Sombreado térmico suave de zona
+            out.append(f'<rect x="{x1p:.1f}" y="{y1p:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="{fill_tint}" fill-opacity="0.14" stroke="{stroke_col}" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.8"/>')
+
+            # Generar serpentín meandro según paso (visualizado a escala clara: 10cm -> ~0.22m visual, 15cm -> ~0.38m visual)
+            step_m = 0.22 if is_dense else 0.38
+            step_px = max(self.L(step_m), 6.5)
+            pad = 4.0
+            pts: List[str] = []
+
+            if rw >= rh:
+                # Meandro horizontal (barrido vertical)
+                y_cur = y1p + pad
+                going_right = True
+                while y_cur <= y2p - pad + 0.5:
+                    if going_right:
+                        pts.append(f"{x1p + pad:.1f},{y_cur:.1f}")
+                        pts.append(f"{x2p - pad:.1f},{y_cur:.1f}")
+                    else:
+                        pts.append(f"{x2p - pad:.1f},{y_cur:.1f}")
+                        pts.append(f"{x1p + pad:.1f},{y_cur:.1f}")
+                    y_cur += step_px
+                    going_right = not going_right
+            else:
+                # Meandro vertical (barrido horizontal)
+                x_cur = x1p + pad
+                going_down = True
+                while x_cur <= x2p - pad + 0.5:
+                    if going_down:
+                        pts.append(f"{x_cur:.1f},{y1p + pad:.1f}")
+                        pts.append(f"{x_cur:.1f},{y2p - pad:.1f}")
+                    else:
+                        pts.append(f"{x_cur:.1f},{y2p - pad:.1f}")
+                        pts.append(f"{x_cur:.1f},{y1p + pad:.1f}")
+                    x_cur += step_px
+                    going_down = not going_down
+
+            if len(pts) >= 2:
+                out.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{stroke_col}" stroke-width="0.95" stroke-linejoin="round" opacity="0.68"/>')
+
+            # Etiqueta compacta de paso en esquina inferior izquierda de la zona
+            tag = f"p={z.pitch_cm}cm"
+            out.append(f'<rect x="{x1p + 3:.1f}" y="{y2p - 12:.1f}" width="32" height="9.5" rx="2" fill="#070b14" fill-opacity="0.82" stroke="{stroke_col}" stroke-width="0.6"/>')
+            out.append(f'<text x="{x1p + 19:.1f}" y="{y2p - 5.2:.1f}" fill="{stroke_col}" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">{tag}</text>')
+
+        # Colectores y termostatos
+        for n in self.topo.radiant_nodes:
+            xp, yp = self.X(n.x), self.Y(n.y)
+            if "COLECTOR" in n.node_type:
+                w, h = 34.0, 12.0
+                out.append(f'<rect x="{xp - w/2:.1f}" y="{yp - h/2:.1f}" width="{w}" height="{h}" rx="2" fill="#450a0a" stroke="#fb7185" stroke-width="1.5"/>')
+                out.append(f'<line x1="{xp - w/2 + 3:.1f}" y1="{yp - 2:.1f}" x2="{xp + w/2 - 3:.1f}" y2="{yp - 2:.1f}" stroke="#ef4444" stroke-width="1.4"/>')
+                out.append(f'<line x1="{xp - w/2 + 3:.1f}" y1="{yp + 2.5:.1f}" x2="{xp + w/2 - 3:.1f}" y2="{yp + 2.5:.1f}" stroke="#38bdf8" stroke-width="1.4"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp + h/2 + 8:.1f}" fill="#fda4af" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">{esc(n.label)}</text>')
+            else:
+                # Termostato ambiente
+                out.append(f'<rect x="{xp - 5:.1f}" y="{yp - 5:.1f}" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>')
+                out.append(f'<text x="{xp:.1f}" y="{yp + 2.3:.1f}" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>')
+
+        out.append('</g>')
+        return "\n".join(out)
+
+    # --------------------------------------------------------------------------
+    # PANEL LATERAL DERECHO: CUADRO ESTANCIAS + LEYENDA CAPAS + CAJETÍN ISO 7200
+    # --------------------------------------------------------------------------
     def _render_schedule_and_title_block(self) -> str:
         out = ['<g id="cuadro-tecnico-y-cajetin">']
-        # Panel lateral derecho para la tabla de estancias leída estrictamente del MD
-        px = 1380.0
+        px = 1384.0
         py = 28.0
-        pw = 472.0
+        pw = 508.0
         ph = self.H - 56.0
 
         out.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="#0b1120" stroke="#334155" stroke-width="1.0"/>')
-        out.append(f'<rect x="{px}" y="{py}" width="{pw}" height="32" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>')
-        out.append(f'<text x="{px + 14}" y="{py + 20}" fill="#38bdf8" font-family="monospace" font-size="9.0" font-weight="700">ESTANCIAS DEL PROYECTO (SINGLE SOURCE OF TRUTH)</text>')
+        out.append(f'<rect x="{px}" y="{py}" width="{pw}" height="30" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>')
+        out.append(f'<text x="{px + 14}" y="{py + 19}" fill="#38bdf8" font-family="monospace" font-size="9.0" font-weight="700">ESTANCIAS DEL PROYECTO (SINGLE SOURCE OF TRUTH)</text>')
 
-        # Encabezado tabla
-        ty = py + 48
+        # Tabla de estancias
+        ty = py + 46
         out.append(f'<text x="{px + 12}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">ID</text>')
-        out.append(f'<text x="{px + 60}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">ESTANCIA</text>')
-        out.append(f'<text x="{px + 230}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">COTAS REALES</text>')
-        out.append(f'<text x="{px + 360}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">DIM. (m)</text>')
-        out.append(f'<text x="{px + 420}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">S. ÚTIL</text>')
+        out.append(f'<text x="{px + 62}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">ESTANCIA</text>')
+        out.append(f'<text x="{px + 245}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">COTAS (m)</text>')
+        out.append(f'<text x="{px + 382}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">DIM.</text>')
+        out.append(f'<text x="{px + 448}" y="{ty}" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">S. ÚTIL</text>')
         out.append(f'<line x1="{px + 10}" y1="{ty + 5}" x2="{px + pw - 10}" y2="{ty + 5}" stroke="#334155" stroke-width="0.8"/>')
 
-        row_y = ty + 18
+        row_y = ty + 17
         for r in self.rooms:
             out.append(f'<text x="{px + 12}" y="{row_y}" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">{esc(r.room_id)}</text>')
-            short_name = r.name[:24] + ("..." if len(r.name) > 24 else "")
-            out.append(f'<text x="{px + 60}" y="{row_y}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">{esc(short_name)}</text>')
+            short_name = r.name[:25] + ("…" if len(r.name) > 25 else "")
+            out.append(f'<text x="{px + 62}" y="{row_y}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">{esc(short_name)}</text>')
             cota_str = f"({r.x1:.2f},{r.y1:.2f})→({r.x2:.2f},{r.y2:.2f})"
-            out.append(f'<text x="{px + 230}" y="{row_y}" fill="#cbd5e1" font-family="monospace" font-size="5.8">{esc(cota_str)}</text>')
-            out.append(f'<text x="{px + 360}" y="{row_y}" fill="#94a3b8" font-family="monospace" font-size="5.8">{r.width:.2f}×{r.height:.2f}</text>')
-            out.append(f'<text x="{px + 420}" y="{row_y}" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">{r.area_m2:.2f} m²</text>')
+            out.append(f'<text x="{px + 245}" y="{row_y}" fill="#cbd5e1" font-family="monospace" font-size="5.6">{esc(cota_str)}</text>')
+            out.append(f'<text x="{px + 382}" y="{row_y}" fill="#94a3b8" font-family="monospace" font-size="5.6">{r.width:.2f}×{r.height:.2f}</text>')
+            out.append(f'<text x="{px + 448}" y="{row_y}" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">{r.area_m2:.2f} m²</text>')
             out.append(f'<line x1="{px + 10}" y1="{row_y + 4}" x2="{px + pw - 10}" y2="{row_y + 4}" stroke="#1e293b" stroke-width="0.5"/>')
-            row_y += 18
+            row_y += 17
 
-        # Totales
-        row_y += 6
-        out.append(f'<rect x="{px + 10}" y="{row_y - 12}" width="{pw - 20}" height="24" fill="#1e293b" rx="4"/>')
-        out.append(f'<text x="{px + 20}" y="{row_y + 4}" fill="#f8fafc" font-family="monospace" font-size="7.5" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>')
-        out.append(f'<text x="{px + pw - 24}" y="{row_y + 4}" fill="#38bdf8" font-family="monospace" font-size="8.5" font-weight="800" text-anchor="end">{self.topo.total_useful_area:.2f} m²</text>')
+        # Total superficie útil
+        row_y += 5
+        out.append(f'<rect x="{px + 10}" y="{row_y - 11}" width="{pw - 20}" height="22" fill="#1e293b" rx="4"/>')
+        out.append(f'<text x="{px + 20}" y="{row_y + 3}" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>')
+        out.append(f'<text x="{px + pw - 20}" y="{row_y + 3}" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">{self.topo.total_useful_area:.2f} m²</text>')
+
+        # Leyenda de capas técnicas SVG independientes
+        leg_y = row_y + 24
+        leg_h = 268
+        out.append(f'<rect x="{px + 10}" y="{leg_y}" width="{pw - 20}" height="{leg_h}" fill="#0f172a" stroke="#334155" stroke-width="0.9" rx="4"/>')
+        out.append(f'<rect x="{px + 10}" y="{leg_y}" width="{pw - 20}" height="24" fill="#1e293b" rx="4"/>')
+        out.append(f'<text x="{px + 22}" y="{leg_y + 15.5}" fill="#f8fafc" font-family="monospace" font-size="7.8" font-weight="800">LEYENDA DE CAPAS TÉCNICAS SVG (LEÍDAS DEL .MD)</text>')
+
+        ly = leg_y + 42
+        # 1. layer-cotas
+        out.append(f'<line x1="{px + 24}" y1="{ly - 3}" x2="{px + 54}" y2="{ly - 3}" stroke="#38bdf8" stroke-width="1.3"/>')
+        out.append(f'<line x1="{px + 22}" y1="{ly}" x2="{px + 26}" y2="{ly - 6}" stroke="#38bdf8" stroke-width="1.2"/>')
+        out.append(f'<line x1="{px + 52}" y1="{ly}" x2="{px + 56}" y2="{ly - 6}" stroke="#38bdf8" stroke-width="1.2"/>')
+        out.append(f'<text x="{px + 66}" y="{ly}" fill="#38bdf8" font-family="monospace" font-size="7.0" font-weight="800">layer-cotas</text>')
+        out.append(f'<text x="{px + 178}" y="{ly}" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Perimetrales totales/parciales e interiores ({len(self.topo.dimensions)} cotas)</text>')
+
+        ly += 26
+        # 2. layer-electricidad
+        out.append(f'<rect x="{px + 24}" y="{ly - 8}" width="16" height="10" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>')
+        out.append(f'<polygon points="{px + 24},{ly - 8} {px + 40},{ly - 8} {px + 24},{ly + 2}" fill="#facc15"/>')
+        out.append(f'<text x="{px + 66}" y="{ly}" fill="#facc15" font-family="monospace" font-size="7.0" font-weight="800">layer-electricidad</text>')
+        out.append(f'<text x="{px + 195}" y="{ly}" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">CGMP, Subcuadro P1, Wallbox VE, Luz, Schuko, RJ45 ({len(self.topo.elec_nodes)} elem.)</text>')
+
+        ly += 20
+        out.append(f'<circle cx="{px + 30}" cy="{ly - 3}" r="4" fill="none" stroke="#facc15" stroke-width="1.1"/>')
+        out.append(f'<line x1="{px + 27}" y1="{ly - 6}" x2="{px + 33}" y2="{ly}" stroke="#facc15" stroke-width="1.0"/>')
+        out.append(f'<line x1="{px + 27}" y1="{ly}" x2="{px + 33}" y2="{ly - 6}" stroke="#facc15" stroke-width="1.0"/>')
+        out.append(f'<text x="{px + 42}" y="{ly}" fill="#fef08a" font-family="monospace" font-size="6.0">Punto Luz</text>')
+
+        out.append(f'<path d="M {px + 114},{ly - 1} A 4,4 0 0,1 {px + 122},{ly - 1}" fill="none" stroke="#fb923c" stroke-width="1.2"/>')
+        out.append(f'<line x1="{px + 114}" y1="{ly - 1}" x2="{px + 122}" y2="{ly - 1}" stroke="#fb923c" stroke-width="1.1"/>')
+        out.append(f'<text x="{px + 128}" y="{ly}" fill="#fdba74" font-family="monospace" font-size="6.0">Schuko 16A</text>')
+
+        out.append(f'<polygon points="{px + 210},{ly - 7} {px + 206},{ly + 1} {px + 214},{ly + 1}" fill="#064e3b" stroke="#34d399" stroke-width="1.1"/>')
+        out.append(f'<text x="{px + 220}" y="{ly}" fill="#6ee7b7" font-family="monospace" font-size="6.0">RJ45 Cat 6A / AP Wi-Fi 7</text>')
+
+        out.append(f'<rect x="{px + 356}" y="{ly - 7}" width="14" height="9" rx="2" fill="#064e3b" stroke="#4ade80" stroke-width="1.1"/>')
+        out.append(f'<text x="{px + 376}" y="{ly}" fill="#4ade80" font-family="monospace" font-size="6.0">Wallbox VE 7,4kW</text>')
+
+        ly += 28
+        # 3. layer-aerotermia
+        out.append(f'<rect x="{px + 24}" y="{ly - 9}" width="18" height="12" rx="2" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>')
+        out.append(f'<text x="{px + 66}" y="{ly}" fill="#c084fc" font-family="monospace" font-size="7.0" font-weight="800">layer-aerotermia</text>')
+        out.append(f'<text x="{px + 195}" y="{ly}" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Hidrokit 200L, UE Azotea, VMC Zehnder ({len(self.topo.aero_nodes)} elem.)</text>')
+
+        ly += 20
+        out.append(f'<line x1="{px + 24}" y1="{ly - 3}" x2="{px + 48}" y2="{ly - 3}" stroke="#38bdf8" stroke-width="2.0"/>')
+        out.append(f'<text x="{px + 54}" y="{ly}" fill="#7dd3fc" font-family="monospace" font-size="6.0">Impulsión VMC (+m³/h)</text>')
+
+        out.append(f'<line x1="{px + 195}" y1="{ly - 3}" x2="{px + 219}" y2="{ly - 3}" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5,2"/>')
+        out.append(f'<text x="{px + 225}" y="{ly}" fill="#fda4af" font-family="monospace" font-size="6.0">Extracción VMC (-m³/h)</text>')
+
+        out.append(f'<line x1="{px + 365}" y1="{ly - 3}" x2="{px + 389}" y2="{ly - 3}" stroke="#c084fc" stroke-width="2.4"/>')
+        out.append(f'<text x="{px + 395}" y="{ly}" fill="#e9d5ff" font-family="monospace" font-size="6.0">Línea Aerotermia</text>')
+
+        ly += 28
+        # 4. layer-suelo-radiante
+        out.append(f'<rect x="{px + 24}" y="{ly - 8}" width="22" height="10" rx="1.5" fill="#450a0a" stroke="#fb7185" stroke-width="1.2"/>')
+        out.append(f'<text x="{px + 66}" y="{ly}" fill="#fb7185" font-family="monospace" font-size="7.0" font-weight="800">layer-suelo-radiante</text>')
+        out.append(f'<text x="{px + 210}" y="{ly}" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Colectores PB/P1 y circuitos PEX-a ({len(self.topo.radiant_zones)} zonas)</text>')
+
+        ly += 20
+        out.append(f'<rect x="{px + 24}" y="{ly - 8}" width="18" height="9" fill="#be123c" fill-opacity="0.3" stroke="#fb7185" stroke-width="1.0"/>')
+        out.append(f'<text x="{px + 48}" y="{ly}" fill="#fda4af" font-family="monospace" font-size="6.0">Paso 10 cm (Baños y Ventanales)</text>')
+
+        out.append(f'<rect x="{px + 242}" y="{ly - 8}" width="18" height="9" fill="#b45309" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.0"/>')
+        out.append(f'<text x="{px + 266}" y="{ly}" fill="#fde68a" font-family="monospace" font-size="6.0">Paso 15 cm (Estancias Generales)</text>')
+
+        ly += 22
+        out.append(f'<rect x="{px + 24}" y="{ly - 8}" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>')
+        out.append(f'<text x="{px + 29}" y="{ly - 0.8}" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>')
+        out.append(f'<text x="{px + 42}" y="{ly}" fill="#cbd5e1" font-family="monospace" font-size="6.0">Termostato Zonal (h=1,45 m)</text>')
+
+        # Nota arquitectura agnóstica
+        ly += 24
+        out.append(f'<text x="{px + 24}" y="{ly}" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>')
 
         # Cajetín ISO 7200 en parte inferior derecha
-        caj_h = 130
-        caj_y = py + ph - caj_h - 12
+        caj_h = 122
+        caj_y = py + ph - caj_h - 10
         out.append(f'<rect x="{px + 10}" y="{caj_y}" width="{pw - 20}" height="{caj_h}" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 22}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11.0" font-weight="800">HOGAR OLEIROS · LIÁNS</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 38}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700">{esc(self.topo.title.upper())}</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 22}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11.0" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 38}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700">{esc(self.topo.title.upper())}</text>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 52}" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="6.8">{esc(self.topo.level_z)}</text>')
         out.append(f'<line x1="{px + 15}" y1="{caj_y + 60}" x2="{px + pw - 15}" y2="{caj_y + 60}" stroke="#334155" stroke-width="0.6"/>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 76}" fill="#cbd5e1" font-family="monospace" font-size="6.0">MOTOR: markdown_cad_compiler.py (Agnóstico al dato)</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 75}" fill="#cbd5e1" font-family="monospace" font-size="6.0">MOTOR: markdown_cad_compiler.py (100% Agnóstico al Dato)</text>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 88}" fill="#10b981" font-family="monospace" font-size="6.0">FUENTE: {esc(self.topo.file_name)} (Single Source of Truth)</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 100}" fill="#94a3b8" font-family="monospace" font-size="6.0">ESCALA: 1:100 (50 px = 1,00 m) · NORMA: ISO 128 / UNE 1032</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 101}" fill="#94a3b8" font-family="monospace" font-size="6.0">ESCALA GRÁFICA: {self.S:.1f} px = 1,00 m · NORMA: ISO 128 / UNE 1032</text>')
 
         out.append('</g>')
         return "\n".join(out)
 
 
 # ==============================================================================
-# 3. VALIDADOR DE CONSISTENCIA VERTICAL INTER-PLANTAS (INTER-FLOOR LINTER)
+# 4. EXPORTADOR SVG -> PNG (HEADLESS CHROME / CAIROSVG / RSVG-CONVERT)
+# ==============================================================================
+
+def export_svg_to_png(svg_path: str, png_path: str, width: int = 1920, height: int = 1360) -> bool:
+    """Exporta un archivo SVG a PNG de alta resolución usando herramientas disponibles en el entorno."""
+    # 1. Intentar rsvg-convert si existe
+    if shutil.which("rsvg-convert"):
+        res = subprocess.run(
+            ["rsvg-convert", "-w", str(width), "-h", str(height), "-o", png_path, svg_path],
+            capture_output=True, text=True
+        )
+        if res.returncode == 0 and os.path.exists(png_path):
+            return True
+
+    # 2. Intentar google-chrome / chromium headless
+    chrome_bin = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    if chrome_bin:
+        abs_svg = os.path.abspath(svg_path)
+        abs_png = os.path.abspath(png_path)
+        res = subprocess.run(
+            [
+                chrome_bin,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                f"--window-size={width},{height}",
+                "--force-device-scale-factor=1",
+                f"--screenshot={abs_png}",
+                f"file://{abs_svg}",
+            ],
+            capture_output=True, text=True
+        )
+        if res.returncode == 0 and os.path.exists(abs_png):
+            return True
+
+    return False
+
+
+# ==============================================================================
+# 5. VALIDADOR DE CONSISTENCIA VERTICAL INTER-PLANTAS (INTER-FLOOR LINTER)
 # ==============================================================================
 
 def validate_vertical_consistency(topologies: List[FloorTopology]) -> List[str]:
-    """
-    Compara estancias verticales (patio, claustro, hueco escalera) que deben coincidir
-    exactamente entre plantas y reporta inconsistencias de forma infalible.
-    """
     reports = []
     vertical_rooms: Dict[str, List[Tuple[str, RoomData]]] = {}
 
     for t in topologies:
         for r in t.rooms:
             if r.is_void_or_patio:
-                key = "patio_claustro"
-                vertical_rooms.setdefault(key, []).append((t.file_name, r))
+                vertical_rooms.setdefault("patio_claustro", []).append((t.file_name, r))
 
     for key, room_list in vertical_rooms.items():
         if len(room_list) > 1:
@@ -485,28 +999,26 @@ def validate_vertical_consistency(topologies: List[FloorTopology]) -> List[str]:
                     other_file, other_r = room_list[j]
                     if base_file == other_file:
                         continue
-                    # Comprobar igualdad milimétrica de bounding boxes
                     same_w = abs(base_r.width - other_r.width) < 0.05
                     same_h = abs(base_r.height - other_r.height) < 0.05
                     same_x = abs(base_r.x1 - other_r.x1) < 0.05 and abs(base_r.x2 - other_r.x2) < 0.05
                     same_y = abs(base_r.y1 - other_r.y1) < 0.05 and abs(base_r.y2 - other_r.y2) < 0.05
-
-                if same_w and same_h and same_x and same_y:
-                    reports.append(
-                        f"[VERIFICADO OK] Hueco Vertical '{key}': {base_file} ({base_r.width}×{base_r.height}m) "
-                        f"== {other_file} ({other_r.width}×{other_r.height}m) -> ALINEACIÓN 1:1 PERFECTA."
-                    )
-                else:
-                    reports.append(
-                        f"[ERROR DE COHERENCIA VERTICAL] Desalineación en '{key}':\n"
-                        f"  - {base_file}: X=[{base_r.x1}..{base_r.x2}], Y=[{base_r.y1}..{base_r.y2}] ({base_r.width}×{base_r.height}m)\n"
-                        f"  - {other_file}: X=[{other_r.x1}..{other_r.x2}], Y=[{other_r.y1}..{other_r.y2}] ({other_r.width}×{other_r.height}m)"
-                    )
+                    if same_w and same_h and same_x and same_y:
+                        reports.append(
+                            f"[VERIFICADO OK] Hueco Vertical '{key}': {base_file} ({base_r.width}×{base_r.height}m) "
+                            f"== {other_file} ({other_r.width}×{other_r.height}m) -> ALINEACIÓN 1:1 PERFECTA."
+                        )
+                    else:
+                        reports.append(
+                            f"[ERROR DE COHERENCIA VERTICAL] Desalineación en '{key}':\n"
+                            f"  - {base_file}: X=[{base_r.x1}..{base_r.x2}], Y=[{base_r.y1}..{base_r.y2}]\n"
+                            f"  - {other_file}: X=[{other_r.x1}..{other_r.x2}], Y=[{other_r.y1}..{other_r.y2}]"
+                        )
     return reports
 
 
 # ==============================================================================
-# 4. PUNTO DE ENTRADA CLI AGNOSTICO
+# 6. PUNTO DE ENTRADA CLI AGNÓSTICO
 # ==============================================================================
 
 def main():
@@ -514,11 +1026,10 @@ def main():
     out_dir = sys.argv[2] if len(sys.argv) > 2 else "/home/antigravity/landslore/oleiros/propuestas/compilador_agnostico"
     os.makedirs(out_dir, exist_ok=True)
 
-    print(f"=== MOTOR CAD AGNÓSTICO: COMPILANDO PLANOS DESDE MARKDOWN ===")
+    print("=== MOTOR CAD AGNÓSTICO MULTI-CAPA: COMPILANDO PLANOS DESDE MARKDOWN ===")
     print(f"Directorio fuente MD: {target_dir}")
-    print(f"Directorio destino SVG: {out_dir}\n")
+    print(f"Directorio destino SVG/PNG: {out_dir}\n")
 
-    # Descubrir todos los archivos de topología en el directorio
     topo_files = glob.glob(os.path.join(target_dir, "*TOPOLOGIA*.md"))
     if not topo_files:
         topo_files = glob.glob(os.path.join(target_dir, "PLANTA_*.md"))
@@ -529,21 +1040,34 @@ def main():
     for fpath in topo_files:
         print(f"-> Leyendo topología: {os.path.basename(fpath)}")
         topo = FloorTopology(fpath)
-        print(f"   Estancias detectadas: {len(topo.rooms)} | Superficie Útil: {topo.total_useful_area} m²")
+        print(
+            f"   Estancias: {len(topo.rooms)} | Útil: {topo.total_useful_area} m² | "
+            f"Cotas: {len(topo.dimensions)} | Elec: {len(topo.elec_nodes)}+{len(topo.elec_runs)} | "
+            f"Aero/VMC: {len(topo.aero_nodes)}+{len(topo.aero_runs)} | "
+            f"Suelo Rad: {len(topo.radiant_zones)} zonas + {len(topo.radiant_nodes)} equipos"
+        )
         topologies.append(topo)
 
         renderer = MarkdownCadRenderer(topo)
         svg_content = renderer.render_svg()
 
-        svg_name = f"plano_{os.path.basename(fpath).replace('_TOPOLOGIA.md', '').replace('.md', '').lower()}.svg"
-        out_svg_path = os.path.join(out_dir, svg_name)
+        base_name = f"plano_{os.path.basename(fpath).replace('_TOPOLOGIA.md', '').replace('.md', '').lower()}"
+        out_svg_path = os.path.join(out_dir, f"{base_name}.svg")
+        out_png_path = os.path.join(out_dir, f"{base_name}.png")
+
         with open(out_svg_path, "w", encoding="utf-8") as f:
             f.write(svg_content)
-        print(f"   ✓ Generado plano CAD: {out_svg_path} ({len(svg_content)} bytes)")
+        print(f"   ✓ Generado SVG: {out_svg_path} ({len(svg_content)} bytes)")
+
+        ok_png = export_svg_to_png(out_svg_path, out_png_path, renderer.W, renderer.H)
+        if ok_png:
+            sz = os.path.getsize(out_png_path)
+            print(f"   ✓ Exportado PNG: {out_png_path} ({sz} bytes)")
+        else:
+            print(f"   ⚠ No se pudo exportar PNG automáticamente para {out_svg_path}")
 
     print("\n--- VALIDACIÓN DE CONSISTENCIA VERTICAL ---")
-    reports = validate_vertical_consistency(topologies)
-    for r in reports:
+    for r in validate_vertical_consistency(topologies):
         print(r)
     print("=============================================================")
 

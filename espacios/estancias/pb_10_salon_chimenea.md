@@ -32,9 +32,9 @@
 
 ## 2. Instalaciones, Clima y Confort
 
-* **Climatización:** Suelo radiante y refrescante con termostato independiente.
-* **Ventilación VMC:** Bocatomas de **Impulsión VMC-I (40 m³/h)** integradas en foso perimetral lineal de falso techo.
-* **Audiovisual:** Tomas empotradas para pantalla de 75-85", canalizaciones de altavoces surround empotrados en falso techo e hilo musical zonal.
+* **Suelo Radiante (`layer-suelo-radiante`):** Doble circuito general `SR-PB-08A/B` a **paso 15 cm** en zona central de salón y comedor, más circuito perimetral `SR-PB-09` a **paso 10 cm** en toda la franja de grandes ventanales Sur (`Y = 17.35..18.30 m`). Termostatos zonales `SR-TH05` (Salón) y `SR-TH06` (Comedor).
+* **Ventilación VMC (`layer-aerotermia`):** Dos bocas de impulsión de aire nuevo *Zehnder ComfoTube Ø90 mm*: `VMC-I02` (`+60 m³/h` en Salón) y `VMC-I03` (`+40 m³/h` en Comedor).
+* **Electricidad y Red RJ45 (`layer-electricidad`):** Escenas DALI `EL-L10` y `EL-L11`, bloque multimedia de 6 tomas Schuko (`EL-S08`) + toma doble RJ45 Cat 6A (`EL-R02`) tras TV 77", base doble en comedor (`EL-S09`) y Punto de Acceso Wi-Fi 7 PoE (`EL-R03` / `AP-PB`) en techo central.
 
 ---
 
