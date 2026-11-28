@@ -352,11 +352,13 @@ class FloorTopology:
 # ==============================================================================
 
 class MarkdownCadRenderer:
-    def __init__(self, topology: FloorTopology, enabled_layers: Optional[List[str]] = None):
+    def __init__(self, topology: FloorTopology, enabled_layers: Optional[List[str]] = None,
+                 sheet_subtitle: str = "PLANO INTEGRADO MULTI-CAPA (4 DISCIPLINAS)"):
         self.topo = topology
         self.rooms = topology.rooms
         self.W = 1920
         self.H = 1360
+        self.sheet_subtitle = sheet_subtitle
         self.enabled_layers = set(enabled_layers) if enabled_layers is not None else {
             "layer-cotas", "layer-electricidad", "layer-aerotermia", "layer-suelo-radiante"
         }
@@ -926,13 +928,13 @@ class MarkdownCadRenderer:
         caj_h = 122
         caj_y = py + ph - caj_h - 10
         out.append(f'<rect x="{px + 10}" y="{caj_y}" width="{pw - 20}" height="{caj_h}" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 22}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11.0" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 38}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700">{esc(self.topo.title.upper())}</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 52}" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="6.8">{esc(self.topo.level_z)}</text>')
-        out.append(f'<line x1="{px + 15}" y1="{caj_y + 60}" x2="{px + pw - 15}" y2="{caj_y + 60}" stroke="#334155" stroke-width="0.6"/>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 75}" fill="#cbd5e1" font-family="monospace" font-size="6.0">MOTOR: markdown_cad_compiler.py (100% Agnóstico al Dato)</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 88}" fill="#10b981" font-family="monospace" font-size="6.0">FUENTE: {esc(self.topo.file_name)} (Single Source of Truth)</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 101}" fill="#94a3b8" font-family="monospace" font-size="6.0">ESCALA GRÁFICA: {self.S:.1f} px = 1,00 m · NORMA: ISO 128 / UNE 1032</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 20}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 35}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">{esc(self.topo.title.upper())}</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 49}" fill="#fbbf24" font-family="monospace" font-size="6.8" font-weight="800">{esc(self.sheet_subtitle)}</text>')
+        out.append(f'<line x1="{px + 15}" y1="{caj_y + 57}" x2="{px + pw - 15}" y2="{caj_y + 57}" stroke="#334155" stroke-width="0.6"/>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 72}" fill="#cbd5e1" font-family="monospace" font-size="6.0">MOTOR: markdown_cad_compiler.py (100% Agnóstico al Dato)</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 85}" fill="#10b981" font-family="monospace" font-size="6.0">FUENTE: {esc(self.topo.file_name)} (Single Source of Truth)</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 98}" fill="#94a3b8" font-family="monospace" font-size="6.0">ESCALA GRÁFICA: {self.S:.1f} px = 1,00 m · NORMA: ISO 128 / UNE 1032</text>')
 
         out.append('</g>')
         return "\n".join(out)
@@ -1021,10 +1023,35 @@ def validate_vertical_consistency(topologies: List[FloorTopology]) -> List[str]:
 # 6. PUNTO DE ENTRADA CLI AGNÓSTICO
 # ==============================================================================
 
+LAYER_SHEETS = [
+    ("cotas", ["layer-cotas"], "CAPA 1: COTAS INTERIORES Y PERIMETRALES (layer-cotas)"),
+    ("electricidad", ["layer-electricidad"], "CAPA 2: ELECTRICIDAD, WALLBOX VE Y RJ45 (layer-electricidad)"),
+    ("aerotermia", ["layer-aerotermia"], "CAPA 3: AEROTERMIA 200L Y VMC ZEHNDER (layer-aerotermia)"),
+    ("suelo_radiante", ["layer-suelo-radiante"], "CAPA 4: SUELO RADIANTE-REFRESCANTE 10/15cm (layer-suelo-radiante)"),
+]
+
+
+def _compile_and_export(topo: FloorTopology, out_dir: str, file_stem: str,
+                        enabled_layers: Optional[List[str]], subtitle: str):
+    renderer = MarkdownCadRenderer(topo, enabled_layers=enabled_layers, sheet_subtitle=subtitle)
+    svg_content = renderer.render_svg()
+    out_svg_path = os.path.join(out_dir, f"{file_stem}.svg")
+    out_png_path = os.path.join(out_dir, f"{file_stem}.png")
+
+    with open(out_svg_path, "w", encoding="utf-8") as f:
+        f.write(svg_content)
+
+    ok_png = export_svg_to_png(out_svg_path, out_png_path, renderer.W, renderer.H)
+    status_png = f"PNG {os.path.getsize(out_png_path)} B" if ok_png else "PNG FAIL"
+    print(f"   ✓ {file_stem}.svg ({len(svg_content)} B) + {status_png}")
+
+
 def main():
     target_dir = sys.argv[1] if len(sys.argv) > 1 else "/home/antigravity/landslore/oleiros/espacios"
     out_dir = sys.argv[2] if len(sys.argv) > 2 else "/home/antigravity/landslore/oleiros/propuestas/compilador_agnostico"
+    capas_dir = os.path.join(out_dir, "capas")
     os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(capas_dir, exist_ok=True)
 
     print("=== MOTOR CAD AGNÓSTICO MULTI-CAPA: COMPILANDO PLANOS DESDE MARKDOWN ===")
     print(f"Directorio fuente MD: {target_dir}")
@@ -1048,23 +1075,14 @@ def main():
         )
         topologies.append(topo)
 
-        renderer = MarkdownCadRenderer(topo)
-        svg_content = renderer.render_svg()
-
         base_name = f"plano_{os.path.basename(fpath).replace('_TOPOLOGIA.md', '').replace('.md', '').lower()}"
-        out_svg_path = os.path.join(out_dir, f"{base_name}.svg")
-        out_png_path = os.path.join(out_dir, f"{base_name}.png")
 
-        with open(out_svg_path, "w", encoding="utf-8") as f:
-            f.write(svg_content)
-        print(f"   ✓ Generado SVG: {out_svg_path} ({len(svg_content)} bytes)")
+        # 1. Plano integrado completo (todas las capas)
+        _compile_and_export(topo, out_dir, base_name, None, "PLANO INTEGRADO MULTI-CAPA (4 DISCIPLINAS)")
 
-        ok_png = export_svg_to_png(out_svg_path, out_png_path, renderer.W, renderer.H)
-        if ok_png:
-            sz = os.path.getsize(out_png_path)
-            print(f"   ✓ Exportado PNG: {out_png_path} ({sz} bytes)")
-        else:
-            print(f"   ⚠ No se pudo exportar PNG automáticamente para {out_svg_path}")
+        # 2. Láminas individuales por disciplina técnica
+        for suffix, layers, subtitle in LAYER_SHEETS:
+            _compile_and_export(topo, capas_dir, f"{base_name}_{suffix}", layers, subtitle)
 
     print("\n--- VALIDACIÓN DE CONSISTENCIA VERTICAL ---")
     for r in validate_vertical_consistency(topologies):
