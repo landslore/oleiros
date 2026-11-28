@@ -981,6 +981,278 @@ def export_svg_to_png(svg_path: str, png_path: str, width: int = 1920, height: i
 
 
 # ==============================================================================
+# 4B. EXPORTADOR CAD DXF R2010 EN ESCALA REAL 1:1 (METROS · QCAD / AUTOCAD)
+# ==============================================================================
+
+def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
+    """
+    Compila la topología y las 4 capas técnicas desde el Markdown a un archivo DXF R2010
+    en escala real 1:1 (1 unidad = 1,00 metro), con Norte arriba (Y creciente hacia Norte),
+    compatible con QCAD, LibreCAD, AutoCAD, FreeCAD, ArchiCAD y Revit.
+    """
+    try:
+        import ezdxf
+        from ezdxf.enums import TextEntityAlignment
+    except ImportError:
+        return False
+
+    doc = ezdxf.new("R2010", setup=True)
+    doc.header["$INSUNITS"] = 6  # 6 = Metros
+    msp = doc.modelspace()
+
+    # Definir capas CAD estándar con colores ACI y grosores ISO
+    layers_cfg = [
+        ("00_EJES", 8, "DASHDOT", 13),
+        ("01_MUROS", 7, "CONTINUOUS", 35),
+        ("02_ESTANCIAS_TEXTOS", 4, "CONTINUOUS", 18),
+        ("03_COTAS", 140, "CONTINUOUS", 18),
+        ("04_ELECTRICIDAD", 2, "CONTINUOUS", 25),
+        ("05_AEROTERMIA_VMC", 150, "CONTINUOUS", 25),
+        ("06_SUELO_RADIANTE", 30, "CONTINUOUS", 18),
+        ("07_CAJETIN", 7, "CONTINUOUS", 25),
+    ]
+    for lname, color, ltype, lw in layers_cfg:
+        if lname not in doc.layers:
+            doc.layers.add(lname, color=color, linetype=ltype, lineweight=lw)
+
+    min_x, min_y, max_x, max_y = topo.bounding_box
+
+    # En CAD Y crece hacia arriba (Norte arriba = invertir Y respecto al eje Y del MD)
+    def cy(ym: float) -> float:
+        return round(max_y - ym, 4)
+
+    def add_text(text: str, x: float, y: float, height: float, layer: str,
+                 color: int = 256, align=TextEntityAlignment.MIDDLE_CENTER, rotation: float = 0.0):
+        t = msp.add_text(
+            text,
+            dxfattribs={"layer": layer, "height": height, "color": color, "rotation": rotation}
+        )
+        t.set_placement((x, y), align=align)
+
+    # 0. Ejes estructurales
+    x_coords = sorted(list({round(r.x1, 2) for r in topo.rooms} | {round(r.x2, 2) for r in topo.rooms}))
+    y_coords = sorted(list({round(r.y1, 2) for r in topo.rooms} | {round(r.y2, 2) for r in topo.rooms}))
+    for xm in x_coords:
+        msp.add_line((xm, cy(min_y) + 0.6), (xm, cy(max_y) - 0.6), dxfattribs={"layer": "00_EJES"})
+    for ym in y_coords:
+        msp.add_line((min_x - 0.6, cy(ym)), (max_x + 0.6, cy(ym)), dxfattribs={"layer": "00_EJES"})
+
+    # 1. Muros y sellos de estancia
+    for r in topo.rooms:
+        pts = [
+            (r.x1, cy(r.y1)),
+            (r.x2, cy(r.y1)),
+            (r.x2, cy(r.y2)),
+            (r.x1, cy(r.y2)),
+        ]
+        col_wall = 3 if (r.is_void_or_patio or r.is_green_or_garden) else 256
+        msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "01_MUROS", "color": col_wall})
+
+        if r.is_void_or_patio:
+            msp.add_line((r.x1, cy(r.y1)), (r.x2, cy(r.y2)), dxfattribs={"layer": "01_MUROS", "color": 3, "linetype": "DASHED"})
+            msp.add_line((r.x2, cy(r.y1)), (r.x1, cy(r.y2)), dxfattribs={"layer": "01_MUROS", "color": 3, "linetype": "DASHED"})
+            cx_p = (r.x1 + r.x2) / 2.0
+            cy_p = cy((r.y1 + r.y2) / 2.0)
+            msp.add_circle((cx_p, cy_p), 0.65, dxfattribs={"layer": "01_MUROS", "color": 1})
+            msp.add_circle((cx_p, cy_p), 0.22, dxfattribs={"layer": "01_MUROS", "color": 30})
+
+        cx_r = (r.x1 + r.x2) / 2.0
+        cy_r = cy((r.y1 + r.y2) / 2.0) + (0.85 if r.is_void_or_patio else (0.45 if r.height >= 2.8 else 0.0))
+        add_text(r.room_id, cx_r, cy_r + 0.24, 0.16, "02_ESTANCIAS_TEXTOS", color=4)
+        add_text(r.name[:26], cx_r, cy_r, 0.14, "02_ESTANCIAS_TEXTOS", color=7)
+        add_text(f"{r.area_m2:.2f} m2", cx_r, cy_r - 0.22, 0.13, "02_ESTANCIAS_TEXTOS", color=3)
+
+    # 2. Capa Cotas (03_COTAS)
+    for d in topo.dimensions:
+        is_horiz = abs(d.y2 - d.y1) <= abs(d.x2 - d.x1)
+        is_total = "total" in d.dim_type
+        is_interior = "interior" in d.dim_type
+        col = 4 if is_total else (8 if is_interior else 7)
+        tick = 0.12
+
+        if is_horiz:
+            y_base = cy(d.y1)
+            y_dim = cy(d.y1 + d.offset_m)
+            if not is_interior and abs(d.offset_m) > 0.01:
+                sgn = 1.0 if y_dim > y_base else -1.0
+                msp.add_line((d.x1, y_base + sgn * 0.08), (d.x1, y_dim + sgn * 0.15), dxfattribs={"layer": "03_COTAS", "color": col})
+                msp.add_line((d.x2, y_base + sgn * 0.08), (d.x2, y_dim + sgn * 0.15), dxfattribs={"layer": "03_COTAS", "color": col})
+            msp.add_line((d.x1, y_dim), (d.x2, y_dim), dxfattribs={"layer": "03_COTAS", "color": col})
+            msp.add_line((d.x1 - tick, y_dim - tick), (d.x1 + tick, y_dim + tick), dxfattribs={"layer": "03_COTAS", "color": col})
+            msp.add_line((d.x2 - tick, y_dim - tick), (d.x2 + tick, y_dim + tick), dxfattribs={"layer": "03_COTAS", "color": col})
+            add_text(d.measure_str, (d.x1 + d.x2) / 2.0, y_dim + 0.16, 0.16 if is_total else 0.13, "03_COTAS", color=col)
+        else:
+            x_base = d.x1
+            x_dim = d.x1 + d.offset_m
+            y1c, y2c = cy(d.y1), cy(d.y2)
+            if not is_interior and abs(d.offset_m) > 0.01:
+                sgn = 1.0 if d.offset_m > 0 else -1.0
+                msp.add_line((x_base + sgn * 0.08, y1c), (x_dim + sgn * 0.15, y1c), dxfattribs={"layer": "03_COTAS", "color": col})
+                msp.add_line((x_base + sgn * 0.08, y2c), (x_dim + sgn * 0.15, y2c), dxfattribs={"layer": "03_COTAS", "color": col})
+            msp.add_line((x_dim, y1c), (x_dim, y2c), dxfattribs={"layer": "03_COTAS", "color": col})
+            msp.add_line((x_dim - tick, y1c - tick), (x_dim + tick, y1c + tick), dxfattribs={"layer": "03_COTAS", "color": col})
+            msp.add_line((x_dim - tick, y2c - tick), (x_dim + tick, y2c + tick), dxfattribs={"layer": "03_COTAS", "color": col})
+            add_text(d.measure_str, x_dim - 0.16, (y1c + y2c) / 2.0, 0.16 if is_total else 0.13, "03_COTAS", color=col, rotation=90.0)
+
+    # 3. Capa Electricidad (04_ELECTRICIDAD)
+    for run in topo.elec_runs:
+        pts = [(px, cy(py)) for px, py in run.points]
+        is_data = "DATOS" in run.run_type or "RJ45" in run.run_type
+        msp.add_lwpolyline(pts, dxfattribs={
+            "layer": "04_ELECTRICIDAD",
+            "color": 3 if is_data else 2,
+            "linetype": "DASHED"
+        })
+
+    for n in topo.elec_nodes:
+        nx, ny = n.x, cy(n.y)
+        t = n.node_type
+        if t in ("CGMP", "SUBCUADRO"):
+            w, h = 0.55, 0.30
+            msp.add_lwpolyline([(nx-w/2, ny-h/2), (nx+w/2, ny-h/2), (nx+w/2, ny+h/2), (nx-w/2, ny+h/2)],
+                               close=True, dxfattribs={"layer": "04_ELECTRICIDAD", "color": 2})
+            msp.add_line((nx-w/2, ny-h/2), (nx+w/2, ny+h/2), dxfattribs={"layer": "04_ELECTRICIDAD", "color": 2})
+            add_text(n.label, nx, ny + 0.25, 0.13, "04_ELECTRICIDAD", color=2)
+        elif t == "WALLBOX":
+            w, h = 0.50, 0.32
+            msp.add_lwpolyline([(nx-w/2, ny-h/2), (nx+w/2, ny-h/2), (nx+w/2, ny+h/2), (nx-w/2, ny+h/2)],
+                               close=True, dxfattribs={"layer": "04_ELECTRICIDAD", "color": 3})
+            add_text(n.label, nx, ny - 0.28, 0.12, "04_ELECTRICIDAD", color=3)
+        elif t == "LUZ":
+            r = 0.13
+            msp.add_circle((nx, ny), r, dxfattribs={"layer": "04_ELECTRICIDAD", "color": 2})
+            msp.add_line((nx-r*0.7, ny-r*0.7), (nx+r*0.7, ny+r*0.7), dxfattribs={"layer": "04_ELECTRICIDAD", "color": 2})
+            msp.add_line((nx-r*0.7, ny+r*0.7), (nx+r*0.7, ny-r*0.7), dxfattribs={"layer": "04_ELECTRICIDAD", "color": 2})
+            add_text(n.label, nx + 0.22, ny + 0.12, 0.10, "04_ELECTRICIDAD", color=2)
+        elif t == "SCHUKO":
+            msp.add_arc((nx, ny), 0.11, 0, 180, dxfattribs={"layer": "04_ELECTRICIDAD", "color": 30})
+            msp.add_line((nx-0.11, ny), (nx+0.11, ny), dxfattribs={"layer": "04_ELECTRICIDAD", "color": 30})
+            msp.add_line((nx, ny+0.11), (nx, ny+0.19), dxfattribs={"layer": "04_ELECTRICIDAD", "color": 30})
+            add_text(n.label, nx, ny - 0.18, 0.10, "04_ELECTRICIDAD", color=30)
+        elif t == "RJ45":
+            msp.add_lwpolyline([(nx, ny+0.14), (nx-0.12, ny-0.10), (nx+0.12, ny-0.10)],
+                               close=True, dxfattribs={"layer": "04_ELECTRICIDAD", "color": 3})
+            add_text(n.label, nx, ny - 0.22, 0.10, "04_ELECTRICIDAD", color=3)
+
+    # 4. Capa Aerotermia y VMC Zehnder (05_AEROTERMIA_VMC)
+    for run in topo.aero_runs:
+        pts = [(px, cy(py)) for px, py in run.points]
+        if "IMPULSION" in run.run_type:
+            col, lt = 150, "CONTINUOUS"
+        elif "EXTRACCION" in run.run_type:
+            col, lt = 1, "DASHED"
+        else:
+            col, lt = 6, "CONTINUOUS"
+        msp.add_lwpolyline(pts, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": col, "linetype": lt})
+
+    for n in topo.aero_nodes:
+        nx, ny = n.x, cy(n.y)
+        t = n.node_type
+        if t == "HIDROKIT":
+            w, h = 0.65, 0.50
+            msp.add_lwpolyline([(nx-w/2, ny-h/2), (nx+w/2, ny-h/2), (nx+w/2, ny+h/2), (nx-w/2, ny+h/2)],
+                               close=True, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 6})
+            msp.add_circle((nx, ny), 0.15, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 6})
+            add_text("HIDROKIT 200L", nx, ny + 0.36, 0.12, "05_AEROTERMIA_VMC", color=6)
+        elif t == "UNIDAD_EXTERIOR":
+            w, h = 0.85, 0.48
+            msp.add_lwpolyline([(nx-w/2, ny-h/2), (nx+w/2, ny-h/2), (nx+w/2, ny+h/2), (nx-w/2, ny+h/2)],
+                               close=True, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 6, "linetype": "DASHED"})
+            msp.add_circle((nx - 0.18, ny), 0.15, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 6})
+            add_text("UE AZOTEA +6.5m", nx, ny + 0.35, 0.12, "05_AEROTERMIA_VMC", color=6)
+        elif t == "VMC_CENTRAL":
+            w, h = 0.65, 0.45
+            msp.add_lwpolyline([(nx-w/2, ny-h/2), (nx+w/2, ny-h/2), (nx+w/2, ny+h/2), (nx-w/2, ny+h/2)],
+                               close=True, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 150})
+            msp.add_line((nx-w/2, ny-h/2), (nx+w/2, ny+h/2), dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 150})
+            msp.add_line((nx-w/2, ny+h/2), (nx+w/2, ny-h/2), dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 1})
+            add_text("VMC ZEHNDER", nx, ny - 0.34, 0.12, "05_AEROTERMIA_VMC", color=150)
+        elif t == "PATINILLO_CLIMA":
+            w = 0.35
+            msp.add_lwpolyline([(nx-w/2, ny-w/2), (nx+w/2, ny-w/2), (nx+w/2, ny+w/2), (nx-w/2, ny+w/2)],
+                               close=True, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 6})
+            msp.add_line((nx-w/2, ny-w/2), (nx+w/2, ny+w/2), dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 6})
+            add_text("PAT", nx + 0.28, ny, 0.10, "05_AEROTERMIA_VMC", color=6)
+        elif t == "VMC_IMPULSION":
+            msp.add_circle((nx, ny), 0.15, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 150})
+            msp.add_circle((nx, ny), 0.05, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 150})
+            add_text(f"I {n.label.split(' ')[0]}", nx, ny + 0.24, 0.11, "05_AEROTERMIA_VMC", color=150)
+        elif t == "VMC_EXTRACCION":
+            msp.add_circle((nx, ny), 0.15, dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 1})
+            msp.add_line((nx-0.10, ny-0.10), (nx+0.10, ny+0.10), dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 1})
+            msp.add_line((nx-0.10, ny+0.10), (nx+0.10, ny-0.10), dxfattribs={"layer": "05_AEROTERMIA_VMC", "color": 1})
+            add_text(f"E {n.label.split(' ')[0]}", nx, ny + 0.24, 0.11, "05_AEROTERMIA_VMC", color=1)
+
+    # 5. Capa Suelo Radiante (06_SUELO_RADIANTE) — Serpentines a paso real (0.10 m / 0.15 m)
+    for z in topo.radiant_zones:
+        is_dense = z.pitch_cm <= 10
+        col = 1 if is_dense else 30
+        y_top, y_bot = cy(z.y1), cy(z.y2)
+        # Contorno de zona
+        msp.add_lwpolyline([(z.x1, y_top), (z.x2, y_top), (z.x2, y_bot), (z.x1, y_bot)],
+                           close=True, dxfattribs={"layer": "06_SUELO_RADIANTE", "color": col, "linetype": "DASHED"})
+        # Serpentín real en metros (paso 0.10 m ó 0.15 m; visualizado con paso real exacto)
+        step = z.pitch_cm / 100.0
+        pad = 0.08
+        pts_sr: List[Tuple[float, float]] = []
+        if (z.x2 - z.x1) >= (z.y2 - z.y1):
+            y_cur = y_bot + pad
+            go_r = True
+            while y_cur <= y_top - pad + 1e-4:
+                if go_r:
+                    pts_sr.append((z.x1 + pad, y_cur))
+                    pts_sr.append((z.x2 - pad, y_cur))
+                else:
+                    pts_sr.append((z.x2 - pad, y_cur))
+                    pts_sr.append((z.x1 + pad, y_cur))
+                y_cur += step
+                go_r = not go_r
+        else:
+            x_cur = z.x1 + pad
+            go_u = True
+            while x_cur <= z.x2 - pad + 1e-4:
+                if go_u:
+                    pts_sr.append((x_cur, y_bot + pad))
+                    pts_sr.append((x_cur, y_top - pad))
+                else:
+                    pts_sr.append((x_cur, y_top - pad))
+                    pts_sr.append((x_cur, y_bot + pad))
+                x_cur += step
+                go_u = not go_u
+
+        if len(pts_sr) >= 2:
+            msp.add_lwpolyline(pts_sr, dxfattribs={"layer": "06_SUELO_RADIANTE", "color": col})
+        add_text(f"p={z.pitch_cm}cm", z.x1 + 0.45, y_bot + 0.18, 0.11, "06_SUELO_RADIANTE", color=col)
+
+    for n in topo.radiant_nodes:
+        nx, ny = n.x, cy(n.y)
+        if "COLECTOR" in n.node_type:
+            w, h = 0.85, 0.28
+            msp.add_lwpolyline([(nx-w/2, ny-h/2), (nx+w/2, ny-h/2), (nx+w/2, ny+h/2), (nx-w/2, ny+h/2)],
+                               close=True, dxfattribs={"layer": "06_SUELO_RADIANTE", "color": 1})
+            add_text(n.label, nx, ny - 0.25, 0.12, "06_SUELO_RADIANTE", color=1)
+        else:
+            s = 0.24
+            msp.add_lwpolyline([(nx-s/2, ny-s/2), (nx+s/2, ny-s/2), (nx+s/2, ny+s/2), (nx-s/2, ny+s/2)],
+                               close=True, dxfattribs={"layer": "06_SUELO_RADIANTE", "color": 30})
+            add_text("T", nx, ny, 0.13, "06_SUELO_RADIANTE", color=30)
+
+    # 6. Cajetín técnico lateral (07_CAJETIN)
+    bx = max_x + 3.2
+    by = cy(max_y)
+    bw, bh = 8.5, 4.2
+    msp.add_lwpolyline([(bx, by), (bx+bw, by), (bx+bw, by+bh), (bx, by+bh)], close=True, dxfattribs={"layer": "07_CAJETIN", "color": 4})
+    add_text("HOGAR OLEIROS - LIANS (OPCION A)", bx + 0.3, by + 3.6, 0.28, "07_CAJETIN", color=4, align=TextEntityAlignment.MIDDLE_LEFT)
+    add_text(topo.title[:44], bx + 0.3, by + 2.9, 0.22, "07_CAJETIN", color=7, align=TextEntityAlignment.MIDDLE_LEFT)
+    add_text(f"SUPERFICIE UTIL: {topo.total_useful_area:.2f} m2", bx + 0.3, by + 2.2, 0.20, "07_CAJETIN", color=3, align=TextEntityAlignment.MIDDLE_LEFT)
+    add_text("ESCALA REAL 1:1 (1 UD = 1.00 METRO)", bx + 0.3, by + 1.5, 0.18, "07_CAJETIN", color=2, align=TextEntityAlignment.MIDDLE_LEFT)
+    add_text(f"FUENTE: {topo.file_name}", bx + 0.3, by + 0.8, 0.16, "07_CAJETIN", color=8, align=TextEntityAlignment.MIDDLE_LEFT)
+
+    doc.saveas(dxf_path)
+    return True
+
+
+# ==============================================================================
 # 5. VALIDADOR DE CONSISTENCIA VERTICAL INTER-PLANTAS (INTER-FLOOR LINTER)
 # ==============================================================================
 
@@ -1055,7 +1327,7 @@ def main():
 
     print("=== MOTOR CAD AGNÓSTICO MULTI-CAPA: COMPILANDO PLANOS DESDE MARKDOWN ===")
     print(f"Directorio fuente MD: {target_dir}")
-    print(f"Directorio destino SVG/PNG: {out_dir}\n")
+    print(f"Directorio destino SVG/PNG/DXF: {out_dir}\n")
 
     topo_files = glob.glob(os.path.join(target_dir, "*TOPOLOGIA*.md"))
     if not topo_files:
@@ -1080,7 +1352,14 @@ def main():
         # 1. Plano integrado completo (todas las capas)
         _compile_and_export(topo, out_dir, base_name, None, "PLANO INTEGRADO MULTI-CAPA (4 DISCIPLINAS)")
 
-        # 2. Láminas individuales por disciplina técnica
+        # 2. Exportar DXF R2010 en escala real 1:1 (metros) para QCAD / LibreCAD / AutoCAD
+        out_dxf_path = os.path.join(out_dir, f"{base_name}.dxf")
+        if export_topology_to_dxf(topo, out_dxf_path):
+            print(f"   ✓ {base_name}.dxf ({os.path.getsize(out_dxf_path)} B · Escala real 1:1 metros · 8 capas CAD)")
+        else:
+            print(f"   ⚠ ezdxf no disponible para exportar {base_name}.dxf")
+
+        # 3. Láminas individuales por disciplina técnica
         for suffix, layers, subtitle in LAYER_SHEETS:
             _compile_and_export(topo, capas_dir, f"{base_name}_{suffix}", layers, subtitle)
 
