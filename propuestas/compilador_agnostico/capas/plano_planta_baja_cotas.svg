@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1360" width="1920" height="1360" style="background-color:#070b14;">
 
         <defs>
-          <pattern id="cad-grid-major" width="36.71" height="36.71" patternUnits="userSpaceOnUse">
-            <path d="M 36.71 0 L 0 0 0 36.71" fill="none" stroke="#1e293b" stroke-width="0.45"/>
+          <pattern id="cad-grid-major" width="33.72" height="33.72" patternUnits="userSpaceOnUse">
+            <path d="M 33.72 0 L 0 0 0 33.72" fill="none" stroke="#1e293b" stroke-width="0.45"/>
             <circle cx="0" cy="0" r="0.9" fill="#334155"/>
           </pattern>
           <pattern id="hatch-wood-deck" width="9.2" height="9.2" patternUnits="userSpaceOnUse">
@@ -33,381 +33,425 @@
 <rect x="20" y="20" width="1880" height="1320" fill="none" stroke="#334155" stroke-width="0.6"/>
 <rect x="28" y="28" width="1340" height="1304" fill="url(#cad-grid-major)" stroke="#1e293b" stroke-width="0.8"/>
 <g id="ejes-estructurales" opacity="0.55">
-<line x1="417.2" y1="219.5" x2="417.2" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="521.8" y1="219.5" x2="521.8" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="624.6" y1="219.5" x2="624.6" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="668.6" y1="219.5" x2="668.6" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="698.0" y1="219.5" x2="698.0" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="709.0" y1="219.5" x2="709.0" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="742.0" y1="219.5" x2="742.0" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="804.4" y1="219.5" x2="804.4" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="815.4" y1="219.5" x2="815.4" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="918.2" y1="219.5" x2="918.2" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="1022.8" y1="219.5" x2="1022.8" y2="1180.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="237.5" x2="1040.8" y2="237.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="281.5" x2="1040.8" y2="281.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="362.3" x2="1040.8" y2="362.3" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="399.0" x2="1040.8" y2="399.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="494.4" x2="1040.8" y2="494.4" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="531.1" x2="1040.8" y2="531.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="692.7" x2="1040.8" y2="692.7" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="788.1" x2="1040.8" y2="788.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="399.2" y1="1162.5" x2="1040.8" y2="1162.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="441.8" y1="209.9" x2="441.8" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="473.8" y1="209.9" x2="473.8" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="537.9" y1="209.9" x2="537.9" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="623.9" y1="209.9" x2="623.9" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="632.3" y1="209.9" x2="632.3" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="672.8" y1="209.9" x2="672.8" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="699.8" y1="209.9" x2="699.8" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="709.9" y1="209.9" x2="709.9" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="740.2" y1="209.9" x2="740.2" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="797.6" y1="209.9" x2="797.6" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="807.7" y1="209.9" x2="807.7" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="902.1" y1="209.9" x2="902.1" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="998.2" y1="209.9" x2="998.2" y2="1190.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="227.9" x2="1016.2" y2="227.9" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="322.3" x2="1016.2" y2="322.3" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="362.8" x2="1016.2" y2="362.8" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="430.2" x2="1016.2" y2="430.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="464.0" x2="1016.2" y2="464.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="470.7" x2="1016.2" y2="470.7" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="474.1" x2="1016.2" y2="474.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="558.4" x2="1016.2" y2="558.4" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="592.1" x2="1016.2" y2="592.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="740.5" x2="1016.2" y2="740.5" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="828.1" x2="1016.2" y2="828.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="423.8" y1="1172.1" x2="1016.2" y2="1172.1" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 </g>
 <g id="pavimentos-estancias">
-<rect x="624.6" y="237.5" width="117.5" height="44.1" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
-<rect x="521.8" y="281.5" width="102.8" height="117.5" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="624.6" y="281.5" width="179.9" height="117.5" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="804.4" y="281.5" width="113.8" height="80.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="521.8" y="399.0" width="102.8" height="132.2" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="624.6" y="399.0" width="44.1" height="132.2" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="668.6" y="399.0" width="40.4" height="132.2" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
-<line x1="670.6" y1="408.4" x2="707.0" y2="408.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="417.9" x2="707.0" y2="417.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="427.3" x2="707.0" y2="427.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="436.7" x2="707.0" y2="436.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="446.2" x2="707.0" y2="446.2" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="455.6" x2="707.0" y2="455.6" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="465.1" x2="707.0" y2="465.1" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="474.5" x2="707.0" y2="474.5" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="483.9" x2="707.0" y2="483.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="493.4" x2="707.0" y2="493.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="502.8" x2="707.0" y2="502.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="512.3" x2="707.0" y2="512.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="670.6" y1="521.7" x2="707.0" y2="521.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<circle cx="688.8" cy="410.3" r="3.2" fill="#fbbf24"/>
-<line x1="688.8" y1="410.3" x2="688.8" y2="519.8" stroke="#fbbf24" stroke-width="1.4"/>
-<polygon points="688.8,523.8 684.3,515.8 693.3,515.8" fill="#fbbf24"/>
-<rect x="670.8" y="501.8" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>
-<text x="688.8" y="509.0" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">SUBE ↓</text>
-<rect x="709.0" y="399.0" width="95.4" height="95.4" fill="url(#hatch-void-patio)" stroke="#10b981" stroke-width="1.8"/>
-<line x1="709.0" y1="399.0" x2="804.4" y2="494.4" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
-<line x1="804.4" y1="399.0" x2="709.0" y2="494.4" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
-<circle cx="756.7" cy="446.7" r="23.9" fill="#b91c1c" fill-opacity="0.25" stroke="#ef4444" stroke-width="0.9" stroke-dasharray="3,2"/>
-<circle cx="756.7" cy="446.7" r="8.1" fill="#451a03" stroke="#78350f" stroke-width="0.8"/>
-<text x="756.7" y="477.9" fill="#a7f3d0" font-family="monospace" font-size="6.0" font-weight="700" text-anchor="middle">Acer palmatum</text>
-<rect x="709.0" y="494.4" width="95.4" height="36.7" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="804.4" y="362.3" width="113.8" height="168.9" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="521.8" y="531.1" width="176.2" height="161.5" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="698.0" y="531.1" width="117.5" height="161.5" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="815.4" y="531.1" width="102.8" height="161.5" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="521.8" y="692.7" width="396.5" height="95.4" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
-<rect x="417.2" y="788.1" width="605.7" height="374.4" fill="url(#hatch-grass)" stroke="#10b981" stroke-width="1.0"/>
+<rect x="441.8" y="227.9" width="182.1" height="134.9" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
+<rect x="632.3" y="322.3" width="107.9" height="40.5" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
+<rect x="473.8" y="362.8" width="64.1" height="101.2" fill="url(#hatch-grass)" stroke="#10b981" stroke-width="1.0"/>
+<rect x="537.9" y="362.8" width="94.4" height="107.9" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="632.3" y="362.8" width="165.2" height="107.9" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="797.6" y="362.8" width="104.5" height="67.4" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="797.6" y="430.2" width="104.5" height="43.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="537.9" y="470.7" width="94.4" height="121.4" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="632.3" y="470.7" width="40.5" height="121.4" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="672.8" y="470.7" width="37.1" height="121.4" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
+<line x1="674.8" y1="479.4" x2="707.9" y2="479.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="488.0" x2="707.9" y2="488.0" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="496.7" x2="707.9" y2="496.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="505.4" x2="707.9" y2="505.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="514.1" x2="707.9" y2="514.1" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="522.7" x2="707.9" y2="522.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="531.4" x2="707.9" y2="531.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="540.1" x2="707.9" y2="540.1" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="548.7" x2="707.9" y2="548.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="557.4" x2="707.9" y2="557.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="566.1" x2="707.9" y2="566.1" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="574.8" x2="707.9" y2="574.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="674.8" y1="583.4" x2="707.9" y2="583.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<circle cx="691.3" cy="481.1" r="3.2" fill="#fbbf24"/>
+<line x1="691.3" y1="481.1" x2="691.3" y2="581.7" stroke="#fbbf24" stroke-width="1.4"/>
+<polygon points="691.3,585.7 686.8,577.7 695.8,577.7" fill="#fbbf24"/>
+<rect x="673.3" y="563.7" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>
+<text x="691.3" y="570.9" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">SUBE ↓</text>
+<rect x="709.9" y="470.7" width="87.7" height="87.7" fill="url(#hatch-void-patio)" stroke="#10b981" stroke-width="1.8"/>
+<line x1="709.9" y1="470.7" x2="797.6" y2="558.4" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
+<line x1="797.6" y1="470.7" x2="709.9" y2="558.4" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
+<circle cx="753.7" cy="514.5" r="21.9" fill="#b91c1c" fill-opacity="0.25" stroke="#ef4444" stroke-width="0.9" stroke-dasharray="3,2"/>
+<circle cx="753.7" cy="514.5" r="7.4" fill="#451a03" stroke="#78350f" stroke-width="0.8"/>
+<text x="753.7" y="543.2" fill="#a7f3d0" font-family="monospace" font-size="6.0" font-weight="700" text-anchor="middle">Acer palmatum</text>
+<rect x="709.9" y="558.4" width="87.7" height="33.7" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="797.6" y="474.1" width="104.5" height="118.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="537.9" y="592.1" width="161.9" height="148.4" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="699.8" y="592.1" width="107.9" height="148.4" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="807.7" y="592.1" width="94.4" height="148.4" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="537.9" y="740.5" width="364.2" height="87.7" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
+<rect x="441.8" y="828.1" width="556.4" height="344.0" fill="url(#hatch-grass)" stroke="#10b981" stroke-width="1.0"/>
 </g>
 <g id="muros-y-cerramientos">
-<rect x="624.6" y="237.5" width="117.5" height="44.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="521.8" y="281.5" width="102.8" height="117.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="624.6" y="281.5" width="179.9" height="117.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="804.4" y="281.5" width="113.8" height="80.8" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="521.8" y="399.0" width="102.8" height="132.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="624.6" y="399.0" width="44.1" height="132.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="668.6" y="399.0" width="40.4" height="132.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="709.0" y="399.0" width="95.4" height="95.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="709.0" y="494.4" width="95.4" height="36.7" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="804.4" y="362.3" width="113.8" height="168.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="521.8" y="531.1" width="176.2" height="161.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="698.0" y="531.1" width="117.5" height="161.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="815.4" y="531.1" width="102.8" height="161.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="521.8" y="692.7" width="396.5" height="95.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="417.2" y="788.1" width="605.7" height="374.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="441.8" y="227.9" width="182.1" height="134.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="632.3" y="322.3" width="107.9" height="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="473.8" y="362.8" width="64.1" height="101.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="537.9" y="362.8" width="94.4" height="107.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="632.3" y="362.8" width="165.2" height="107.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="797.6" y="362.8" width="104.5" height="67.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="797.6" y="430.2" width="104.5" height="43.8" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="537.9" y="470.7" width="94.4" height="121.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="632.3" y="470.7" width="40.5" height="121.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="672.8" y="470.7" width="37.1" height="121.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="709.9" y="470.7" width="87.7" height="87.7" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="709.9" y="558.4" width="87.7" height="33.7" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="797.6" y="474.1" width="104.5" height="118.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="537.9" y="592.1" width="161.9" height="148.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="699.8" y="592.1" width="107.9" height="148.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="807.7" y="592.1" width="94.4" height="148.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="537.9" y="740.5" width="364.2" height="87.7" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="441.8" y="828.1" width="556.4" height="344.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
 </g>
 <g id="layer-carpinterias">
-<line x1="698.0" y1="531.1" x2="698.0" y2="692.7" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="698.0" y1="531.1" x2="698.0" y2="692.7" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="815.4" y1="531.1" x2="815.4" y2="692.7" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="815.4" y1="531.1" x2="815.4" y2="692.7" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="815.4" y1="531.1" x2="918.2" y2="531.1" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="815.4" y1="531.1" x2="918.2" y2="531.1" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="624.6" y1="531.1" x2="668.6" y2="531.1" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="624.6" y1="531.1" x2="668.6" y2="531.1" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="624.6" y1="399.0" x2="668.6" y2="399.0" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="624.6" y1="399.0" x2="668.6" y2="399.0" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="709.0" y1="531.1" x2="804.4" y2="531.1" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="709.0" y1="531.1" x2="804.4" y2="531.1" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="659.4" y1="281.5" x2="707.2" y2="281.5" stroke="#070b14" stroke-width="3.6"/>
-<line x1="659.4" y1="281.5" x2="659.4" y2="329.2" stroke="#fbbf24" stroke-width="1.6"/>
-<path d="M 707.2,281.5 A 47.7,47.7 0 0,1 659.4,329.2" fill="none" stroke="#fbbf24" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="683.3" y="278.5" fill="#fbbf24" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-01</text>
-<line x1="624.6" y1="358.6" x2="624.6" y2="389.8" stroke="#070b14" stroke-width="3.6"/>
-<line x1="624.6" y1="358.6" x2="593.4" y2="358.6" stroke="#34d399" stroke-width="1.6"/>
-<path d="M 624.6,389.8 A 31.2,31.2 0 0,1 593.4,358.6" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="624.6" y="371.2" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-02</text>
-<line x1="624.6" y1="488.9" x2="624.6" y2="520.1" stroke="#070b14" stroke-width="3.6"/>
-<line x1="624.6" y1="488.9" x2="593.4" y2="488.9" stroke="#34d399" stroke-width="1.6"/>
-<path d="M 624.6,520.1 A 31.2,31.2 0 0,1 593.4,488.9" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="624.6" y="501.5" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-03</text>
-<line x1="843.0" y1="362.3" x2="879.7" y2="362.3" stroke="#070b14" stroke-width="3.6"/>
-<line x1="843.0" y1="360.3" x2="865.3" y2="360.3" stroke="#2dd4bf" stroke-width="1.6"/>
-<line x1="857.3" y1="364.3" x2="879.7" y2="364.3" stroke="#2dd4bf" stroke-width="1.6"/>
-<text x="861.3" y="358.3" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-04</text>
-<line x1="804.4" y1="364.1" x2="804.4" y2="397.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="802.4" y1="364.1" x2="802.4" y2="384.6" stroke="#2dd4bf" stroke-width="1.6"/>
-<line x1="806.4" y1="376.6" x2="806.4" y2="397.2" stroke="#2dd4bf" stroke-width="1.6"/>
-<text x="804.4" y="376.6" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-05</text>
-<line x1="542.0" y1="281.5" x2="604.4" y2="281.5" stroke="#070b14" stroke-width="3.6"/>
-<line x1="542.0" y1="279.3" x2="604.4" y2="279.3" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="542.0" y1="283.7" x2="604.4" y2="283.7" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="542.0" y1="281.5" x2="604.4" y2="281.5" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="573.2" y="277.0" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-01</text>
-<line x1="521.8" y1="435.7" x2="521.8" y2="479.7" stroke="#070b14" stroke-width="3.6"/>
-<line x1="519.6" y1="435.7" x2="519.6" y2="479.7" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="524.0" y1="435.7" x2="524.0" y2="479.7" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="521.8" y1="435.7" x2="521.8" y2="479.7" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="521.8" y="453.2" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-02</text>
-<line x1="918.2" y1="391.6" x2="918.2" y2="494.4" stroke="#070b14" stroke-width="3.6"/>
-<line x1="916.0" y1="391.6" x2="916.0" y2="494.4" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="920.4" y1="391.6" x2="920.4" y2="494.4" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="918.2" y1="391.6" x2="918.2" y2="494.4" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="918.2" y="438.5" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-03</text>
-<line x1="712.7" y1="399.0" x2="800.8" y2="399.0" stroke="#070b14" stroke-width="3.6"/>
-<line x1="712.7" y1="396.8" x2="800.8" y2="396.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="712.7" y1="401.2" x2="800.8" y2="401.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="712.7" y1="399.0" x2="800.8" y2="399.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="756.7" y="394.5" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-04</text>
-<line x1="804.4" y1="402.7" x2="804.4" y2="490.8" stroke="#070b14" stroke-width="3.6"/>
-<line x1="802.2" y1="402.7" x2="802.2" y2="490.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="806.6" y1="402.7" x2="806.6" y2="490.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="804.4" y1="402.7" x2="804.4" y2="490.8" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="804.4" y="442.2" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-05</text>
-<line x1="709.0" y1="402.7" x2="709.0" y2="490.8" stroke="#070b14" stroke-width="3.6"/>
-<line x1="706.8" y1="402.7" x2="706.8" y2="490.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="711.2" y1="402.7" x2="711.2" y2="490.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="709.0" y1="402.7" x2="709.0" y2="490.8" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="709.0" y="442.2" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-06</text>
-<line x1="538.3" y1="692.7" x2="685.1" y2="692.7" stroke="#070b14" stroke-width="3.6"/>
-<line x1="538.3" y1="690.5" x2="685.1" y2="690.5" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="538.3" y1="694.9" x2="685.1" y2="694.9" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="538.3" y1="692.7" x2="685.1" y2="692.7" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="611.7" y="688.2" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-07</text>
-<line x1="707.2" y1="692.7" x2="806.3" y2="692.7" stroke="#070b14" stroke-width="3.6"/>
-<line x1="707.2" y1="690.5" x2="806.3" y2="690.5" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="707.2" y1="694.9" x2="806.3" y2="694.9" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="707.2" y1="692.7" x2="806.3" y2="692.7" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="756.7" y="688.2" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-08</text>
-<line x1="824.6" y1="692.7" x2="907.2" y2="692.7" stroke="#070b14" stroke-width="3.6"/>
-<line x1="824.6" y1="690.5" x2="907.2" y2="690.5" stroke="#fbbf24" stroke-width="1.4"/>
-<line x1="824.6" y1="694.9" x2="907.2" y2="694.9" stroke="#fbbf24" stroke-width="1.4"/>
-<line x1="824.6" y1="692.7" x2="907.2" y2="692.7" stroke="#fbbf24" stroke-width="0.7" opacity="0.7"/>
-<text x="865.9" y="688.2" fill="#fbbf24" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-09</text>
+<line x1="699.8" y1="592.1" x2="699.8" y2="740.5" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="699.8" y1="592.1" x2="699.8" y2="740.5" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="807.7" y1="592.1" x2="807.7" y2="740.5" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="807.7" y1="592.1" x2="807.7" y2="740.5" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="807.7" y1="592.1" x2="902.1" y2="592.1" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="807.7" y1="592.1" x2="902.1" y2="592.1" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="632.3" y1="592.1" x2="672.8" y2="592.1" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="632.3" y1="592.1" x2="672.8" y2="592.1" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="632.3" y1="470.7" x2="672.8" y2="470.7" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="632.3" y1="470.7" x2="672.8" y2="470.7" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="709.9" y1="592.1" x2="797.6" y2="592.1" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="709.9" y1="592.1" x2="797.6" y2="592.1" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="664.4" y1="362.8" x2="708.2" y2="362.8" stroke="#070b14" stroke-width="3.6"/>
+<line x1="664.4" y1="362.8" x2="664.4" y2="406.6" stroke="#fbbf24" stroke-width="1.6"/>
+<path d="M 708.2,362.8 A 43.8,43.8 0 0,1 664.4,406.6" fill="none" stroke="#fbbf24" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="686.3" y="359.8" fill="#fbbf24" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-01</text>
+<line x1="632.3" y1="433.6" x2="632.3" y2="462.3" stroke="#070b14" stroke-width="3.6"/>
+<line x1="632.3" y1="433.6" x2="603.7" y2="433.6" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 632.3,462.3 A 28.7,28.7 0 0,1 603.7,433.6" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="632.3" y="444.9" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-02</text>
+<line x1="632.3" y1="553.3" x2="632.3" y2="582.0" stroke="#070b14" stroke-width="3.6"/>
+<line x1="632.3" y1="553.3" x2="603.7" y2="553.3" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 632.3,582.0 A 28.7,28.7 0 0,1 603.7,553.3" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="632.3" y="564.6" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-03</text>
+<line x1="833.0" y1="474.1" x2="866.7" y2="474.1" stroke="#070b14" stroke-width="3.6"/>
+<line x1="833.0" y1="472.1" x2="853.8" y2="472.1" stroke="#2dd4bf" stroke-width="1.6"/>
+<line x1="845.8" y1="476.1" x2="866.7" y2="476.1" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="849.8" y="470.1" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-04</text>
+<line x1="833.0" y1="430.2" x2="866.7" y2="430.2" stroke="#070b14" stroke-width="3.6"/>
+<line x1="833.0" y1="428.2" x2="853.8" y2="428.2" stroke="#2dd4bf" stroke-width="1.6"/>
+<line x1="845.8" y1="432.2" x2="866.7" y2="432.2" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="849.8" y="426.2" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-04B</text>
+<line x1="797.6" y1="389.8" x2="797.6" y2="418.4" stroke="#070b14" stroke-width="3.6"/>
+<line x1="797.6" y1="389.8" x2="826.2" y2="389.8" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 797.6,418.4 A 28.7,28.7 0 0,0 826.2,389.8" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="797.6" y="401.1" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-05</text>
+<line x1="902.1" y1="389.8" x2="902.1" y2="418.4" stroke="#070b14" stroke-width="3.6"/>
+<line x1="902.1" y1="389.8" x2="873.4" y2="389.8" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 902.1,418.4 A 28.7,28.7 0 0,1 873.4,389.8" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="902.1" y="401.1" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-06</text>
+<line x1="489.0" y1="362.8" x2="522.7" y2="362.8" stroke="#070b14" stroke-width="3.6"/>
+<line x1="489.0" y1="362.8" x2="489.0" y2="396.5" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 522.7,362.8 A 33.7,33.7 0 0,1 489.0,396.5" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="505.9" y="359.8" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-07</text>
+<line x1="556.5" y1="362.8" x2="613.8" y2="362.8" stroke="#070b14" stroke-width="3.6"/>
+<line x1="556.5" y1="360.6" x2="613.8" y2="360.6" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="556.5" y1="365.0" x2="613.8" y2="365.0" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="556.5" y1="362.8" x2="613.8" y2="362.8" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="585.1" y="358.3" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-01</text>
+<line x1="537.9" y1="504.4" x2="537.9" y2="544.9" stroke="#070b14" stroke-width="3.6"/>
+<line x1="535.7" y1="504.4" x2="535.7" y2="544.9" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="540.1" y1="504.4" x2="540.1" y2="544.9" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="537.9" y1="504.4" x2="537.9" y2="544.9" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="537.9" y="520.2" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-02</text>
+<line x1="902.1" y1="490.9" x2="902.1" y2="571.9" stroke="#070b14" stroke-width="3.6"/>
+<line x1="899.9" y1="490.9" x2="899.9" y2="571.9" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="904.3" y1="490.9" x2="904.3" y2="571.9" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="902.1" y1="490.9" x2="902.1" y2="571.9" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="902.1" y="526.9" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-03</text>
+<line x1="713.3" y1="470.7" x2="794.2" y2="470.7" stroke="#070b14" stroke-width="3.6"/>
+<line x1="713.3" y1="468.5" x2="794.2" y2="468.5" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="713.3" y1="472.9" x2="794.2" y2="472.9" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="713.3" y1="470.7" x2="794.2" y2="470.7" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="753.7" y="466.2" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-04</text>
+<line x1="797.6" y1="475.8" x2="797.6" y2="555.0" stroke="#070b14" stroke-width="3.6"/>
+<line x1="795.4" y1="475.8" x2="795.4" y2="555.0" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="799.8" y1="475.8" x2="799.8" y2="555.0" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="797.6" y1="475.8" x2="797.6" y2="555.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="797.6" y="510.9" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-05</text>
+<line x1="709.9" y1="474.1" x2="709.9" y2="555.0" stroke="#070b14" stroke-width="3.6"/>
+<line x1="707.7" y1="474.1" x2="707.7" y2="555.0" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="712.1" y1="474.1" x2="712.1" y2="555.0" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="709.9" y1="474.1" x2="709.9" y2="555.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="709.9" y="510.0" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-06</text>
+<line x1="553.1" y1="740.5" x2="688.0" y2="740.5" stroke="#070b14" stroke-width="3.6"/>
+<line x1="553.1" y1="738.3" x2="688.0" y2="738.3" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="553.1" y1="742.7" x2="688.0" y2="742.7" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="553.1" y1="740.5" x2="688.0" y2="740.5" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="620.5" y="736.0" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-07</text>
+<line x1="708.2" y1="740.5" x2="799.2" y2="740.5" stroke="#070b14" stroke-width="3.6"/>
+<line x1="708.2" y1="738.3" x2="799.2" y2="738.3" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="708.2" y1="742.7" x2="799.2" y2="742.7" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="708.2" y1="740.5" x2="799.2" y2="740.5" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="753.7" y="736.0" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-08</text>
+<line x1="816.1" y1="740.5" x2="892.0" y2="740.5" stroke="#070b14" stroke-width="3.6"/>
+<line x1="816.1" y1="738.3" x2="892.0" y2="738.3" stroke="#fbbf24" stroke-width="1.4"/>
+<line x1="816.1" y1="742.7" x2="892.0" y2="742.7" stroke="#fbbf24" stroke-width="1.4"/>
+<line x1="816.1" y1="740.5" x2="892.0" y2="740.5" stroke="#fbbf24" stroke-width="0.7" opacity="0.7"/>
+<text x="854.0" y="736.0" fill="#fbbf24" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-09</text>
 </g>
 <g id="sellos-estancias">
-<rect x="661.3" y="244.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="683.3" y="252.2" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-02</text>
-<text x="683.3" y="263.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Porche Peatonal Norte</text>
-<text x="683.3" y="272.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">3.84 m²</text>
-<rect x="551.2" y="308.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="573.2" y="316.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-05</text>
-<text x="573.2" y="327.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Despacho / Habitació…</text>
-<text x="573.2" y="336.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">8.96 m²</text>
-<rect x="692.5" y="308.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="714.5" y="316.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-04</text>
-<text x="714.5" y="327.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Hall / Recibidor Pri…</text>
-<text x="714.5" y="336.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">15.68 m²</text>
-<rect x="839.3" y="306.9" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="861.3" y="314.6" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-08B</text>
-<text x="861.3" y="325.4" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Despensa / Office Co…</text>
-<text x="861.3" y="334.9" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.82 m²</text>
-<rect x="551.2" y="433.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="573.2" y="441.2" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-06</text>
-<text x="573.2" y="452.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Completo PB (Bi…</text>
-<text x="573.2" y="461.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.08 m²</text>
-<rect x="624.6" y="433.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="646.6" y="441.2" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-09</text>
-<text x="646.6" y="452.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Pasillo Segu…</text>
-<text x="646.6" y="461.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">4.32 m²</text>
-<rect x="666.8" y="433.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="688.8" y="441.2" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-12</text>
-<text x="688.8" y="452.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Escalera Volada Robl…</text>
-<text x="688.8" y="461.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">3.96 m²</text>
-<rect x="734.7" y="400.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#10b981" stroke-width="0.7"/>
-<text x="756.7" y="408.2" fill="#10b981" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-07</text>
-<text x="756.7" y="419.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Patio Claustro Abierto</text>
-<text x="756.7" y="428.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.76 m²</text>
-<rect x="734.7" y="497.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="756.7" y="505.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-07B</text>
-<text x="756.7" y="516.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Paso Sur Cla…</text>
-<text x="756.7" y="525.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">2.60 m²</text>
-<rect x="839.3" y="415.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="861.3" y="422.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-08</text>
-<text x="861.3" y="433.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Cocina con Isla Sant…</text>
-<text x="861.3" y="443.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">14.26 m²</text>
-<rect x="587.9" y="580.4" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="609.9" y="588.1" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-10</text>
-<text x="609.9" y="598.9" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Salón Principal con …</text>
-<text x="609.9" y="608.4" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">21.12 m²</text>
-<rect x="734.7" y="580.4" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="756.7" y="588.1" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-11</text>
-<text x="756.7" y="598.9" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Comedor Principal</text>
-<text x="756.7" y="608.4" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">14.08 m²</text>
-<rect x="844.8" y="580.4" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="866.8" y="588.1" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-16</text>
-<text x="866.8" y="598.9" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Barra de Bar / Vinot…</text>
-<text x="866.8" y="608.4" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">12.32 m²</text>
-<rect x="698.0" y="725.4" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="720.0" y="733.1" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-14</text>
-<text x="720.0" y="743.9" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Porche Sur Techado +…</text>
-<text x="720.0" y="753.4" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">28.08 m²</text>
-<rect x="698.0" y="943.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="720.0" y="951.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-15</text>
-<text x="720.0" y="962.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Pradera Césped Natur…</text>
-<text x="720.0" y="971.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">168.30 m²</text>
+<rect x="510.8" y="265.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="532.8" y="272.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-01</text>
+<text x="532.8" y="283.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Pérgola Ligera 2 Coc…</text>
+<text x="532.8" y="293.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">21.60 m²</text>
+<rect x="664.3" y="327.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="686.3" y="335.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-02</text>
+<text x="686.3" y="346.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Porche Peatonal Norte</text>
+<text x="686.3" y="355.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">3.84 m²</text>
+<rect x="483.9" y="383.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="505.9" y="390.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-13T</text>
+<text x="505.9" y="401.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Almacén Jardinería /…</text>
+<text x="505.9" y="411.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">5.70 m²</text>
+<rect x="563.1" y="386.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="585.1" y="394.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-05</text>
+<text x="585.1" y="405.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Despacho / Habitació…</text>
+<text x="585.1" y="414.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">8.96 m²</text>
+<rect x="692.9" y="386.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="714.9" y="394.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-04</text>
+<text x="714.9" y="405.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Hall / Recibidor Pri…</text>
+<text x="714.9" y="414.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">15.68 m²</text>
+<rect x="827.8" y="381.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="849.8" y="389.2" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-13</text>
+<text x="849.8" y="400.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Lavandería + Sala Té…</text>
+<text x="849.8" y="409.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.20 m²</text>
+<rect x="827.8" y="437.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="849.8" y="444.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-08B</text>
+<text x="849.8" y="455.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Despensa / Office Co…</text>
+<text x="849.8" y="465.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">4.03 m²</text>
+<rect x="563.1" y="501.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="585.1" y="508.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-06</text>
+<text x="585.1" y="519.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Completo PB (Bi…</text>
+<text x="585.1" y="529.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.08 m²</text>
+<rect x="630.6" y="501.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="652.6" y="508.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-09</text>
+<text x="652.6" y="519.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Pasillo Segu…</text>
+<text x="652.6" y="529.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">4.32 m²</text>
+<rect x="669.3" y="501.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="691.3" y="508.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-12</text>
+<text x="691.3" y="519.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Escalera Volada Robl…</text>
+<text x="691.3" y="529.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">3.96 m²</text>
+<rect x="731.7" y="470.9" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#10b981" stroke-width="0.7"/>
+<text x="753.7" y="478.6" fill="#10b981" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-07</text>
+<text x="753.7" y="489.4" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Patio Claustro Abierto</text>
+<text x="753.7" y="498.9" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.76 m²</text>
+<rect x="731.7" y="560.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="753.7" y="567.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-07B</text>
+<text x="753.7" y="578.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Paso Sur Cla…</text>
+<text x="753.7" y="588.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">2.60 m²</text>
+<rect x="827.8" y="502.9" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="849.8" y="510.6" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-08</text>
+<text x="849.8" y="521.4" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Cocina con Isla Sant…</text>
+<text x="849.8" y="530.9" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.85 m²</text>
+<rect x="596.8" y="636.1" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="618.8" y="643.8" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-10</text>
+<text x="618.8" y="654.6" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Salón Principal con …</text>
+<text x="618.8" y="664.1" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">21.12 m²</text>
+<rect x="731.7" y="636.1" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="753.7" y="643.8" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-11</text>
+<text x="753.7" y="654.6" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Comedor Principal</text>
+<text x="753.7" y="664.1" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">14.08 m²</text>
+<rect x="832.9" y="636.1" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="854.9" y="643.8" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-16</text>
+<text x="854.9" y="654.6" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Barra de Bar / Vinot…</text>
+<text x="854.9" y="664.1" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">12.32 m²</text>
+<rect x="698.0" y="769.3" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="720.0" y="777.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-14</text>
+<text x="720.0" y="787.8" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Porche Sur Techado +…</text>
+<text x="720.0" y="797.3" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">28.08 m²</text>
+<rect x="698.0" y="969.9" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="720.0" y="977.6" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-15</text>
+<text x="720.0" y="988.4" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Pradera Césped Natur…</text>
+<text x="720.0" y="997.9" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">168.30 m²</text>
 </g>
 <g id="layer-cotas">
-<line x1="521.8" y1="278.5" x2="521.8" y2="203.1" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="918.2" y1="278.5" x2="918.2" y2="203.1" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="521.8" y1="208.1" x2="918.2" y2="208.1" stroke="#38bdf8" stroke-width="1.1"/>
-<line x1="518.3" y1="211.6" x2="525.3" y2="204.6" stroke="#38bdf8" stroke-width="1.2"/>
-<line x1="914.7" y1="211.6" x2="921.7" y2="204.6" stroke="#38bdf8" stroke-width="1.2"/>
-<rect x="700.2" y="198.6" width="39.5" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="720.0" y="205.8" fill="#38bdf8" font-family="monospace" font-size="7.5" font-weight="800" text-anchor="middle">10.80 m</text>
-<line x1="521.8" y1="278.5" x2="521.8" y2="247.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="624.6" y1="278.5" x2="624.6" y2="247.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="521.8" y1="252.2" x2="624.6" y2="252.2" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="518.3" y1="255.7" x2="525.3" y2="248.7" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="621.1" y1="255.7" x2="628.1" y2="248.7" stroke="#e2e8f0" stroke-width="1.2"/>
-<rect x="555.7" y="242.7" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="573.2" y="249.9" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.80 m</text>
-<line x1="624.6" y1="278.5" x2="624.6" y2="247.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="804.4" y1="278.5" x2="804.4" y2="247.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="624.6" y1="252.2" x2="804.4" y2="252.2" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="621.1" y1="255.7" x2="628.1" y2="248.7" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="800.9" y1="255.7" x2="807.9" y2="248.7" stroke="#e2e8f0" stroke-width="1.2"/>
-<rect x="697.0" y="242.7" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="714.5" y="249.9" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">4.90 m</text>
-<line x1="804.4" y1="278.5" x2="804.4" y2="247.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="918.2" y1="278.5" x2="918.2" y2="247.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="804.4" y1="252.2" x2="918.2" y2="252.2" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="800.9" y1="255.7" x2="807.9" y2="248.7" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="914.7" y1="255.7" x2="921.7" y2="248.7" stroke="#e2e8f0" stroke-width="1.2"/>
-<rect x="843.8" y="242.7" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="861.3" y="249.9" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">3.10 m</text>
-<line x1="521.8" y1="791.1" x2="521.8" y2="848.2" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="918.2" y1="791.1" x2="918.2" y2="848.2" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="521.8" y1="843.2" x2="918.2" y2="843.2" stroke="#38bdf8" stroke-width="1.1"/>
-<line x1="518.3" y1="846.7" x2="525.3" y2="839.7" stroke="#38bdf8" stroke-width="1.2"/>
-<line x1="914.7" y1="846.7" x2="921.7" y2="839.7" stroke="#38bdf8" stroke-width="1.2"/>
-<rect x="700.2" y="833.7" width="39.5" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="720.0" y="840.9" fill="#38bdf8" font-family="monospace" font-size="7.5" font-weight="800" text-anchor="middle">10.80 m</text>
-<line x1="521.8" y1="791.1" x2="521.8" y2="818.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="698.0" y1="791.1" x2="698.0" y2="818.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="521.8" y1="813.8" x2="698.0" y2="813.8" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="518.3" y1="817.3" x2="525.3" y2="810.3" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="694.5" y1="817.3" x2="701.5" y2="810.3" stroke="#e2e8f0" stroke-width="1.2"/>
-<rect x="592.4" y="804.3" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="609.9" y="811.5" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">4.80 m</text>
-<line x1="698.0" y1="791.1" x2="698.0" y2="818.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="815.4" y1="791.1" x2="815.4" y2="818.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="698.0" y1="813.8" x2="815.4" y2="813.8" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="694.5" y1="817.3" x2="701.5" y2="810.3" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="811.9" y1="817.3" x2="818.9" y2="810.3" stroke="#e2e8f0" stroke-width="1.2"/>
-<rect x="739.2" y="804.3" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="756.7" y="811.5" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">3.20 m</text>
-<line x1="815.4" y1="791.1" x2="815.4" y2="818.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="918.2" y1="791.1" x2="918.2" y2="818.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="815.4" y1="813.8" x2="918.2" y2="813.8" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="811.9" y1="817.3" x2="818.9" y2="810.3" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="914.7" y1="817.3" x2="921.7" y2="810.3" stroke="#e2e8f0" stroke-width="1.2"/>
-<rect x="849.3" y="804.3" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="866.8" y="811.5" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.80 m</text>
-<line x1="518.8" y1="281.5" x2="458.0" y2="281.5" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="518.8" y1="788.1" x2="458.0" y2="788.1" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="463.0" y1="281.5" x2="463.0" y2="788.1" stroke="#38bdf8" stroke-width="1.1"/>
-<line x1="459.5" y1="285.0" x2="466.5" y2="278.0" stroke="#38bdf8" stroke-width="1.2"/>
-<line x1="459.5" y1="791.6" x2="466.5" y2="784.6" stroke="#38bdf8" stroke-width="1.2"/>
-<g transform="translate(463.0,534.8) rotate(-90)">
+<line x1="537.9" y1="359.8" x2="537.9" y2="287.0" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="902.1" y1="359.8" x2="902.1" y2="287.0" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="537.9" y1="292.0" x2="902.1" y2="292.0" stroke="#38bdf8" stroke-width="1.1"/>
+<line x1="534.4" y1="295.5" x2="541.4" y2="288.5" stroke="#38bdf8" stroke-width="1.2"/>
+<line x1="898.6" y1="295.5" x2="905.6" y2="288.5" stroke="#38bdf8" stroke-width="1.2"/>
+<rect x="700.2" y="282.5" width="39.5" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="720.0" y="289.7" fill="#38bdf8" font-family="monospace" font-size="7.5" font-weight="800" text-anchor="middle">10.80 m</text>
+<line x1="537.9" y1="359.8" x2="537.9" y2="324.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="632.3" y1="359.8" x2="632.3" y2="324.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="537.9" y1="329.1" x2="632.3" y2="329.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="534.4" y1="332.6" x2="541.4" y2="325.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="628.8" y1="332.6" x2="635.8" y2="325.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="567.6" y="319.6" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="585.1" y="326.8" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.80 m</text>
+<line x1="632.3" y1="359.8" x2="632.3" y2="324.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="797.6" y1="359.8" x2="797.6" y2="324.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="632.3" y1="329.1" x2="797.6" y2="329.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="628.8" y1="332.6" x2="635.8" y2="325.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="794.1" y1="332.6" x2="801.1" y2="325.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="697.4" y="319.6" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="714.9" y="326.8" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">4.90 m</text>
+<line x1="797.6" y1="359.8" x2="797.6" y2="324.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="902.1" y1="359.8" x2="902.1" y2="324.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="797.6" y1="329.1" x2="902.1" y2="329.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="794.1" y1="332.6" x2="801.1" y2="325.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="898.6" y1="332.6" x2="905.6" y2="325.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="832.3" y="319.6" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="849.8" y="326.8" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">3.10 m</text>
+<line x1="537.9" y1="831.1" x2="537.9" y2="898.9" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="902.1" y1="831.1" x2="902.1" y2="898.9" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="537.9" y1="893.9" x2="902.1" y2="893.9" stroke="#38bdf8" stroke-width="1.1"/>
+<line x1="534.4" y1="897.4" x2="541.4" y2="890.4" stroke="#38bdf8" stroke-width="1.2"/>
+<line x1="898.6" y1="897.4" x2="905.6" y2="890.4" stroke="#38bdf8" stroke-width="1.2"/>
+<rect x="700.2" y="884.4" width="39.5" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="720.0" y="891.6" fill="#38bdf8" font-family="monospace" font-size="7.5" font-weight="800" text-anchor="middle">10.80 m</text>
+<line x1="537.9" y1="831.1" x2="537.9" y2="866.9" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="699.8" y1="831.1" x2="699.8" y2="866.9" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="537.9" y1="861.9" x2="699.8" y2="861.9" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="534.4" y1="865.4" x2="541.4" y2="858.4" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="696.3" y1="865.4" x2="703.3" y2="858.4" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="601.3" y="852.4" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="618.8" y="859.6" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">4.80 m</text>
+<line x1="699.8" y1="831.1" x2="699.8" y2="866.9" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="807.7" y1="831.1" x2="807.7" y2="866.9" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="699.8" y1="861.9" x2="807.7" y2="861.9" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="696.3" y1="865.4" x2="703.3" y2="858.4" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="804.2" y1="865.4" x2="811.2" y2="858.4" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="736.2" y="852.4" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="753.7" y="859.6" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">3.20 m</text>
+<line x1="807.7" y1="831.1" x2="807.7" y2="866.9" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="902.1" y1="831.1" x2="902.1" y2="866.9" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="807.7" y1="861.9" x2="902.1" y2="861.9" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="804.2" y1="865.4" x2="811.2" y2="858.4" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="898.6" y1="865.4" x2="905.6" y2="858.4" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="837.4" y="852.4" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="854.9" y="859.6" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.80 m</text>
+<line x1="534.9" y1="362.8" x2="452.0" y2="362.8" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="534.9" y1="828.1" x2="452.0" y2="828.1" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="457.0" y1="362.8" x2="457.0" y2="828.1" stroke="#38bdf8" stroke-width="1.1"/>
+<line x1="453.5" y1="366.3" x2="460.5" y2="359.3" stroke="#38bdf8" stroke-width="1.2"/>
+<line x1="453.5" y1="831.6" x2="460.5" y2="824.6" stroke="#38bdf8" stroke-width="1.2"/>
+<g transform="translate(457.0,595.5) rotate(-90)">
 <rect x="-19.8" y="-9.5" width="39.5" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#38bdf8" font-family="monospace" font-size="7.5" font-weight="800" text-anchor="middle">13.80 m</text>
 </g>
-<line x1="518.8" y1="281.5" x2="489.2" y2="281.5" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="518.8" y1="399.0" x2="489.2" y2="399.0" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="494.2" y1="281.5" x2="494.2" y2="399.0" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="490.7" y1="285.0" x2="497.7" y2="278.0" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="490.7" y1="402.5" x2="497.7" y2="395.5" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(494.2,340.3) rotate(-90)">
+<line x1="534.9" y1="362.8" x2="505.9" y2="362.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="534.9" y1="470.7" x2="505.9" y2="470.7" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="510.9" y1="362.8" x2="510.9" y2="470.7" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="507.4" y1="366.3" x2="514.4" y2="359.3" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="507.4" y1="474.2" x2="514.4" y2="467.2" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(510.9,416.7) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">3.20 m</text>
 </g>
-<line x1="518.8" y1="399.0" x2="489.2" y2="399.0" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="518.8" y1="531.1" x2="489.2" y2="531.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="494.2" y1="399.0" x2="494.2" y2="531.1" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="490.7" y1="402.5" x2="497.7" y2="395.5" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="490.7" y1="534.6" x2="497.7" y2="527.6" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(494.2,465.1) rotate(-90)">
+<line x1="534.9" y1="470.7" x2="505.9" y2="470.7" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="534.9" y1="592.1" x2="505.9" y2="592.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="510.9" y1="470.7" x2="510.9" y2="592.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="507.4" y1="474.2" x2="514.4" y2="467.2" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="507.4" y1="595.6" x2="514.4" y2="588.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(510.9,531.4) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">3.60 m</text>
 </g>
-<line x1="518.8" y1="531.1" x2="489.2" y2="531.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="518.8" y1="692.7" x2="489.2" y2="692.7" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="494.2" y1="531.1" x2="494.2" y2="692.7" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="490.7" y1="534.6" x2="497.7" y2="527.6" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="490.7" y1="696.2" x2="497.7" y2="689.2" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(494.2,611.9) rotate(-90)">
+<line x1="534.9" y1="592.1" x2="505.9" y2="592.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="534.9" y1="740.5" x2="505.9" y2="740.5" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="510.9" y1="592.1" x2="510.9" y2="740.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="507.4" y1="595.6" x2="514.4" y2="588.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="507.4" y1="744.0" x2="514.4" y2="737.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(510.9,666.3) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">4.40 m</text>
 </g>
-<line x1="518.8" y1="692.7" x2="489.2" y2="692.7" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="518.8" y1="788.1" x2="489.2" y2="788.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="494.2" y1="692.7" x2="494.2" y2="788.1" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="490.7" y1="696.2" x2="497.7" y2="689.2" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="490.7" y1="791.6" x2="497.7" y2="784.6" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(494.2,740.4) rotate(-90)">
+<line x1="534.9" y1="740.5" x2="505.9" y2="740.5" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="534.9" y1="828.1" x2="505.9" y2="828.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="510.9" y1="740.5" x2="510.9" y2="828.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="507.4" y1="744.0" x2="514.4" y2="737.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="507.4" y1="831.6" x2="514.4" y2="824.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(510.9,784.3) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.60 m</text>
 </g>
-<line x1="921.2" y1="281.5" x2="982.0" y2="281.5" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="921.2" y1="788.1" x2="982.0" y2="788.1" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
-<line x1="977.0" y1="281.5" x2="977.0" y2="788.1" stroke="#38bdf8" stroke-width="1.1"/>
-<line x1="973.5" y1="285.0" x2="980.5" y2="278.0" stroke="#38bdf8" stroke-width="1.2"/>
-<line x1="973.5" y1="791.6" x2="980.5" y2="784.6" stroke="#38bdf8" stroke-width="1.2"/>
-<g transform="translate(977.0,534.8) rotate(-90)">
+<line x1="905.1" y1="362.8" x2="969.5" y2="362.8" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="905.1" y1="828.1" x2="969.5" y2="828.1" stroke="#38bdf8" stroke-width="0.45" opacity="0.65"/>
+<line x1="964.5" y1="362.8" x2="964.5" y2="828.1" stroke="#38bdf8" stroke-width="1.1"/>
+<line x1="961.0" y1="366.3" x2="968.0" y2="359.3" stroke="#38bdf8" stroke-width="1.2"/>
+<line x1="961.0" y1="831.6" x2="968.0" y2="824.6" stroke="#38bdf8" stroke-width="1.2"/>
+<g transform="translate(964.5,595.5) rotate(-90)">
 <rect x="-19.8" y="-9.5" width="39.5" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#38bdf8" font-family="monospace" font-size="7.5" font-weight="800" text-anchor="middle">13.80 m</text>
 </g>
-<line x1="921.2" y1="281.5" x2="950.8" y2="281.5" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="921.2" y1="362.3" x2="950.8" y2="362.3" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="945.8" y1="281.5" x2="945.8" y2="362.3" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="942.3" y1="285.0" x2="949.3" y2="278.0" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="942.3" y1="365.8" x2="949.3" y2="358.8" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(945.8,321.9) rotate(-90)">
+<line x1="905.1" y1="362.8" x2="935.8" y2="362.8" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="905.1" y1="430.2" x2="935.8" y2="430.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="930.8" y1="362.8" x2="930.8" y2="430.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="927.3" y1="366.3" x2="934.3" y2="359.3" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="927.3" y1="433.7" x2="934.3" y2="426.7" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(930.8,396.5) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.20 m</text>
+<text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.00 m</text>
 </g>
-<line x1="921.2" y1="362.3" x2="950.8" y2="362.3" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="921.2" y1="531.1" x2="950.8" y2="531.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="945.8" y1="362.3" x2="945.8" y2="531.1" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="942.3" y1="365.8" x2="949.3" y2="358.8" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="942.3" y1="534.6" x2="949.3" y2="527.6" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(945.8,446.7) rotate(-90)">
+<line x1="905.1" y1="430.2" x2="935.8" y2="430.2" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="905.1" y1="474.1" x2="935.8" y2="474.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="930.8" y1="430.2" x2="930.8" y2="474.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="927.3" y1="433.7" x2="934.3" y2="426.7" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="927.3" y1="477.6" x2="934.3" y2="470.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(930.8,452.2) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">4.60 m</text>
+<text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">1.30 m</text>
 </g>
-<line x1="921.2" y1="531.1" x2="950.8" y2="531.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="921.2" y1="692.7" x2="950.8" y2="692.7" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="945.8" y1="531.1" x2="945.8" y2="692.7" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="942.3" y1="534.6" x2="949.3" y2="527.6" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="942.3" y1="696.2" x2="949.3" y2="689.2" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(945.8,611.9) rotate(-90)">
+<line x1="905.1" y1="474.1" x2="935.8" y2="474.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="905.1" y1="592.1" x2="935.8" y2="592.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="930.8" y1="474.1" x2="930.8" y2="592.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="927.3" y1="477.6" x2="934.3" y2="470.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="927.3" y1="595.6" x2="934.3" y2="588.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(930.8,533.1) rotate(-90)">
+<rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">3.50 m</text>
+</g>
+<line x1="905.1" y1="592.1" x2="935.8" y2="592.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="905.1" y1="740.5" x2="935.8" y2="740.5" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="930.8" y1="592.1" x2="930.8" y2="740.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="927.3" y1="595.6" x2="934.3" y2="588.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="927.3" y1="744.0" x2="934.3" y2="737.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(930.8,666.3) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">4.40 m</text>
 </g>
-<line x1="921.2" y1="692.7" x2="950.8" y2="692.7" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="921.2" y1="788.1" x2="950.8" y2="788.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
-<line x1="945.8" y1="692.7" x2="945.8" y2="788.1" stroke="#e2e8f0" stroke-width="0.8"/>
-<line x1="942.3" y1="696.2" x2="949.3" y2="689.2" stroke="#e2e8f0" stroke-width="1.2"/>
-<line x1="942.3" y1="791.6" x2="949.3" y2="784.6" stroke="#e2e8f0" stroke-width="1.2"/>
-<g transform="translate(945.8,740.4) rotate(-90)">
+<line x1="905.1" y1="740.5" x2="935.8" y2="740.5" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="905.1" y1="828.1" x2="935.8" y2="828.1" stroke="#e2e8f0" stroke-width="0.45" opacity="0.65"/>
+<line x1="930.8" y1="740.5" x2="930.8" y2="828.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="927.3" y1="744.0" x2="934.3" y2="737.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="927.3" y1="831.6" x2="934.3" y2="824.6" stroke="#e2e8f0" stroke-width="1.2"/>
+<g transform="translate(930.8,784.3) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#e2e8f0" font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle">2.60 m</text>
 </g>
-<line x1="709.0" y1="413.7" x2="804.4" y2="413.7" stroke="#94a3b8" stroke-width="0.65"/>
-<line x1="705.5" y1="417.2" x2="712.5" y2="410.2" stroke="#94a3b8" stroke-width="1.2"/>
-<line x1="800.9" y1="417.2" x2="807.9" y2="410.2" stroke="#94a3b8" stroke-width="1.2"/>
-<rect x="739.2" y="404.2" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
-<text x="756.7" y="411.4" fill="#94a3b8" font-family="monospace" font-size="6.2" font-weight="600" text-anchor="middle">2.60 m</text>
-<line x1="723.7" y1="399.0" x2="723.7" y2="494.4" stroke="#94a3b8" stroke-width="0.65"/>
-<line x1="720.2" y1="402.5" x2="727.2" y2="395.5" stroke="#94a3b8" stroke-width="1.2"/>
-<line x1="720.2" y1="497.9" x2="727.2" y2="490.9" stroke="#94a3b8" stroke-width="1.2"/>
-<g transform="translate(723.7,446.7) rotate(-90)">
+<line x1="709.9" y1="484.2" x2="797.6" y2="484.2" stroke="#94a3b8" stroke-width="0.65"/>
+<line x1="706.4" y1="487.7" x2="713.4" y2="480.7" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="794.1" y1="487.7" x2="801.1" y2="480.7" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="736.2" y="474.7" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
+<text x="753.7" y="481.9" fill="#94a3b8" font-family="monospace" font-size="6.2" font-weight="600" text-anchor="middle">2.60 m</text>
+<line x1="723.4" y1="470.7" x2="723.4" y2="558.4" stroke="#94a3b8" stroke-width="0.65"/>
+<line x1="719.9" y1="474.2" x2="726.9" y2="467.2" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="719.9" y1="561.9" x2="726.9" y2="554.9" stroke="#94a3b8" stroke-width="1.2"/>
+<g transform="translate(723.4,514.5) rotate(-90)">
 <rect x="-17.5" y="-9.5" width="35.0" height="10" rx="2" fill="#070b14" fill-opacity="0.88"/>
 <text x="0" y="-2.3" fill="#94a3b8" font-family="monospace" font-size="6.2" font-weight="600" text-anchor="middle">2.60 m</text>
 </g>
@@ -422,142 +466,160 @@
 <text x="1766.0" y="74.0" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">DIM.</text>
 <text x="1832.0" y="74.0" fill="#94a3b8" font-family="monospace" font-size="6.5" font-weight="700">S. ÚTIL</text>
 <line x1="1394.0" y1="79.0" x2="1882.0" y2="79.0" stroke="#334155" stroke-width="0.8"/>
-<text x="1396.0" y="91.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-02</text>
-<text x="1446.0" y="91.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Porche Peatonal Norte</text>
-<text x="1629.0" y="91.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,3.80)→(9.85,5.00)</text>
-<text x="1766.0" y="91.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.20×1.20</text>
-<text x="1832.0" y="91.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">3.84 m²</text>
+<text x="1396.0" y="91.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-01</text>
+<text x="1446.0" y="91.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Pérgola Ligera 2 Coches +…</text>
+<text x="1629.0" y="91.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(1.00,1.00)→(6.40,5.00)</text>
+<text x="1766.0" y="91.0" fill="#94a3b8" font-family="monospace" font-size="5.6">5.40×4.00</text>
+<text x="1832.0" y="91.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">21.60 m²</text>
 <line x1="1394.0" y1="95.0" x2="1882.0" y2="95.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="108.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-05</text>
-<text x="1446.0" y="108.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Despacho / Habitación Inv…</text>
-<text x="1629.0" y="108.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,5.00)→(6.65,8.20)</text>
-<text x="1766.0" y="108.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×3.20</text>
-<text x="1832.0" y="108.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">8.96 m²</text>
+<text x="1396.0" y="108.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-02</text>
+<text x="1446.0" y="108.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Porche Peatonal Norte</text>
+<text x="1629.0" y="108.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,3.80)→(9.85,5.00)</text>
+<text x="1766.0" y="108.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.20×1.20</text>
+<text x="1832.0" y="108.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">3.84 m²</text>
 <line x1="1394.0" y1="112.0" x2="1882.0" y2="112.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="125.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-04</text>
-<text x="1446.0" y="125.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Hall / Recibidor Principa…</text>
-<text x="1629.0" y="125.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,5.00)→(11.55,8.20)</text>
-<text x="1766.0" y="125.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.90×3.20</text>
-<text x="1832.0" y="125.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">15.68 m²</text>
+<text x="1396.0" y="125.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-13T</text>
+<text x="1446.0" y="125.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Almacén Jardinería / Herr…</text>
+<text x="1629.0" y="125.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(1.95,5.00)→(3.85,8.00)</text>
+<text x="1766.0" y="125.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.90×3.00</text>
+<text x="1832.0" y="125.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">5.70 m²</text>
 <line x1="1394.0" y1="129.0" x2="1882.0" y2="129.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="142.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-08B</text>
-<text x="1446.0" y="142.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Despensa / Office Cocina</text>
-<text x="1629.0" y="142.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,5.00)→(14.65,7.20)</text>
-<text x="1766.0" y="142.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×2.20</text>
-<text x="1832.0" y="142.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.82 m²</text>
+<text x="1396.0" y="142.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-05</text>
+<text x="1446.0" y="142.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Despacho / Habitación Inv…</text>
+<text x="1629.0" y="142.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,5.00)→(6.65,8.20)</text>
+<text x="1766.0" y="142.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×3.20</text>
+<text x="1832.0" y="142.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">8.96 m²</text>
 <line x1="1394.0" y1="146.0" x2="1882.0" y2="146.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="159.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-06</text>
-<text x="1446.0" y="159.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Baño Completo PB (Bisagra…</text>
-<text x="1629.0" y="159.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,8.20)→(6.65,11.80)</text>
-<text x="1766.0" y="159.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×3.60</text>
-<text x="1832.0" y="159.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.08 m²</text>
+<text x="1396.0" y="159.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-04</text>
+<text x="1446.0" y="159.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Hall / Recibidor Principa…</text>
+<text x="1629.0" y="159.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,5.00)→(11.55,8.20)</text>
+<text x="1766.0" y="159.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.90×3.20</text>
+<text x="1832.0" y="159.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">15.68 m²</text>
 <line x1="1394.0" y1="163.0" x2="1882.0" y2="163.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="176.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-09</text>
-<text x="1446.0" y="176.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Pasillo Seguro Oe…</text>
-<text x="1629.0" y="176.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,8.20)→(7.85,11.80)</text>
-<text x="1766.0" y="176.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.20×3.60</text>
-<text x="1832.0" y="176.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">4.32 m²</text>
+<text x="1396.0" y="176.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-13</text>
+<text x="1446.0" y="176.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Lavandería + Sala Técnica…</text>
+<text x="1629.0" y="176.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,5.00)→(14.65,7.00)</text>
+<text x="1766.0" y="176.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×2.00</text>
+<text x="1832.0" y="176.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.20 m²</text>
 <line x1="1394.0" y1="180.0" x2="1882.0" y2="180.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="193.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-12</text>
-<text x="1446.0" y="193.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Escalera Volada Roble (S↔…</text>
-<text x="1629.0" y="193.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(7.85,8.20)→(8.95,11.80)</text>
-<text x="1766.0" y="193.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.10×3.60</text>
-<text x="1832.0" y="193.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">3.96 m²</text>
+<text x="1396.0" y="193.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-08B</text>
+<text x="1446.0" y="193.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Despensa / Office Cocina</text>
+<text x="1629.0" y="193.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,7.00)→(14.65,8.30)</text>
+<text x="1766.0" y="193.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×1.30</text>
+<text x="1832.0" y="193.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">4.03 m²</text>
 <line x1="1394.0" y1="197.0" x2="1882.0" y2="197.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="210.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-07</text>
-<text x="1446.0" y="210.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Patio Claustro Abierto</text>
-<text x="1629.0" y="210.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.95,8.20)→(11.55,10.80)</text>
-<text x="1766.0" y="210.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.60×2.60</text>
-<text x="1832.0" y="210.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.76 m²</text>
+<text x="1396.0" y="210.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-06</text>
+<text x="1446.0" y="210.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Baño Completo PB (Bisagra…</text>
+<text x="1629.0" y="210.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,8.20)→(6.65,11.80)</text>
+<text x="1766.0" y="210.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×3.60</text>
+<text x="1832.0" y="210.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.08 m²</text>
 <line x1="1394.0" y1="214.0" x2="1882.0" y2="214.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="227.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-07B</text>
-<text x="1446.0" y="227.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Paso Sur Claustro</text>
-<text x="1629.0" y="227.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.95,10.80)→(11.55,11.80)</text>
-<text x="1766.0" y="227.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.60×1.00</text>
-<text x="1832.0" y="227.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">2.60 m²</text>
+<text x="1396.0" y="227.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-09</text>
+<text x="1446.0" y="227.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Pasillo Seguro Oe…</text>
+<text x="1629.0" y="227.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,8.20)→(7.85,11.80)</text>
+<text x="1766.0" y="227.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.20×3.60</text>
+<text x="1832.0" y="227.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">4.32 m²</text>
 <line x1="1394.0" y1="231.0" x2="1882.0" y2="231.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="244.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-08</text>
-<text x="1446.0" y="244.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Cocina con Isla Santos Fi…</text>
-<text x="1629.0" y="244.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,7.20)→(14.65,11.80)</text>
-<text x="1766.0" y="244.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×4.60</text>
-<text x="1832.0" y="244.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">14.26 m²</text>
+<text x="1396.0" y="244.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-12</text>
+<text x="1446.0" y="244.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Escalera Volada Roble (PB…</text>
+<text x="1629.0" y="244.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(7.85,8.20)→(8.95,11.80)</text>
+<text x="1766.0" y="244.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.10×3.60</text>
+<text x="1832.0" y="244.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">3.96 m²</text>
 <line x1="1394.0" y1="248.0" x2="1882.0" y2="248.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="261.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-10</text>
-<text x="1446.0" y="261.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Salón Principal con Chime…</text>
-<text x="1629.0" y="261.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,11.80)→(8.65,16.20)</text>
-<text x="1766.0" y="261.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.80×4.40</text>
-<text x="1832.0" y="261.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">21.12 m²</text>
+<text x="1396.0" y="261.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-07</text>
+<text x="1446.0" y="261.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Patio Claustro Abierto</text>
+<text x="1629.0" y="261.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.95,8.20)→(11.55,10.80)</text>
+<text x="1766.0" y="261.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.60×2.60</text>
+<text x="1832.0" y="261.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.76 m²</text>
 <line x1="1394.0" y1="265.0" x2="1882.0" y2="265.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="278.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-11</text>
-<text x="1446.0" y="278.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Comedor Principal</text>
-<text x="1629.0" y="278.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.65,11.80)→(11.85,16.20)</text>
-<text x="1766.0" y="278.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.20×4.40</text>
-<text x="1832.0" y="278.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">14.08 m²</text>
+<text x="1396.0" y="278.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-07B</text>
+<text x="1446.0" y="278.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Paso Sur Claustro</text>
+<text x="1629.0" y="278.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.95,10.80)→(11.55,11.80)</text>
+<text x="1766.0" y="278.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.60×1.00</text>
+<text x="1832.0" y="278.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">2.60 m²</text>
 <line x1="1394.0" y1="282.0" x2="1882.0" y2="282.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="295.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-16</text>
-<text x="1446.0" y="295.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Barra de Bar / Vinoteca I…</text>
-<text x="1629.0" y="295.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.85,11.80)→(14.65,16.20)</text>
-<text x="1766.0" y="295.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×4.40</text>
-<text x="1832.0" y="295.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">12.32 m²</text>
+<text x="1396.0" y="295.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-08</text>
+<text x="1446.0" y="295.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Cocina con Isla Santos Fi…</text>
+<text x="1629.0" y="295.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,8.30)→(14.65,11.80)</text>
+<text x="1766.0" y="295.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×3.50</text>
+<text x="1832.0" y="295.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.85 m²</text>
 <line x1="1394.0" y1="299.0" x2="1882.0" y2="299.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="312.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-14</text>
-<text x="1446.0" y="312.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Porche Sur Techado + Chur…</text>
-<text x="1629.0" y="312.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,16.20)→(14.65,18.80)</text>
-<text x="1766.0" y="312.0" fill="#94a3b8" font-family="monospace" font-size="5.6">10.80×2.60</text>
-<text x="1832.0" y="312.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">28.08 m²</text>
+<text x="1396.0" y="312.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-10</text>
+<text x="1446.0" y="312.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Salón Principal con Chime…</text>
+<text x="1629.0" y="312.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,11.80)→(8.65,16.20)</text>
+<text x="1766.0" y="312.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.80×4.40</text>
+<text x="1832.0" y="312.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">21.12 m²</text>
 <line x1="1394.0" y1="316.0" x2="1882.0" y2="316.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="329.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-15</text>
-<text x="1446.0" y="329.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Pradera Césped Natural Su…</text>
-<text x="1629.0" y="329.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(1.00,18.80)→(17.50,29.00)</text>
-<text x="1766.0" y="329.0" fill="#94a3b8" font-family="monospace" font-size="5.6">16.50×10.20</text>
-<text x="1832.0" y="329.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">168.30 m²</text>
+<text x="1396.0" y="329.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-11</text>
+<text x="1446.0" y="329.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Comedor Principal</text>
+<text x="1629.0" y="329.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.65,11.80)→(11.85,16.20)</text>
+<text x="1766.0" y="329.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.20×4.40</text>
+<text x="1832.0" y="329.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">14.08 m²</text>
 <line x1="1394.0" y1="333.0" x2="1882.0" y2="333.0" stroke="#1e293b" stroke-width="0.5"/>
-<rect x="1394.0" y="340.0" width="488.0" height="22" fill="#1e293b" rx="4"/>
-<text x="1404.0" y="354.0" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>
-<text x="1872.0" y="354.0" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">146.12 m²</text>
-<rect x="1394.0" y="375.0" width="488.0" height="268" fill="#0f172a" stroke="#334155" stroke-width="0.9" rx="4"/>
-<rect x="1394.0" y="375.0" width="488.0" height="24" fill="#1e293b" rx="4"/>
-<text x="1406.0" y="390.5" fill="#f8fafc" font-family="monospace" font-size="7.8" font-weight="800">LEYENDA DE CAPAS TÉCNICAS SVG (LEÍDAS DEL .MD)</text>
-<line x1="1408.0" y1="414.0" x2="1438.0" y2="414.0" stroke="#38bdf8" stroke-width="1.3"/>
-<line x1="1406.0" y1="417.0" x2="1410.0" y2="411.0" stroke="#38bdf8" stroke-width="1.2"/>
-<line x1="1436.0" y1="417.0" x2="1440.0" y2="411.0" stroke="#38bdf8" stroke-width="1.2"/>
-<text x="1450.0" y="417.0" fill="#38bdf8" font-family="monospace" font-size="7.0" font-weight="800">layer-cotas</text>
-<text x="1562.0" y="417.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Perimetrales totales/parciales e interiores (20 cotas)</text>
-<rect x="1408.0" y="435.0" width="16" height="10" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
-<polygon points="1408.0,435.0 1424.0,435.0 1408.0,445.0" fill="#facc15"/>
-<text x="1450.0" y="443.0" fill="#facc15" font-family="monospace" font-size="7.0" font-weight="800">layer-electricidad</text>
-<text x="1579.0" y="443.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">CGMP, Subcuadro P1, Wallbox VE, Luz, Schuko, RJ45 (20 elem.)</text>
-<circle cx="1414.0" cy="460.0" r="4" fill="none" stroke="#facc15" stroke-width="1.1"/>
-<line x1="1411.0" y1="457.0" x2="1417.0" y2="463.0" stroke="#facc15" stroke-width="1.0"/>
-<line x1="1411.0" y1="463.0" x2="1417.0" y2="457.0" stroke="#facc15" stroke-width="1.0"/>
-<text x="1426.0" y="463.0" fill="#fef08a" font-family="monospace" font-size="6.0">Punto Luz</text>
-<path d="M 1498.0,462.0 A 4,4 0 0,1 1506.0,462.0" fill="none" stroke="#fb923c" stroke-width="1.2"/>
-<line x1="1498.0" y1="462.0" x2="1506.0" y2="462.0" stroke="#fb923c" stroke-width="1.1"/>
-<text x="1512.0" y="463.0" fill="#fdba74" font-family="monospace" font-size="6.0">Schuko 16A</text>
-<polygon points="1594.0,456.0 1590.0,464.0 1598.0,464.0" fill="#064e3b" stroke="#34d399" stroke-width="1.1"/>
-<text x="1604.0" y="463.0" fill="#6ee7b7" font-family="monospace" font-size="6.0">RJ45 Cat 6A / AP Wi-Fi 7</text>
-<rect x="1740.0" y="456.0" width="14" height="9" rx="2" fill="#064e3b" stroke="#4ade80" stroke-width="1.1"/>
-<text x="1760.0" y="463.0" fill="#4ade80" font-family="monospace" font-size="6.0">Wallbox VE 7,4kW</text>
-<rect x="1408.0" y="482.0" width="18" height="12" rx="2" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
-<text x="1450.0" y="491.0" fill="#c084fc" font-family="monospace" font-size="7.0" font-weight="800">layer-aerotermia</text>
-<text x="1579.0" y="491.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Hidrokit 200L, UE Azotea, VMC Zehnder (8 elem.)</text>
-<line x1="1408.0" y1="508.0" x2="1432.0" y2="508.0" stroke="#38bdf8" stroke-width="2.0"/>
-<text x="1438.0" y="511.0" fill="#7dd3fc" font-family="monospace" font-size="6.0">Impulsión VMC (+m³/h)</text>
-<line x1="1579.0" y1="508.0" x2="1603.0" y2="508.0" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5,2"/>
-<text x="1609.0" y="511.0" fill="#fda4af" font-family="monospace" font-size="6.0">Extracción VMC (-m³/h)</text>
-<line x1="1749.0" y1="508.0" x2="1773.0" y2="508.0" stroke="#c084fc" stroke-width="2.4"/>
-<text x="1779.0" y="511.0" fill="#e9d5ff" font-family="monospace" font-size="6.0">Línea Aerotermia</text>
-<rect x="1408.0" y="531.0" width="22" height="10" rx="1.5" fill="#450a0a" stroke="#fb7185" stroke-width="1.2"/>
-<text x="1450.0" y="539.0" fill="#fb7185" font-family="monospace" font-size="7.0" font-weight="800">layer-suelo-radiante</text>
-<text x="1594.0" y="539.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Colectores PB/P1 y circuitos PEX-a (9 zonas)</text>
-<rect x="1408.0" y="551.0" width="18" height="9" fill="#be123c" fill-opacity="0.3" stroke="#fb7185" stroke-width="1.0"/>
-<text x="1432.0" y="559.0" fill="#fda4af" font-family="monospace" font-size="6.0">Paso 10 cm (Baños y Ventanales)</text>
-<rect x="1626.0" y="551.0" width="18" height="9" fill="#b45309" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.0"/>
-<text x="1650.0" y="559.0" fill="#fde68a" font-family="monospace" font-size="6.0">Paso 15 cm (Estancias Generales)</text>
-<rect x="1408.0" y="573.0" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
-<text x="1413.0" y="580.2" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>
-<text x="1426.0" y="581.0" fill="#cbd5e1" font-family="monospace" font-size="6.0">Termostato Zonal (h=1,45 m)</text>
-<text x="1408.0" y="605.0" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>
+<text x="1396.0" y="346.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-16</text>
+<text x="1446.0" y="346.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Barra de Bar / Vinoteca I…</text>
+<text x="1629.0" y="346.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.85,11.80)→(14.65,16.20)</text>
+<text x="1766.0" y="346.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×4.40</text>
+<text x="1832.0" y="346.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">12.32 m²</text>
+<line x1="1394.0" y1="350.0" x2="1882.0" y2="350.0" stroke="#1e293b" stroke-width="0.5"/>
+<text x="1396.0" y="363.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-14</text>
+<text x="1446.0" y="363.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Porche Sur Techado + Chur…</text>
+<text x="1629.0" y="363.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,16.20)→(14.65,18.80)</text>
+<text x="1766.0" y="363.0" fill="#94a3b8" font-family="monospace" font-size="5.6">10.80×2.60</text>
+<text x="1832.0" y="363.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">28.08 m²</text>
+<line x1="1394.0" y1="367.0" x2="1882.0" y2="367.0" stroke="#1e293b" stroke-width="0.5"/>
+<text x="1396.0" y="380.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-15</text>
+<text x="1446.0" y="380.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Pradera Césped Natural Su…</text>
+<text x="1629.0" y="380.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(1.00,18.80)→(17.50,29.00)</text>
+<text x="1766.0" y="380.0" fill="#94a3b8" font-family="monospace" font-size="5.6">16.50×10.20</text>
+<text x="1832.0" y="380.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">168.30 m²</text>
+<line x1="1394.0" y1="384.0" x2="1882.0" y2="384.0" stroke="#1e293b" stroke-width="0.5"/>
+<rect x="1394.0" y="391.0" width="488.0" height="22" fill="#1e293b" rx="4"/>
+<text x="1404.0" y="405.0" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>
+<text x="1872.0" y="405.0" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">167.72 m²</text>
+<rect x="1394.0" y="426.0" width="488.0" height="268" fill="#0f172a" stroke="#334155" stroke-width="0.9" rx="4"/>
+<rect x="1394.0" y="426.0" width="488.0" height="24" fill="#1e293b" rx="4"/>
+<text x="1406.0" y="441.5" fill="#f8fafc" font-family="monospace" font-size="7.8" font-weight="800">LEYENDA DE CAPAS TÉCNICAS SVG (LEÍDAS DEL .MD)</text>
+<line x1="1408.0" y1="465.0" x2="1438.0" y2="465.0" stroke="#38bdf8" stroke-width="1.3"/>
+<line x1="1406.0" y1="468.0" x2="1410.0" y2="462.0" stroke="#38bdf8" stroke-width="1.2"/>
+<line x1="1436.0" y1="468.0" x2="1440.0" y2="462.0" stroke="#38bdf8" stroke-width="1.2"/>
+<text x="1450.0" y="468.0" fill="#38bdf8" font-family="monospace" font-size="7.0" font-weight="800">layer-cotas</text>
+<text x="1562.0" y="468.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Perimetrales totales/parciales e interiores (21 cotas)</text>
+<rect x="1408.0" y="486.0" width="16" height="10" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
+<polygon points="1408.0,486.0 1424.0,486.0 1408.0,496.0" fill="#facc15"/>
+<text x="1450.0" y="494.0" fill="#facc15" font-family="monospace" font-size="7.0" font-weight="800">layer-electricidad</text>
+<text x="1579.0" y="494.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">CGMP, Subcuadro P1, Wallbox VE, Luz, Schuko, RJ45 (23 elem.)</text>
+<circle cx="1414.0" cy="511.0" r="4" fill="none" stroke="#facc15" stroke-width="1.1"/>
+<line x1="1411.0" y1="508.0" x2="1417.0" y2="514.0" stroke="#facc15" stroke-width="1.0"/>
+<line x1="1411.0" y1="514.0" x2="1417.0" y2="508.0" stroke="#facc15" stroke-width="1.0"/>
+<text x="1426.0" y="514.0" fill="#fef08a" font-family="monospace" font-size="6.0">Punto Luz</text>
+<path d="M 1498.0,513.0 A 4,4 0 0,1 1506.0,513.0" fill="none" stroke="#fb923c" stroke-width="1.2"/>
+<line x1="1498.0" y1="513.0" x2="1506.0" y2="513.0" stroke="#fb923c" stroke-width="1.1"/>
+<text x="1512.0" y="514.0" fill="#fdba74" font-family="monospace" font-size="6.0">Schuko 16A</text>
+<polygon points="1594.0,507.0 1590.0,515.0 1598.0,515.0" fill="#064e3b" stroke="#34d399" stroke-width="1.1"/>
+<text x="1604.0" y="514.0" fill="#6ee7b7" font-family="monospace" font-size="6.0">RJ45 Cat 6A / AP Wi-Fi 7</text>
+<rect x="1740.0" y="507.0" width="14" height="9" rx="2" fill="#064e3b" stroke="#4ade80" stroke-width="1.1"/>
+<text x="1760.0" y="514.0" fill="#4ade80" font-family="monospace" font-size="6.0">Wallbox VE 7,4kW</text>
+<rect x="1408.0" y="533.0" width="18" height="12" rx="2" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
+<text x="1450.0" y="542.0" fill="#c084fc" font-family="monospace" font-size="7.0" font-weight="800">layer-aerotermia</text>
+<text x="1579.0" y="542.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Hidrokit 200L, UE Azotea, VMC Zehnder (10 elem.)</text>
+<line x1="1408.0" y1="559.0" x2="1432.0" y2="559.0" stroke="#38bdf8" stroke-width="2.0"/>
+<text x="1438.0" y="562.0" fill="#7dd3fc" font-family="monospace" font-size="6.0">Impulsión VMC (+m³/h)</text>
+<line x1="1579.0" y1="559.0" x2="1603.0" y2="559.0" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5,2"/>
+<text x="1609.0" y="562.0" fill="#fda4af" font-family="monospace" font-size="6.0">Extracción VMC (-m³/h)</text>
+<line x1="1749.0" y1="559.0" x2="1773.0" y2="559.0" stroke="#c084fc" stroke-width="2.4"/>
+<text x="1779.0" y="562.0" fill="#e9d5ff" font-family="monospace" font-size="6.0">Línea Aerotermia</text>
+<rect x="1408.0" y="582.0" width="22" height="10" rx="1.5" fill="#450a0a" stroke="#fb7185" stroke-width="1.2"/>
+<text x="1450.0" y="590.0" fill="#fb7185" font-family="monospace" font-size="7.0" font-weight="800">layer-suelo-radiante</text>
+<text x="1594.0" y="590.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Colectores PB/P1 y circuitos PEX-a (9 zonas)</text>
+<rect x="1408.0" y="602.0" width="18" height="9" fill="#be123c" fill-opacity="0.3" stroke="#fb7185" stroke-width="1.0"/>
+<text x="1432.0" y="610.0" fill="#fda4af" font-family="monospace" font-size="6.0">Paso 10 cm (Baños y Ventanales)</text>
+<rect x="1626.0" y="602.0" width="18" height="9" fill="#b45309" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.0"/>
+<text x="1650.0" y="610.0" fill="#fde68a" font-family="monospace" font-size="6.0">Paso 15 cm (Estancias Generales)</text>
+<rect x="1408.0" y="624.0" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1413.0" y="631.2" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>
+<text x="1426.0" y="632.0" fill="#cbd5e1" font-family="monospace" font-size="6.0">Termostato Zonal (h=1,45 m)</text>
+<text x="1408.0" y="656.0" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>
 <rect x="1394.0" y="1200.0" width="488.0" height="122" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>
 <text x="1406.0" y="1220.0" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>
 <text x="1406.0" y="1235.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">PLANTA BAJA: TOPOLOGÍA ESPACIAL, BOUNDING BOXES Y GRAFO DE ADYACENCIA</text>
@@ -565,6 +627,6 @@
 <line x1="1399.0" y1="1257.0" x2="1877.0" y2="1257.0" stroke="#334155" stroke-width="0.6"/>
 <text x="1406.0" y="1272.0" fill="#cbd5e1" font-family="monospace" font-size="6.0">MOTOR: markdown_cad_compiler.py (100% Agnóstico al Dato)</text>
 <text x="1406.0" y="1285.0" fill="#10b981" font-family="monospace" font-size="6.0">FUENTE: PLANTA_BAJA_TOPOLOGIA.md (Single Source of Truth)</text>
-<text x="1406.0" y="1298.0" fill="#94a3b8" font-family="monospace" font-size="6.0">ESCALA GRÁFICA: 36.7 px = 1,00 m · NORMA: ISO 128 / UNE 1032</text>
+<text x="1406.0" y="1298.0" fill="#94a3b8" font-family="monospace" font-size="6.0">ESCALA GRÁFICA: 33.7 px = 1,00 m · NORMA: ISO 128 / UNE 1032</text>
 </g>
 </svg>
