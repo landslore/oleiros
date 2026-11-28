@@ -522,12 +522,12 @@ class MarkdownCadRenderer:
             rx, ry, rw, rh = self.X(r.x1), self.Y(r.y1), self.L(r.width), self.L(r.height)
             if r.is_void_or_patio:
                 fill_pat, stroke_col, sw = "url(#hatch-void-patio)", "#10b981", "1.8"
+            elif r.is_tile:
+                fill_pat, stroke_col, sw = "url(#hatch-tile)", "#0284c7", "0.8"
             elif r.is_green_or_garden:
                 fill_pat, stroke_col, sw = "url(#hatch-grass)", "#10b981", "1.0"
             elif r.is_wood_deck:
                 fill_pat, stroke_col, sw = "url(#hatch-wood-deck)", "#38bdf8", "0.8"
-            elif r.is_tile:
-                fill_pat, stroke_col, sw = "url(#hatch-tile)", "#0284c7", "0.8"
             else:
                 fill_pat, stroke_col, sw = "#0b1324", "#475569", "0.8"
 
