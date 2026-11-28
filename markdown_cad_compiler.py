@@ -62,7 +62,7 @@ class RoomData:
 
     @property
     def is_green_or_garden(self) -> bool:
-        t = (self.name + " " + self.notes).lower()
+        t = self.name.lower()
         return any(k in t for k in ["jardín", "jardin", "césped", "cesped", "pradera", "vegetación"])
 
     @property
