@@ -13,12 +13,12 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 
 | ID | Estancia / Espacio | Cota Real en Metros (X1, Y1) a (X2, Y2) | Dimensión Libre (Ancho × Fondo) | Sup. Útil | Orientación Solar | Observaciones Funcionales |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PB-02** | Porche Peatonal Norte | `(7.50, 3.50) -> (11.50, 5.00)` | 4,00 × 1,50 m | 6,00 m² | Norte / Calle | Acceso noble ajardinado sin coches, granito abujardado y puerta pivotante Iroko |
-| **PB-05** | Despacho / Habitación Invitados | `(3.85, 5.00) -> (7.50, 8.50)` | 3,65 × 3,50 m | 12,78 m² | Noroeste | Luz norte sin reflejos, sofá-cama y acceso inmediato al Baño PB-06 |
-| **PB-04** | Hall / Recibidor Principal | `(7.50, 5.00) -> (13.20, 8.50)` | 5,70 × 3,50 m | 19,95 m² | Norte / Claustro | Vista axial directa al arce japonés del claustro y armario cortesía |
+| **PB-02** | Porche Peatonal Norte | `(7.15, 3.50) -> (11.15, 5.00)` | 4,00 × 1,50 m | 6,00 m² | Norte / Calle | Acceso noble ajardinado sin coches, granito abujardado y puerta pivotante Iroko |
+| **PB-05** | Despacho / Habitación Invitados | `(3.85, 5.00) -> (7.15, 8.50)` | 3,30 × 3,50 m | 11,55 m² | Noroeste | Luz norte sin reflejos, sofá-cama y muro enrasado 1:1 con Baño PB-06 |
+| **PB-04** | Hall / Recibidor Principal | `(7.15, 5.00) -> (13.20, 8.50)` | 6,05 × 3,50 m | 21,18 m² | Norte / Claustro | Vista axial directa al arce japonés del claustro y paso recto de 1,50 m a galería |
 | **PB-08B** | Despensa / Office Cocina | `(13.20, 5.00) -> (17.00, 7.50)` | 3,80 × 2,50 m | 9,50 m² | Noreste | Columnas frío/despensa, bodega auxiliar y acceso directo a cocina |
 | **PB-06** | Baño Completo PB (Bisagra) | `(3.85, 8.50) -> (7.15, 12.50)` | 3,30 × 4,00 m | 13,20 m² | Oeste / Baño | **Baño amplio (13,2 m²) a 4 pasos del Salón y Porche Sur** y pegado al Despacho |
-| **PB-09** | Galería Pasillo Seguro Oeste | `(7.15, 8.50) -> (8.65, 12.50)` | 1,50 × 4,00 m | 6,00 m² | Paso Seguro | Pasillo limpio de 1,50 m entre Hall, Baño PB y Salón sin cruzar la escalera |
+| **PB-09** | Galería Pasillo Seguro Oeste | `(7.15, 8.50) -> (8.65, 12.50)` | 1,50 × 4,00 m | 6,00 m² | Paso Seguro | Pasillo limpio y recto de 1,50 m entre Hall, Baño PB y Salón sin cruzar la escalera |
 | **PB-12** | Escalera Volada Roble (S↔PB↔P1) | `(8.65, 8.50) -> (10.00, 12.50)` | 1,35 × 4,00 m | 5,40 m² | Junto a Claustro | Escultura volada pegada al cristal del arce japonés; sube hacia Sur (Y=8.50→12.50) |
 | **PB-07** | Patio Claustro Abierto | `(10.00, 8.50) -> (13.20, 11.70)` | 3,20 × 3,20 m | 10,24 m² | Núcleo Bioclimático | **100% abierto al cielo.** Arce japonés, tarima Iroko y canaleta AISI 316 |
 | **PB-07B** | Galería Paso Sur Claustro | `(10.00, 11.70) -> (13.20, 12.50)` | 3,20 × 0,80 m | 2,56 m² | Claustro / Comedor | Paso acristalado conectando galería oeste, comedor y cocina |
@@ -36,8 +36,8 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 | ID | Tipo | Tramo / Descripción | Coordenadas (X1, Y1) a (X2, Y2) | Medida (m) | Desfase (m) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **C-PB-N0** | `perimetral_total` | Ancho Total Edificación PB (Norte) | `(3.85, 5.00) -> (17.00, 5.00)` | 13.15 m | -2.10 |
-| **C-PB-N1** | `perimetral_parcial` | Despacho PB-05 | `(3.85, 5.00) -> (7.50, 5.00)` | 3.65 m | -0.85 |
-| **C-PB-N2** | `perimetral_parcial` | Hall Principal PB-04 | `(7.50, 5.00) -> (13.20, 5.00)` | 5.70 m | -0.85 |
+| **C-PB-N1** | `perimetral_parcial` | Despacho PB-05 | `(3.85, 5.00) -> (7.15, 5.00)` | 3.30 m | -0.85 |
+| **C-PB-N2** | `perimetral_parcial` | Hall Principal PB-04 | `(7.15, 5.00) -> (13.20, 5.00)` | 6.05 m | -0.85 |
 | **C-PB-N3** | `perimetral_parcial` | Despensa / Cocina PB-08B | `(13.20, 5.00) -> (17.00, 5.00)` | 3.80 m | -0.85 |
 | **C-PB-S0** | `perimetral_total` | Ancho Total Porche Sur PB-14 | `(3.85, 21.45) -> (17.00, 21.45)` | 13.15 m | 1.50 |
 | **C-PB-S1** | `perimetral_parcial` | Ancho Salón PB-10 | `(3.85, 21.45) -> (9.85, 21.45)` | 6.00 m | 0.70 |
@@ -139,8 +139,8 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 
 | ID | Estancia | Zona (X1, Y1) a (X2, Y2) | Paso (cm) | Tipo Zona | Longitud Est. (m) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **SR-PB-01** | PB-05 | `(4.05, 5.20) -> (7.30, 8.30)` | 15 | `general` | 68 m |
-| **SR-PB-02** | PB-04 | `(7.70, 5.20) -> (13.00, 8.30)` | 15 | `general` | 92 m |
+| **SR-PB-01** | PB-05 | `(4.05, 5.20) -> (6.95, 8.30)` | 15 | `general` | 62 m |
+| **SR-PB-02** | PB-04 | `(7.35, 5.20) -> (13.00, 8.30)` | 15 | `general` | 96 m |
 | **SR-PB-03** | PB-06 | `(4.05, 8.70) -> (6.95, 12.30)` | 10 | `bano` | 94 m |
 | **SR-PB-04** | PB-09 | `(7.35, 8.70) -> (8.45, 12.30)` | 15 | `general` | 34 m |
 | **SR-PB-05** | PB-08 | `(13.40, 7.70) -> (16.80, 12.30)` | 15 | `general` | 94 m |
@@ -159,10 +159,10 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 | **VD-02** | `VANO_DIAFANO` | Comedor PB-11 ↔ Barra Bar PB-16 (Sin muro) | `(13.60, 12.50) -> (13.60, 18.45)` | Espacio 100% diáfano sin tabique |
 | **VD-03** | `VANO_DIAFANO` | Cocina PB-08 ↔ Barra Bar PB-16 (Sin muro) | `(13.60, 12.50) -> (17.00, 12.50)` | Conexión abierta cocina y barra |
 | **VD-04** | `VANO_DIAFANO` | Galería PB-09 ↔ Salón PB-10 (Sin muro) | `(7.15, 12.50) -> (8.65, 12.50)` | Transición diáfana hacia zona día (1,50 m) |
-| **VD-05** | `VANO_DIAFANO` | Hall PB-04 ↔ Galería PB-09 (Sin muro) | `(7.50, 8.50) -> (8.65, 8.50)` | Paso abierto Hall → Galería |
+| **VD-05** | `VANO_DIAFANO` | Hall PB-04 ↔ Galería PB-09 (Sin muro) | `(7.15, 8.50) -> (8.65, 8.50)` | Paso abierto recto 1,50 m Hall → Galería |
 | **VD-06** | `VANO_DIAFANO` | Paso Sur Claustro PB-07B ↔ Comedor PB-11 | `(10.00, 12.50) -> (13.20, 12.50)` | Paso abierto galería sur claustro |
 | **P-01** | `PUERTA_PIVOTANTE` | Acceso Principal Porche Norte -> Hall | `(8.80, 5.00) -> (10.20, 5.00)` | Pivotante Iroko 1,40 m (+Y) |
-| **P-02** | `PUERTA_BATIENTE` | Hall/Galería -> Despacho PB-05 | `(7.50, 7.30) -> (7.50, 8.20)` | Batiente acústica 0,90 m (-X) |
+| **P-02** | `PUERTA_BATIENTE` | Hall/Galería -> Despacho PB-05 | `(7.15, 7.30) -> (7.15, 8.20)` | Batiente acústica 0,90 m (-X) |
 | **P-03** | `PUERTA_BATIENTE` | Galería PB-09 -> Baño Completo PB-06 | `(7.15, 11.30) -> (7.15, 12.15)` | Batiente enrasada 0,85 m (-X) |
 | **P-04** | `PUERTA_CORREDERA` | Cocina PB-08 -> Despensa PB-08B | `(14.50, 7.50) -> (15.50, 7.50)` | Corredera embutida 1,00 m |
 | **P-05** | `PUERTA_CORREDERA` | Hall PB-04 -> Cocina PB-08 | `(13.20, 7.55) -> (13.20, 8.45)` | Corredera acristalada 0,90 m |
