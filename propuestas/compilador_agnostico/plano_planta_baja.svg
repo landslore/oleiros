@@ -37,6 +37,7 @@
 <line x1="485.5" y1="214.8" x2="485.5" y2="1185.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="566.6" y1="214.8" x2="566.6" y2="1185.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="614.2" y1="214.8" x2="614.2" y2="1185.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="654.8" y1="214.8" x2="654.8" y2="1185.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="697.1" y1="214.8" x2="697.1" y2="1185.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="702.4" y1="214.8" x2="702.4" y2="1185.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="755.3" y1="214.8" x2="755.3" y2="1185.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
@@ -60,8 +61,28 @@
 <rect x="614.2" y="285.7" width="201.0" height="123.4" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
 <rect x="815.2" y="285.7" width="134.0" height="88.1" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
 <rect x="485.5" y="409.1" width="81.1" height="141.0" fill="url(#hatch-grass)" stroke="#10b981" stroke-width="1.0"/>
-<rect x="566.6" y="409.1" width="47.6" height="141.0" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
-<rect x="614.2" y="409.1" width="88.1" height="141.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="566.6" y="409.1" width="88.1" height="141.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="654.8" y="409.1" width="47.6" height="141.0" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
+<line x1="656.8" y1="417.9" x2="700.4" y2="417.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="426.7" x2="700.4" y2="426.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="435.6" x2="700.4" y2="435.6" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="444.4" x2="700.4" y2="444.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="453.2" x2="700.4" y2="453.2" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="462.0" x2="700.4" y2="462.0" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="470.8" x2="700.4" y2="470.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="479.6" x2="700.4" y2="479.6" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="488.4" x2="700.4" y2="488.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="497.3" x2="700.4" y2="497.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="506.1" x2="700.4" y2="506.1" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="514.9" x2="700.4" y2="514.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="523.7" x2="700.4" y2="523.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="532.5" x2="700.4" y2="532.5" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="656.8" y1="541.3" x2="700.4" y2="541.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<circle cx="678.6" cy="419.7" r="3.2" fill="#fbbf24"/>
+<line x1="678.6" y1="419.7" x2="678.6" y2="539.6" stroke="#fbbf24" stroke-width="1.4"/>
+<polygon points="678.6,543.6 674.1,535.6 683.1,535.6" fill="#fbbf24"/>
+<rect x="660.6" y="521.6" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>
+<text x="678.6" y="528.8" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">SUBE ↓</text>
 <rect x="702.4" y="409.1" width="112.8" height="112.8" fill="url(#hatch-void-patio)" stroke="#10b981" stroke-width="1.8"/>
 <line x1="702.4" y1="409.1" x2="815.2" y2="521.9" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
 <line x1="815.2" y1="409.1" x2="702.4" y2="521.9" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
@@ -82,8 +103,8 @@
 <rect x="614.2" y="285.7" width="201.0" height="123.4" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="815.2" y="285.7" width="134.0" height="88.1" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="485.5" y="409.1" width="81.1" height="141.0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-<rect x="566.6" y="409.1" width="47.6" height="141.0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-<rect x="614.2" y="409.1" width="88.1" height="141.0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="566.6" y="409.1" width="88.1" height="141.0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="654.8" y="409.1" width="47.6" height="141.0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="702.4" y="409.1" width="112.8" height="112.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="702.4" y="521.9" width="112.8" height="28.2" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="815.2" y="373.9" width="134.0" height="176.3" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
@@ -106,10 +127,10 @@
 <polyline points="496.6,420.2 496.6,539.1 504.3,539.1 504.3,420.2 512.1,420.2 512.1,539.1 519.9,539.1 519.9,420.2 527.6,420.2 527.6,539.1 535.4,539.1 535.4,420.2 543.1,420.2 543.1,539.1 550.9,539.1 550.9,420.2" fill="none" stroke="#fb7185" stroke-width="0.95" stroke-linejoin="round" opacity="0.68"/>
 <rect x="495.6" y="531.1" width="32" height="9.5" rx="2" fill="#070b14" fill-opacity="0.82" stroke="#fb7185" stroke-width="0.6"/>
 <text x="511.6" y="537.9" fill="#fb7185" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">p=10cm</text>
-<rect x="621.3" y="416.2" width="74.0" height="126.9" rx="3" fill="#b45309" fill-opacity="0.14" stroke="#f59e0b" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.8"/>
-<polyline points="625.3,420.2 625.3,539.1 638.7,539.1 638.7,420.2 652.1,420.2 652.1,539.1 665.5,539.1 665.5,420.2 678.9,420.2 678.9,539.1" fill="none" stroke="#f59e0b" stroke-width="0.95" stroke-linejoin="round" opacity="0.68"/>
-<rect x="624.3" y="531.1" width="32" height="9.5" rx="2" fill="#070b14" fill-opacity="0.82" stroke="#f59e0b" stroke-width="0.6"/>
-<text x="640.3" y="537.9" fill="#f59e0b" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">p=15cm</text>
+<rect x="573.7" y="416.2" width="74.0" height="126.9" rx="3" fill="#b45309" fill-opacity="0.14" stroke="#f59e0b" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.8"/>
+<polyline points="577.7,420.2 577.7,539.1 591.1,539.1 591.1,420.2 604.5,420.2 604.5,539.1 617.9,539.1 617.9,420.2 631.3,420.2 631.3,539.1" fill="none" stroke="#f59e0b" stroke-width="0.95" stroke-linejoin="round" opacity="0.68"/>
+<rect x="576.7" y="531.1" width="32" height="9.5" rx="2" fill="#070b14" fill-opacity="0.82" stroke="#f59e0b" stroke-width="0.6"/>
+<text x="592.7" y="537.9" fill="#f59e0b" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">p=15cm</text>
 <rect x="822.2" y="380.9" width="119.9" height="162.2" rx="3" fill="#b45309" fill-opacity="0.14" stroke="#f59e0b" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.8"/>
 <polyline points="826.2,384.9 826.2,539.1 839.6,539.1 839.6,384.9 853.0,384.9 853.0,539.1 866.4,539.1 866.4,384.9 879.8,384.9 879.8,539.1 893.2,539.1 893.2,384.9 906.6,384.9 906.6,539.1 920.0,539.1 920.0,384.9 933.4,384.9 933.4,539.1" fill="none" stroke="#f59e0b" stroke-width="0.95" stroke-linejoin="round" opacity="0.68"/>
 <rect x="825.2" y="531.1" width="32" height="9.5" rx="2" fill="#070b14" fill-opacity="0.82" stroke="#f59e0b" stroke-width="0.6"/>
@@ -130,10 +151,10 @@
 <polyline points="496.6,725.2 938.1,725.2 938.1,732.9 496.6,732.9 496.6,740.7 938.1,740.7 938.1,748.4 496.6,748.4" fill="none" stroke="#fb7185" stroke-width="0.95" stroke-linejoin="round" opacity="0.68"/>
 <rect x="495.6" y="742.7" width="32" height="9.5" rx="2" fill="#070b14" fill-opacity="0.82" stroke="#fb7185" stroke-width="0.6"/>
 <text x="511.6" y="749.5" fill="#fb7185" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">p=10cm</text>
-<rect x="611.3" y="530.0" width="34.0" height="12.0" rx="2" fill="#450a0a" stroke="#fb7185" stroke-width="1.5"/>
-<line x1="614.3" y1="534.0" x2="642.3" y2="534.0" stroke="#ef4444" stroke-width="1.4"/>
-<line x1="614.3" y1="538.5" x2="642.3" y2="538.5" stroke="#38bdf8" stroke-width="1.4"/>
-<text x="628.3" y="550.0" fill="#fda4af" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">COL-PB (8V)</text>
+<rect x="565.5" y="530.0" width="34.0" height="12.0" rx="2" fill="#450a0a" stroke="#fb7185" stroke-width="1.5"/>
+<line x1="568.5" y1="534.0" x2="596.5" y2="534.0" stroke="#ef4444" stroke-width="1.4"/>
+<line x1="568.5" y1="538.5" x2="596.5" y2="538.5" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="582.5" y="550.0" fill="#fda4af" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">COL-PB (8V)</text>
 <rect x="595.1" y="383.0" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
 <text x="600.1" y="390.3" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>
 <rect x="549.3" y="531.0" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
@@ -168,14 +189,14 @@
 <text x="526.1" y="456.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-06</text>
 <text x="526.1" y="467.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Completo PB (Bi…</text>
 <text x="526.1" y="476.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">9.20 m²</text>
-<rect x="568.4" y="448.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="590.4" y="456.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-12</text>
-<text x="590.4" y="467.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Escalera Volada Robl…</text>
-<text x="590.4" y="476.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">5.40 m²</text>
-<rect x="636.3" y="448.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="658.3" y="456.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-09</text>
-<text x="658.3" y="467.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Pasillo Oest…</text>
-<text x="658.3" y="476.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.00 m²</text>
+<rect x="588.7" y="448.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="610.7" y="456.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-09</text>
+<text x="610.7" y="467.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Pasillo Segu…</text>
+<text x="610.7" y="476.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.00 m²</text>
+<rect x="656.6" y="448.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="678.6" y="456.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-12</text>
+<text x="678.6" y="467.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Escalera Volada Robl…</text>
+<text x="678.6" y="476.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">5.40 m²</text>
 <rect x="736.8" y="420.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#10b981" stroke-width="0.7"/>
 <text x="758.8" y="428.3" fill="#10b981" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-07</text>
 <text x="758.8" y="439.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Patio Claustro Abierto</text>
@@ -517,17 +538,17 @@
 <text x="1766.0" y="159.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.30×4.00</text>
 <text x="1832.0" y="159.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">9.20 m²</text>
 <line x1="1394.0" y1="163.0" x2="1882.0" y2="163.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="176.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-12</text>
-<text x="1446.0" y="176.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Escalera Volada Roble (S↔…</text>
-<text x="1629.0" y="176.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.15,8.50)→(7.50,12.50)</text>
-<text x="1766.0" y="176.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.35×4.00</text>
-<text x="1832.0" y="176.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">5.40 m²</text>
+<text x="1396.0" y="176.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-09</text>
+<text x="1446.0" y="176.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Pasillo Seguro Oe…</text>
+<text x="1629.0" y="176.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.15,8.50)→(8.65,12.50)</text>
+<text x="1766.0" y="176.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.50×4.00</text>
+<text x="1832.0" y="176.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.00 m²</text>
 <line x1="1394.0" y1="180.0" x2="1882.0" y2="180.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="193.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-09</text>
-<text x="1446.0" y="193.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Pasillo Oeste Cla…</text>
-<text x="1629.0" y="193.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(7.50,8.50)→(10.00,12.50)</text>
-<text x="1766.0" y="193.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.50×4.00</text>
-<text x="1832.0" y="193.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.00 m²</text>
+<text x="1396.0" y="193.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-12</text>
+<text x="1446.0" y="193.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Escalera Volada Roble (S↔…</text>
+<text x="1629.0" y="193.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.65,8.50)→(10.00,12.50)</text>
+<text x="1766.0" y="193.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.35×4.00</text>
+<text x="1832.0" y="193.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">5.40 m²</text>
 <line x1="1394.0" y1="197.0" x2="1882.0" y2="197.0" stroke="#1e293b" stroke-width="0.5"/>
 <text x="1396.0" y="210.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-07</text>
 <text x="1446.0" y="210.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Patio Claustro Abierto</text>

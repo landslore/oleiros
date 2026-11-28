@@ -18,8 +18,8 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 | **PB-04** | Hall / Recibidor Principal | `(7.50, 5.00) -> (13.20, 8.50)` | 5,70 × 3,50 m | 19,95 m² | Norte / Claustro | Vista axial directa al arce japonés del claustro y armario cortesía |
 | **PB-08B** | Despensa / Office Cocina | `(13.20, 5.00) -> (17.00, 7.50)` | 3,80 × 2,50 m | 9,50 m² | Noreste | Columnas frío/despensa, bodega auxiliar y acceso directo a cocina |
 | **PB-06** | Baño Completo PB (Bisagra) | `(3.85, 8.50) -> (6.15, 12.50)` | 2,30 × 4,00 m | 9,20 m² | Oeste / Jardín | **A 4 pasos del Salón y Porche Sur** y junto al Despacho. Posible paso a jardín oeste |
-| **PB-12** | Escalera Volada Roble (S↔PB↔P1) | `(6.15, 8.50) -> (7.50, 12.50)` | 1,35 × 4,00 m | 5,40 m² | Oeste / Patio | Conecta Sótano, PB y P1 con luz cenital del claustro |
-| **PB-09** | Galería Pasillo Oeste Claustro | `(7.50, 8.50) -> (10.00, 12.50)` | 2,50 × 4,00 m | 10,00 m² | Oeste / Patio | Articula Hall, Baño PB, Escalera y Salón bordeando el arce japonés |
+| **PB-09** | Galería Pasillo Seguro Oeste | `(6.15, 8.50) -> (8.65, 12.50)` | 2,50 × 4,00 m | 10,00 m² | Oeste / Baño | Paso limpio de 2,50 m entre Hall, Despacho, Baño PB y Salón sin cruzar la escalera |
+| **PB-12** | Escalera Volada Roble (S↔PB↔P1) | `(8.65, 8.50) -> (10.00, 12.50)` | 1,35 × 4,00 m | 5,40 m² | Junto a Claustro | Escultura volada pegada al cristal del arce japonés; sube hacia Sur (Y=8.50→12.50) |
 | **PB-07** | Patio Claustro Abierto | `(10.00, 8.50) -> (13.20, 11.70)` | 3,20 × 3,20 m | 10,24 m² | Núcleo Bioclimático | **100% abierto al cielo.** Arce japonés, tarima Iroko y canaleta AISI 316 |
 | **PB-07B** | Galería Paso Sur Claustro | `(10.00, 11.70) -> (13.20, 12.50)` | 3,20 × 0,80 m | 2,56 m² | Claustro / Comedor | Paso acristalado conectando galería oeste, comedor y cocina |
 | **PB-08** | Cocina con Isla Santos Fine | `(13.20, 7.50) -> (17.00, 12.50)` | 3,80 × 5,00 m | 19,00 m² | Este / Patio | Isla 2,80×1,00 m con Bora Pure, salida a claustro y eje directo hacia Barra Bar |
@@ -127,7 +127,7 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 
 | ID | Tipo | Estancia | Coordenada (X, Y) | Vías / Especificación | Etiqueta |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **SR-COL-PB** | `COLECTOR_SR` | PB-09 | `(7.90, 12.10)` | Colector PB acero inox 8 vías empotrado en galería oeste | COL-PB (8V) |
+| **SR-COL-PB** | `COLECTOR_SR` | PB-09 | `(6.60, 12.10)` | Colector PB acero inox 8 vías empotrado en galería oeste | COL-PB (8V) |
 | **SR-TH01** | `TERMOSTATO` | PB-05 | `(7.10, 7.90)` | Termostato Despacho PB-05 | T-01 |
 | **SR-TH02** | `TERMOSTATO` | PB-06 | `(5.80, 12.10)` | Termostato Baño PB-06 | T-02 |
 | **SR-TH03** | `TERMOSTATO` | PB-08 | `(13.50, 9.00)` | Termostato Cocina PB-08 | T-03 |
@@ -142,7 +142,7 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja (±0,00 m)
 | **SR-PB-01** | PB-05 | `(4.05, 5.20) -> (7.30, 8.30)` | 15 | `general` | 68 m |
 | **SR-PB-02** | PB-04 | `(7.70, 5.20) -> (13.00, 8.30)` | 15 | `general` | 92 m |
 | **SR-PB-03** | PB-06 | `(4.05, 8.70) -> (5.95, 12.30)` | 10 | `bano` | 74 m |
-| **SR-PB-04** | PB-09 | `(7.70, 8.70) -> (9.80, 12.30)` | 15 | `general` | 52 m |
+| **SR-PB-04** | PB-09 | `(6.35, 8.70) -> (8.45, 12.30)` | 15 | `general` | 52 m |
 | **SR-PB-05** | PB-08 | `(13.40, 7.70) -> (16.80, 12.30)` | 15 | `general` | 94 m |
 | **SR-PB-06** | PB-10 | `(4.05, 12.70) -> (9.65, 17.25)` | 15 | `general` | 98 m |
 | **SR-PB-07** | PB-11 | `(10.05, 12.70) -> (13.40, 17.25)` | 15 | `general` | 82 m |

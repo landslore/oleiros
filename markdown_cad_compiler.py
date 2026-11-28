@@ -75,6 +75,11 @@ class RoomData:
         t = (self.name + " " + self.notes).lower()
         return any(k in t for k in ["baño", "bano", "gres", "cerámico", "ceramico", "porcelánico", "porcelanico", "c3", "cocina", "lavandería"])
 
+    @property
+    def is_staircase(self) -> bool:
+        t = self.name.lower()
+        return "escalera" in t or self.room_id.lower().endswith("-12")
+
 
 class DimensionData:
     def __init__(self, dim_id: str, dim_type: str, desc: str,
@@ -500,6 +505,23 @@ class MarkdownCadRenderer:
                 fill_pat, stroke_col, sw = "#0b1324", "#475569", "0.8"
 
             out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="{fill_pat}" stroke="{stroke_col}" stroke-width="{sw}"/>')
+
+            if r.is_staircase:
+                num_treads = max(int(round(r.height / 0.25)), 8)
+                tread_h = rh / num_treads
+                for k in range(1, num_treads):
+                    ty = ry + k * tread_h
+                    out.append(f'<line x1="{rx + 2:.1f}" y1="{ty:.1f}" x2="{rx + rw - 2:.1f}" y2="{ty:.1f}" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>')
+                mx = rx + rw / 2.0
+                y_start = ry + tread_h * 1.2
+                y_end = ry + rh - tread_h * 1.2
+                out.append(f'<circle cx="{mx:.1f}" cy="{y_start:.1f}" r="3.2" fill="#fbbf24"/>')
+                out.append(f'<line x1="{mx:.1f}" y1="{y_start:.1f}" x2="{mx:.1f}" y2="{y_end:.1f}" stroke="#fbbf24" stroke-width="1.4"/>')
+                out.append(f'<polygon points="{mx:.1f},{y_end + 4:.1f} {mx - 4.5:.1f},{y_end - 4:.1f} {mx + 4.5:.1f},{y_end - 4:.1f}" fill="#fbbf24"/>')
+                is_p1 = "alta" in self.topo.file_name.lower()
+                dir_lbl = "BAJA ↓" if is_p1 else "SUBE ↓"
+                out.append(f'<rect x="{mx - 18:.1f}" y="{y_end - 18:.1f}" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>')
+                out.append(f'<text x="{mx:.1f}" y="{y_end - 10.8:.1f}" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">{dir_lbl}</text>')
 
             if r.is_void_or_patio:
                 out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>')
@@ -1047,6 +1069,18 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
         ]
         col_wall = 3 if (r.is_void_or_patio or r.is_green_or_garden) else 256
         msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "01_MUROS", "color": col_wall})
+
+        if r.is_staircase:
+            num_treads = max(int(round(r.height / 0.25)), 8)
+            tread_m = r.height / num_treads
+            for k in range(1, num_treads):
+                ym_t = r.y1 + k * tread_m
+                msp.add_line((r.x1 + 0.05, cy(ym_t)), (r.x2 - 0.05, cy(ym_t)), dxfattribs={"layer": "01_MUROS", "color": 2})
+            mx = (r.x1 + r.x2) / 2.0
+            msp.add_circle((mx, cy(r.y1 + 0.30)), 0.08, dxfattribs={"layer": "01_MUROS", "color": 2})
+            msp.add_line((mx, cy(r.y1 + 0.30)), (mx, cy(r.y2 - 0.30)), dxfattribs={"layer": "01_MUROS", "color": 2})
+            msp.add_line((mx, cy(r.y2 - 0.22)), (mx - 0.14, cy(r.y2 - 0.45)), dxfattribs={"layer": "01_MUROS", "color": 2})
+            msp.add_line((mx, cy(r.y2 - 0.22)), (mx + 0.14, cy(r.y2 - 0.45)), dxfattribs={"layer": "01_MUROS", "color": 2})
 
         if r.is_void_or_patio:
             msp.add_line((r.x1, cy(r.y1)), (r.x2, cy(r.y2)), dxfattribs={"layer": "01_MUROS", "color": 3, "linetype": "DASHED"})

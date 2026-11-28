@@ -37,6 +37,7 @@
 <line x1="463.7" y1="293.8" x2="463.7" y2="1106.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="544.7" y1="293.8" x2="544.7" y2="1106.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="589.6" y1="293.8" x2="589.6" y2="1106.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="613.6" y1="293.8" x2="613.6" y2="1106.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="694.5" y1="293.8" x2="694.5" y2="1106.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="850.4" y1="293.8" x2="850.4" y2="1106.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 <line x1="886.4" y1="293.8" x2="886.4" y2="1106.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
@@ -55,8 +56,28 @@
 <circle cx="790.4" cy="407.8" r="13.2" fill="#451a03" stroke="#78350f" stroke-width="0.8"/>
 <text x="790.4" y="458.7" fill="#a7f3d0" font-family="monospace" font-size="6.0" font-weight="700" text-anchor="middle">Acer palmatum</text>
 <rect x="694.5" y="503.7" width="191.8" height="48.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="463.7" y="311.8" width="80.9" height="239.8" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="544.7" y="311.8" width="149.9" height="239.8" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="463.7" y="311.8" width="149.9" height="239.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="613.6" y="311.8" width="80.9" height="239.8" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<line x1="615.6" y1="326.8" x2="692.5" y2="326.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="341.8" x2="692.5" y2="341.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="356.8" x2="692.5" y2="356.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="371.8" x2="692.5" y2="371.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="386.8" x2="692.5" y2="386.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="401.8" x2="692.5" y2="401.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="416.7" x2="692.5" y2="416.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="431.7" x2="692.5" y2="431.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="446.7" x2="692.5" y2="446.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="461.7" x2="692.5" y2="461.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="476.7" x2="692.5" y2="476.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="491.7" x2="692.5" y2="491.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="506.7" x2="692.5" y2="506.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="521.7" x2="692.5" y2="521.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="615.6" y1="536.6" x2="692.5" y2="536.6" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<circle cx="654.1" cy="329.8" r="3.2" fill="#fbbf24"/>
+<line x1="654.1" y1="329.8" x2="654.1" y2="533.6" stroke="#fbbf24" stroke-width="1.4"/>
+<polygon points="654.1,537.6 649.6,529.6 658.6,529.6" fill="#fbbf24"/>
+<rect x="636.1" y="515.6" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>
+<text x="654.1" y="522.8" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">BAJA ↓</text>
 <rect x="325.8" y="311.8" width="137.9" height="239.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
 <rect x="325.8" y="551.6" width="218.8" height="269.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
 <rect x="544.7" y="551.6" width="341.7" height="269.8" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
@@ -69,8 +90,8 @@
 <g id="muros-y-cerramientos">
 <rect x="694.5" y="311.8" width="191.8" height="191.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="694.5" y="503.7" width="191.8" height="48.0" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-<rect x="463.7" y="311.8" width="80.9" height="239.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-<rect x="544.7" y="311.8" width="149.9" height="239.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="463.7" y="311.8" width="149.9" height="239.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="613.6" y="311.8" width="80.9" height="239.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="325.8" y="311.8" width="137.9" height="239.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="325.8" y="551.6" width="218.8" height="269.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <rect x="544.7" y="551.6" width="341.7" height="269.8" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
@@ -89,14 +110,14 @@
 <text x="790.4" y="520.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-07B</text>
 <text x="790.4" y="531.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Paso Sur Cla…</text>
 <text x="790.4" y="540.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">2.56 m²</text>
-<rect x="482.2" y="389.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="504.2" y="397.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-12</text>
-<text x="504.2" y="408.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Hueco y Desembarco E…</text>
-<text x="504.2" y="417.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">5.40 m²</text>
-<rect x="597.6" y="389.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="619.6" y="397.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-09</text>
-<text x="619.6" y="408.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Mirador Oest…</text>
-<text x="619.6" y="417.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.00 m²</text>
+<rect x="516.7" y="389.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="538.7" y="397.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-09</text>
+<text x="538.7" y="408.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Pasillo Seguro Baño …</text>
+<text x="538.7" y="417.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.00 m²</text>
+<rect x="632.1" y="389.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="654.1" y="397.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-12</text>
+<text x="654.1" y="408.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Hueco y Desembarco E…</text>
+<text x="654.1" y="417.8" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">5.40 m²</text>
 <rect x="372.8" y="389.8" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
 <text x="394.8" y="397.5" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-19</text>
 <text x="394.8" y="408.3" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Compartido Hijo…</text>
@@ -230,17 +251,17 @@
 <text x="1766.0" y="108.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.20×0.80</text>
 <text x="1832.0" y="108.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">2.56 m²</text>
 <line x1="1394.0" y1="112.0" x2="1882.0" y2="112.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="125.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-12</text>
-<text x="1446.0" y="125.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Hueco y Desembarco Escale…</text>
-<text x="1629.0" y="125.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.15,8.50)→(7.50,12.50)</text>
-<text x="1766.0" y="125.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.35×4.00</text>
-<text x="1832.0" y="125.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">5.40 m²</text>
+<text x="1396.0" y="125.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-09</text>
+<text x="1446.0" y="125.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Pasillo Seguro Baño Hijos</text>
+<text x="1629.0" y="125.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.15,8.50)→(8.65,12.50)</text>
+<text x="1766.0" y="125.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.50×4.00</text>
+<text x="1832.0" y="125.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.00 m²</text>
 <line x1="1394.0" y1="129.0" x2="1882.0" y2="129.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="142.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-09</text>
-<text x="1446.0" y="142.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Mirador Oeste Cla…</text>
-<text x="1629.0" y="142.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(7.50,8.50)→(10.00,12.50)</text>
-<text x="1766.0" y="142.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.50×4.00</text>
-<text x="1832.0" y="142.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.00 m²</text>
+<text x="1396.0" y="142.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-12</text>
+<text x="1446.0" y="142.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Hueco y Desembarco Escale…</text>
+<text x="1629.0" y="142.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(8.65,8.50)→(10.00,12.50)</text>
+<text x="1766.0" y="142.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.35×4.00</text>
+<text x="1832.0" y="142.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">5.40 m²</text>
 <line x1="1394.0" y1="146.0" x2="1882.0" y2="146.0" stroke="#1e293b" stroke-width="0.5"/>
 <text x="1396.0" y="159.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-19</text>
 <text x="1446.0" y="159.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Baño Compartido Hijos / I…</text>

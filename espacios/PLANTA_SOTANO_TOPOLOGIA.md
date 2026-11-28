@@ -15,8 +15,8 @@ Este documento actúa como el **Master Plan Semántico de Planta Sótano (-2,80 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **S-00** | Rampa Acceso Garaje Oeste | `(1.00, 5.00) -> (3.85, 15.50)` | 2,85 × 10,50 m | 29,93 m² | Oeste / Exterior | Pendiente 16%, pavimento hormigón cepillado antideslizante y drenaje |
 | **S-13** | Sala Técnica Passivhaus + Surf | `(3.85, 8.50) -> (6.15, 12.50)` | 2,30 × 4,00 m | 9,20 m² | Bajo Baño PB | CGMP, Hidrokit 200L, VMC Zehnder Q350, Colector Sótano, Rack 19" y racks surf |
-| **S-12** | Escalera Acceso PB/P1 | `(6.15, 8.50) -> (7.50, 12.50)` | 1,35 × 4,00 m | 5,40 m² | Núcleo Vertical | Alineada 1:1 con PB-12 y PA-12; puerta cortafuegos EI2-60 hacia garaje |
-| **S-13B** | Lavandería, Colada y Plancha | `(7.50, 8.50) -> (10.00, 12.50)` | 2,50 × 4,00 m | 10,00 m² | Interior | Lavadora, secadora, pila lavado, encimera plegado y bajante ropa sucia |
+| **S-13B** | Lavandería, Colada y Plancha | `(6.15, 8.50) -> (8.65, 12.50)` | 2,50 × 4,00 m | 10,00 m² | Interior | Lavadora, secadora, pila lavado, encimera plegado y bajante ropa sucia |
+| **S-12** | Escalera Acceso PB/P1 | `(8.65, 8.50) -> (10.00, 12.50)` | 1,35 × 4,00 m | 5,40 m² | Núcleo Vertical | Alineada 1:1 con PB-12 y PA-12; desembarco directo entre Garaje S-01 y Sala Cine S-19B |
 | **S-01** | Garaje 2 Coches + Wallbox VE | `(3.85, 12.50) -> (10.00, 18.45)` | 6,15 × 5,95 m | 36,59 m² | Oeste / Bajo Salón | 2 plazas amplias en paralelo + Wallbox VE 7,4 kW + zona bicis |
 | **S-19B** | Sala Cine / Gaming Insonorizada | `(10.00, 12.50) -> (15.00, 18.45)` | 5,00 × 5,95 m | 29,75 m² | Bajo Comedor | Aislamiento acústico Rw ≥ 55 dB, pantalla 100", sofá en L, cero reflejos |
 | **S-14** | Trastero / Bodega / Despensa | `(15.00, 12.50) -> (17.00, 18.45)` | 2,00 × 5,95 m | 11,90 m² | Bajo Barra Bar | Almacenaje general, bodega climatizada y maquinaria piscina Fase 2 |
@@ -27,10 +27,10 @@ Este documento actúa como el **Master Plan Semántico de Planta Sótano (-2,80 
 
 | ID | Tipo | Tramo / Descripción | Coordenadas (X1, Y1) a (X2, Y2) | Medida (m) | Desfase (m) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **C-S-N0** | `perimetral_total` | Ancho Ala Norte Sótano (Técnica + Esc. + Lav.) | `(3.85, 8.50) -> (10.00, 8.50)` | 6.15 m | -1.40 |
+| **C-S-N0** | `perimetral_total` | Ancho Ala Norte Sótano (Técnica + Lav. + Esc.) | `(3.85, 8.50) -> (10.00, 8.50)` | 6.15 m | -1.40 |
 | **C-S-N1** | `perimetral_parcial` | Sala Técnica S-13 | `(3.85, 8.50) -> (6.15, 8.50)` | 2.30 m | -0.65 |
-| **C-S-N2** | `perimetral_parcial` | Escalera S-12 | `(6.15, 8.50) -> (7.50, 8.50)` | 1.35 m | -0.65 |
-| **C-S-N3** | `perimetral_parcial` | Lavandería S-13B | `(7.50, 8.50) -> (10.00, 8.50)` | 2.50 m | -0.65 |
+| **C-S-N2** | `perimetral_parcial` | Lavandería S-13B | `(6.15, 8.50) -> (8.65, 8.50)` | 2.50 m | -0.65 |
+| **C-S-N3** | `perimetral_parcial` | Escalera S-12 | `(8.65, 8.50) -> (10.00, 8.50)` | 1.35 m | -0.65 |
 | **C-S-S0** | `perimetral_total` | Ancho Total Sótano Sur | `(3.85, 18.45) -> (17.00, 18.45)` | 13.15 m | 1.50 |
 | **C-S-S1** | `perimetral_parcial` | Ancho Garaje S-01 | `(3.85, 18.45) -> (10.00, 18.45)` | 6.15 m | 0.75 |
 | **C-S-S2** | `perimetral_parcial` | Ancho Sala Cine S-19B | `(10.00, 18.45) -> (15.00, 18.45)` | 5.00 m | 0.75 |
@@ -50,10 +50,10 @@ Este documento actúa como el **Master Plan Semántico de Planta Sótano (-2,80 
 | **EL-RK1** | `RJ45` | S-13 | `(4.25, 10.30)` | Rack mural 19" 9U + Switch PoE 16p Cat 6A | RACK 19" |
 | **EL-WB1** | `WALLBOX` | S-01 | `(4.25, 15.20)` | Circuito C13 (32A, 6 mm²) Wallbox VE 7,4 kW modulación solar | WB VE 7.4kW |
 | **EL-LS1** | `LUZ` | S-01 | `(6.90, 15.60)` | C1 Pantallas estancas LED IP65 4000K + sensor presencia | L-S1 |
-| **EL-LS2** | `LUZ` | S-13B | `(8.75, 10.70)` | C1 Luminaria lineal LED 4000K zona plancha | L-S2 |
+| **EL-LS2** | `LUZ` | S-13B | `(7.40, 10.70)` | C1 Luminaria lineal LED 4000K zona plancha | L-S2 |
 | **EL-LS3** | `LUZ` | S-19B | `(12.50, 15.60)` | C1 Foso perimetral regulable DALI 2700K escena cine | L-S3 |
 | **EL-LS4** | `LUZ` | S-14 | `(16.00, 15.60)` | C1 Pantalla LED estanca IP65 trastero/bodega | L-S4 |
-| **EL-SS1** | `SCHUKO` | S-13B | `(9.60, 9.80)` | C4.1/C4.2 Tomas independientes 16A lavadora y secadora | S-S1 |
+| **EL-SS1** | `SCHUKO` | S-13B | `(8.20, 9.80)` | C4.1/C4.2 Tomas independientes 16A lavadora y secadora | S-S1 |
 | **EL-SS2** | `SCHUKO` | S-19B | `(12.50, 17.90)` | C2 Bloque 6 Schuko 16A proyector / AV / consolas | S-S2 |
 | **EL-RS1** | `RJ45` | S-19B | `(13.20, 17.90)` | Toma doble RJ45 Cat 6A (10 Gbps) + AP Wi-Fi 7 Sótano | RJ45-CINE |
 
@@ -77,7 +77,7 @@ Este documento actúa como el **Master Plan Semántico de Planta Sótano (-2,80 
 | **CL-VMC** | `VMC_CENTRAL` | S-13 | `(5.35, 11.20)` | 350 m³/h (η>90%) | Unidad VMC Doble Flujo Zehnder ComfoAir Q350 + filtros F7/G4 |
 | **CL-PAT-S** | `PATINILLO_CLIMA` | S-13 | `(5.95, 10.20)` | Subida PB + P1 + Azotea | Patinillo vertical refrigerante a unidad exterior azotea + conductos VMC |
 | **VMC-IS1** | `VMC_IMPULSION` | S-19B | `(12.50, 14.00)` | +45 m³/h | Boca impulsión aire nuevo Sala Cine/Gaming |
-| **VMC-ES1** | `VMC_EXTRACCION` | S-13B | `(8.75, 9.60)` | -35 m³/h | Boca extracción Lavandería/Colada |
+| **VMC-ES1** | `VMC_EXTRACCION` | S-13B | `(7.40, 9.60)` | -35 m³/h | Boca extracción Lavandería/Colada |
 | **VMC-ES2** | `VMC_EXTRACCION` | S-14 | `(16.00, 14.00)` | -25 m³/h | Boca extracción Trastero/Bodega |
 
 ### 4.2 Conductos VMC y Línea Aerotermia Sótano
@@ -86,7 +86,7 @@ Este documento actúa como el **Master Plan Semántico de Planta Sótano (-2,80 
 | :--- | :--- | :--- | :--- | :--- |
 | **CL-DS1** | `LINEA_AEROTERMIA` | Hidrokit 200L -> Patinillo Vertical | `(5.35, 9.30); (5.95, 9.30); (5.95, 10.20)` | Línea frigorífica/hidráulica aislada hacia Azotea +6,50 m |
 | **CL-DS2** | `DUCTO_IMPULSION` | Zehnder -> Sala Cine S-19B | `(5.35, 11.20); (5.95, 11.20); (5.95, 14.00); (12.50, 14.00)` | ComfoTube Ø90 mm +45 m³/h |
-| **CL-DS3** | `DUCTO_EXTRACCION` | Lavandería -> Zehnder | `(8.75, 9.60); (8.75, 11.20); (5.35, 11.20)` | ComfoTube Ø90 mm -35 m³/h |
+| **CL-DS3** | `DUCTO_EXTRACCION` | Lavandería -> Zehnder | `(7.40, 9.60); (7.40, 11.20); (5.35, 11.20)` | ComfoTube Ø90 mm -35 m³/h |
 | **CL-DS4** | `DUCTO_EXTRACCION` | Trastero -> Zehnder | `(16.00, 14.00); (16.00, 12.20); (5.65, 12.20); (5.65, 11.20); (5.35, 11.20)` | ComfoTube Ø90 mm -25 m³/h |
 
 ---
@@ -104,6 +104,6 @@ Este documento actúa como el **Master Plan Semántico de Planta Sótano (-2,80 
 
 | ID | Estancia | Zona (X1, Y1) a (X2, Y2) | Paso (cm) | Tipo Zona | Longitud Est. (m) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **SR-S-01** | S-13B | `(7.70, 8.70) -> (9.80, 12.30)` | 15 | `general` | 52 m |
+| **SR-S-01** | S-13B | `(6.35, 8.70) -> (8.45, 12.30)` | 15 | `general` | 52 m |
 | **SR-S-02A** | S-19B | `(10.20, 12.70) -> (12.50, 18.25)` | 15 | `general` | 78 m |
 | **SR-S-02B** | S-19B | `(12.60, 12.70) -> (14.80, 18.25)` | 15 | `general` | 76 m |

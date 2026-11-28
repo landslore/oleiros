@@ -15,9 +15,9 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **PA-07** | Patio Claustro Abierto (Hueco Cenital) | `(10.00, 8.50) -> (13.20, 11.70)` | 3,20 × 3,20 m | 10,24 m² | Núcleo Bioclimático | Hueco libre al cielo vertical 1:1 coincidente con PB-07 |
 | **PA-07B** | Galería Paso Sur Claustro | `(10.00, 11.70) -> (13.20, 12.50)` | 3,20 × 0,80 m | 2,56 m² | Claustro / Distribuidor | Paso vidriado sur entre galería oeste y ala suite |
-| **PA-12** | Hueco y Desembarco Escalera Volada | `(6.15, 8.50) -> (7.50, 12.50)` | 1,35 × 4,00 m | 5,40 m² | Oeste / Cenital | Alineación 1:1 con S-12 y PB-12 |
-| **PA-09** | Galería Mirador Oeste Claustro | `(7.50, 8.50) -> (10.00, 12.50)` | 2,50 × 4,00 m | 10,00 m² | Este / Claustro | Cristalera continua mirando al arce japonés del claustro |
-| **PA-19** | Baño Compartido Hijos / Invitados | `(3.85, 8.50) -> (6.15, 12.50)` | 2,30 × 4,00 m | 9,20 m² | Oeste / Fachada | Alineado 1:1 sobre Baño PB-06 y Sala Técnica S-13. Doble seno y ducha 150×90 |
+| **PA-09** | Pasillo Seguro Baño Hijos | `(6.15, 8.50) -> (8.65, 12.50)` | 2,50 × 4,00 m | 10,00 m² | Acceso Baño | Acceso directo y seguro desde dormitorios al Baño Hijos PA-19 sin cruzar la escalera |
+| **PA-12** | Hueco y Desembarco Escalera Volada | `(8.65, 8.50) -> (10.00, 12.50)` | 1,35 × 4,00 m | 5,40 m² | Junto a Claustro | Alineación 1:1 con S-12 y PB-12 pegada al cristal del arce japonés |
+| **PA-19** | Baño Compartido Hijos / Invitados | `(3.85, 8.50) -> (6.15, 12.50)` | 2,30 × 4,00 m | 9,20 m² | Oeste / Fachada | Alineado 1:1 sobre Baño PB-06 y Sala Técnica S-13. Acceso nocturno directo desde PA-09 |
 | **PA-25** | Dormitorio 4 / Invitados (Atardecer) | `(3.85, 12.50) -> (7.50, 17.00)` | 3,65 × 4,50 m | 16,43 m² | Oeste / Poniente | **Gran Mirador Panorámico C-18** al atardecer y acceso inmediato a Baño Hijos |
 | **PA-16** | Galería Distribuidora y Rincón Estudio | `(7.50, 12.50) -> (13.20, 17.00)` | 5,70 × 4,50 m | 25,65 m² | Centro / Claustro | Cristalera panorámica C-15 mirando al arce japonés + zona de estudio |
 | **PA-17** | Dormitorio Infantil Niña (Suroeste) | `(3.85, 17.00) -> (8.25, 21.45)` | 4,40 × 4,45 m | 19,58 m² | Sur y Oeste | **Habitación muy amplia (4,40 m fachada Sur)** + ventana Oeste |
@@ -34,8 +34,8 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **C-PA-N0** | `perimetral_total` | Ancho Total Planta Primera (Norte) | `(3.85, 8.50) -> (17.00, 8.50)` | 13.15 m | -2.10 |
 | **C-PA-N1** | `perimetral_parcial` | Baño Hijos PA-19 | `(3.85, 8.50) -> (6.15, 8.50)` | 2.30 m | -1.00 |
-| **C-PA-N2** | `perimetral_parcial` | Hueco Escalera PA-12 | `(6.15, 8.50) -> (7.50, 8.50)` | 1.35 m | -1.00 |
-| **C-PA-N3** | `perimetral_parcial` | Galería Oeste PA-09 | `(7.50, 8.50) -> (10.00, 8.50)` | 2.50 m | -1.00 |
+| **C-PA-N2** | `perimetral_parcial` | Pasillo Seguro PA-09 | `(6.15, 8.50) -> (8.65, 8.50)` | 2.50 m | -1.00 |
+| **C-PA-N3** | `perimetral_parcial` | Hueco Escalera PA-12 | `(8.65, 8.50) -> (10.00, 8.50)` | 1.35 m | -1.00 |
 | **C-PA-N4** | `perimetral_parcial` | Claustro Abierto PA-07 | `(10.00, 8.50) -> (13.20, 8.50)` | 3.20 m | -1.00 |
 | **C-PA-N5** | `perimetral_parcial` | Baño Suite PA-22 | `(13.20, 8.50) -> (17.00, 8.50)` | 3.80 m | -1.00 |
 | **C-PA-S0** | `perimetral_total` | Ancho Total Fachada Sur (3 Dormitorios) | `(3.85, 21.45) -> (17.00, 21.45)` | 13.15 m | 1.85 |
