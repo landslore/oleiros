@@ -187,3 +187,40 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja** (Single 
 | **C-07** | `VENTANAL_CORREDERA` | Gran Corredera Sur Salón → Porche | `(4.30, 16.20) -> (8.30, 16.20)` | Cortizo Cor Vision Plus 4,00 m |
 | **C-08** | `VENTANAL_CORREDERA` | Corredera Sur Comedor → Porche | `(8.90, 16.20) -> (11.60, 16.20)` | Cortizo Cor Vision Plus 2,70 m |
 | **C-09** | `VENTANA_PASAPLATOS` | Ventana Barra Bar → Porche/Churrasqueira | `(12.10, 16.20) -> (14.35, 16.20)` | Guillotina / plegable barra In-Out 2,25 m |
+
+---
+
+## 7. Mobiliario Fijo y Sanitario CAD (`layer-mobiliario`)
+
+| ID | Tipo | Estancia | Coordenadas (X1, Y1) a (X2, Y2) | Elemento / Dimensión | Especificación Técnica y Acabado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **MOB-ARM-04** | `ARMARIO` | PB-04 | `(6.65, 5.20) -> (7.25, 7.00)` | Armario Gabanero 1,80m | Armario empotrado suelo a techo para abrigos y calzado enrasado en panel de roble |
+| **MOB-CON-04** | `CONSOLA` | PB-04 | `(9.20, 5.00) -> (10.40, 5.40)` | Consola Recibidor 1,20m | Consola suspendida de roble macizo con cajón vaciabolsillos |
+| **MOB-ESP-04** | `ESPEJO` | PB-04 | `(9.20, 5.00) -> (10.40, 5.08)` | Espejo Entrada | Espejo vertical suelo a techo con retroiluminación LED perimetral |
+| **MOB-ESC-05** | `ESCRITORIO` | PB-05 | `(4.50, 5.15) -> (6.10, 5.95)` | Escritorio Roble 1,60m | Mesa de trabajo con pasacables y tomas Schuko/RJ45 bajo ventana norte C-01 |
+| **MOB-LIB-05** | `LIBRERIA` | PB-05 | `(3.85, 5.20) -> (4.25, 6.80)` | Librería Documentos 1,60m | Estantería técnica suelo a techo de roble y perfilería antracita |
+| **MOB-SOF-05** | `SOFA` | PB-05 | `(4.50, 7.30) -> (6.50, 8.20)` | Sofá-Cama Invitados | Sofá de apertura italiana con colchón de 140x200cm para dormitorio suite PB |
+| **MOB-DUC-06** | `DUCHA_WALK_IN` | PB-06 | `(3.85, 8.20) -> (5.25, 9.20)` | Ducha Walk-in 1,40m | Plato a cota cero porcelánico C3 con desagüe lineal y rociador techo |
+| **MOB-MAM-06** | `MAMPARA` | PB-06 | `(5.25, 8.20) -> (5.25, 9.20)` | Mampara Vidrio | Vidrio templado fijo 10 mm extraclaro antical |
+| **MOB-LAV-06** | `LAVABO` | PB-06 | `(6.15, 8.50) -> (6.65, 9.70)` | Mueble Lavabo 1,20m | Mueble suspendido roble tostado con seno integrado y grifería empotrada negro mate |
+| **MOB-INO-06** | `INODORO_SUSPENDIDO` | PB-06 | `(3.85, 10.60) -> (4.55, 11.30)` | WC Suspendido | Geberit Sigma Rimless con cisterna empotrada en murete técnico oeste |
+| **MOB-ARM-06** | `ARMARIO` | PB-06 | `(5.75, 8.20) -> (6.65, 8.70)` | Armario Toallero | Armario lencero empotrado para toallas y productos cosméticos |
+| **MOB-LAV-13** | `LAVADORA_SECADORA` | PB-13 | `(11.55, 5.00) -> (12.75, 5.65)` | Lavadora + Secadora | Columna / bancada de lavado Miele con amortiguación acústica |
+| **MOB-PIL-13** | `BANCADA_COCINA` | PB-13 | `(12.75, 5.00) -> (13.35, 5.65)` | Pila Lavar Inox | Pila profunda de acero inox con grifo extensible |
+| **MOB-EST-08B** | `ESTANTERIA` | PB-08B | `(11.55, 7.10) -> (11.95, 8.20)` | Estantería Despensa | Baldas continuas de suelo a techo fondo 40 cm para víveres |
+| **MOB-CONG-08B** | `BANCADA_COCINA` | PB-08B | `(14.05, 7.10) -> (14.65, 8.20)` | Módulo Congelador | Congelador vertical No-Frost bajo encimera y almacenaje de reserva |
+| **MOB-BAN-08** | `BANCADA_COCINA` | PB-08 | `(14.05, 8.30) -> (14.65, 11.80)` | Bancada Santos 3,50m | Fregadero bajo encimera 70cm, grifo extraíble con osmosis y lavavajillas integrable bajo ventana Este C-03 |
+| **MOB-ISL-08** | `ISLA_COCINA` | PB-08 | `(12.20, 8.80) -> (13.20, 11.20)` | Isla Santos 2,40m | Isla central con placa inducción Bora Pure, extracción integrada y barra con 3 taburetes |
+| **MOB-ARB-07** | `ARCE_JAPONES` | PB-07 | `(9.75, 9.00) -> (10.75, 10.00)` | Arce Japonés | Acer Palmatum central sobre grava volcánica y tarima Iroko (núcleo bioclimático) |
+| **MOB-CHI-10** | `CHIMENEA` | PB-10 | `(3.85, 12.80) -> (4.65, 13.80)` | Chimenea 3 Caras | Chimenea estanca Passivhaus de leña con cristal a 3 caras y bancada suspendida |
+| **MOB-TV-10** | `MUEBLE_TV` | PB-10 | `(4.50, 11.80) -> (6.50, 12.25)` | Mueble Multimedia 2,00m | Mueble bajo de roble para receptor AV, consolas y TV OLED 77" montada en pared |
+| **MOB-SOF-10** | `SOFA` | PB-10 | `(6.00, 13.20) -> (8.30, 15.60)` | Gran Sofá Chaise Longue | Sofá modular tapizado en lino natural orientado a chimenea, TV y vistas al porche sur |
+| **MOB-MES-10** | `MESITA` | PB-10 | `(4.90, 13.90) -> (5.70, 14.70)` | Mesa Centro 0,80m | Mesa baja de centro en roble europeo y tapa de piedra caliza apomazada |
+| **MOB-MES-11** | `MESA_COMEDOR` | PB-11 | `(9.35, 12.90) -> (11.15, 15.10)` | Mesa Comedor 8-10 Pax | Mesa de roble macizo 2,20x1,00m con 8 sillas de diseño ergonómicas |
+| **MOB-BAR-16** | `BARRA_BAR` | PB-16 | `(12.20, 15.00) -> (14.30, 15.70)` | Barra Bar In-Out 2,10m | Barra de servicio con taburetes y ventana guillotina pasaplatos C-09 hacia Porche/Churrasqueira |
+| **MOB-VIN-16** | `VINOTECA` | PB-16 | `(14.05, 12.20) -> (14.65, 14.40)` | Vinoteca Santos Cava | Bodega climatizada acristalada multitemperatura y mueble coctelero |
+| **MOB-CHU-14** | `CHURRASQUEIRA` | PB-14 | `(13.65, 16.40) -> (14.65, 18.40)` | Churrasqueira Granito 2,00m | Barbacoa de granito silvestre de Oleiros con parrilla inox, campana y pila exterior |
+| **MOB-MES-14** | `MESA_COMEDOR` | PB-14 | `(8.80, 16.70) -> (11.20, 18.45)` | Mesa Exterior Porche | Mesa exterior de teca/iroko para 8 comensales protegida del viento |
+| **MOB-SOF-14** | `SOFA` | PB-14 | `(4.50, 16.70) -> (7.20, 18.45)` | Lounge Porche Sur | Sofá exterior modular resistente a intemperie costera con mesita baja |
+| **MOB-EST-13T** | `ESTANTERIA` | PB-13T | `(1.95, 5.20) -> (2.45, 7.80)` | Banco Taller y Baldas | Banco de trabajo y estanterías metálicas para herramientas y jardinería |
+| **MOB-BIC-13T** | `RACK_BICIS` | PB-13T | `(3.25, 5.20) -> (3.85, 7.80)` | Soportes Bicis y Surf | Racks verticales de pared para bicicletas eléctricas y tablas de surf |

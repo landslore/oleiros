@@ -1173,7 +1173,10 @@ class MarkdownCadRenderer:
                     sy = ry + (rh - sh) / 2.0
                     out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
                     out.append(f'<circle cx="{sx+sw/2:.1f}" cy="{sy+3:.1f}" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
-                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh + 8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+                if rw >= rh:
+                    out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh + 8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+                else:
+                    out.append(f'<text x="{rx-5:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.2" font-weight="800" text-anchor="end">{esc(f.label)}</text>')
 
             elif "INODORO" in t:
                 # Cisterna pegada a la pared correspondiente
@@ -1199,8 +1202,166 @@ class MarkdownCadRenderer:
                     out.append(f'<rect x="{bx+3:.1f}" y="{by+3:.1f}" width="{bw-6:.1f}" height="{bh-6:.1f}" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">WC</text>')
 
+            elif "CHIMENEA" in t:
+                # Chimenea estanca Passivhaus 3 caras con hogar refractario
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="#1e1b4b" fill-opacity="0.85" stroke="#f59e0b" stroke-width="1.3"/>')
+                out.append(f'<rect x="{rx+4:.1f}" y="{ry+4:.1f}" width="{rw-8:.1f}" height="{rh-8:.1f}" rx="2" fill="#451a03" stroke="#d97706" stroke-width="0.8"/>')
+                out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry+4:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+rh-4:.1f}" stroke="#fbbf24" stroke-width="2.2"/>')
+                out.append(f'<line x1="{rx+4:.1f}" y1="{ry+2:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+2:.1f}" stroke="#fbbf24" stroke-width="1.8"/>')
+                out.append(f'<line x1="{rx+4:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+rh-2:.1f}" stroke="#fbbf24" stroke-width="1.8"/>')
+                fcx, fcy = rx + rw/2, ry + rh/2
+                out.append(f'<circle cx="{fcx:.1f}" cy="{fcy:.1f}" r="5.0" fill="#ea580c" fill-opacity="0.9"/>')
+                out.append(f'<circle cx="{fcx:.1f}" cy="{fcy:.1f}" r="2.2" fill="#fef08a"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh+9:.1f}" fill="#f59e0b" font-family="monospace" font-size="4.6" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
 
-            else:
+            elif "ISLA" in t:
+                # Isla Santos Fine con placa de inducción Bora Pure y barra de desayuno
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="#0f172a" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.2"/>')
+                if rh >= rw:
+                    bw, bh = rw * 0.72, min(self.L(0.75), rh * 0.35)
+                    bx = rx + (rw - bw) / 2.0
+                    by = ry + self.L(0.30)
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="2" fill="#020617" stroke="#e0f2fe" stroke-width="0.8"/>')
+                    bcx, bcy = bx + bw/2.0, by + bh/2.0
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="5.0" fill="#0369a1" stroke="#38bdf8" stroke-width="0.8"/>')
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="2.0" fill="#e0f2fe"/>')
+                    for ox in (-bw*0.28, bw*0.28):
+                        for oy in (-bh*0.26, bh*0.26):
+                            out.append(f'<circle cx="{bcx+ox:.1f}" cy="{bcy+oy:.1f}" r="3.2" fill="none" stroke="#67e8f9" stroke-width="0.6"/>')
+                    out.append(f'<line x1="{rx+2:.1f}" y1="{ry+rh*0.60:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+rh*0.60:.1f}" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,2"/>')
+                    n_stools = 3
+                    for s_i in range(n_stools):
+                        sy = ry + rh * 0.66 + s_i * (rh * 0.28 / max(n_stools-1, 1))
+                        sx = rx + rw + 7
+                        out.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.8" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/>')
+                        out.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="2.0" fill="#475569"/>')
+                else:
+                    bw, bh = min(self.L(0.75), rw * 0.35), rh * 0.72
+                    bx = rx + self.L(0.30)
+                    by = ry + (rh - bh) / 2.0
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="2" fill="#020617" stroke="#e0f2fe" stroke-width="0.8"/>')
+                    bcx, bcy = bx + bw/2.0, by + bh/2.0
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="5.0" fill="#0369a1" stroke="#38bdf8" stroke-width="0.8"/>')
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="2.0" fill="#e0f2fe"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#bae6fd" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BANCADA" in t or "ENCIMERA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#0f172a" stroke="#64748b" stroke-width="1.0"/>')
+                if rh >= rw and rh >= self.L(1.80):
+                    sw, sh = rw * 0.70, self.L(0.70)
+                    sx = rx + (rw - sw) / 2.0
+                    sy = ry + rh * 0.45 - sh / 2.0
+                    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="3" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{sx+sw/2:.1f}" cy="{sy+4:.1f}" r="2.0" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                elif rw > rh and rw >= self.L(1.80):
+                    sw, sh = self.L(0.70), rh * 0.70
+                    sx = rx + rw * 0.45 - sw / 2.0
+                    sy = ry + (rh - sh) / 2.0
+                    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="3" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{sx+4:.1f}" cy="{sy+sh/2:.1f}" r="2.0" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BARRA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>')
+                out.append(f'<line x1="{rx+4:.1f}" y1="{ry+rh/2:.1f}" x2="{rx+rw-4:.1f}" y2="{ry+rh/2:.1f}" stroke="#0284c7" stroke-width="0.6" stroke-dasharray="4,2"/>')
+                n_stools = max(int(round(max(rw, rh) / self.L(0.65))), 2)
+                if rw >= rh:
+                    for k in range(n_stools):
+                        stx = rx + (k + 0.5) * (rw / n_stools)
+                        sty = ry - 8
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="4.8" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>')
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="2.0" fill="#38bdf8"/>')
+                else:
+                    for k in range(n_stools):
+                        sty = ry + (k + 0.5) * (rh / n_stools)
+                        stx = rx - 8
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="4.8" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>')
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="2.0" fill="#38bdf8"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#bae6fd" font-family="monospace" font-size="4.6" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "VINOTECA" in t or "MUEBLE_BAR" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#c084fc" stroke-width="1.1"/>')
+                n_cells = max(int(round(max(rw, rh) / self.L(0.35))), 3)
+                if rh >= rw:
+                    for k in range(1, n_cells):
+                        cy_val = ry + k * (rh / n_cells)
+                        out.append(f'<line x1="{rx+2:.1f}" y1="{cy_val:.1f}" x2="{rx+rw-2:.1f}" y2="{cy_val:.1f}" stroke="#4c1d95" stroke-width="0.6"/>')
+                        out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{cy_val - (rh/n_cells)/2:.1f}" r="2.2" fill="#7c3aed" fill-opacity="0.7"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#e9d5ff" font-family="monospace" font-size="4.4" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "MESA_COMEDOR" in t:
+                cw, ch = rw * 0.72, rh * 0.65
+                cx = rx + (rw - cw) / 2.0
+                cy_m = ry + (rh - ch) / 2.0
+                out.append(f'<rect x="{cx:.1f}" y="{cy_m:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>')
+                out.append(f'<rect x="{cx+3:.1f}" y="{cy_m+3:.1f}" width="{cw-6:.1f}" height="{ch-6:.1f}" rx="2" fill="#0f172a" stroke="#78350f" stroke-width="0.6"/>')
+                n_chairs_side = 4
+                for k in range(n_chairs_side):
+                    chair_x = cx + (k + 0.5) * (cw / n_chairs_side)
+                    out.append(f'<rect x="{chair_x-4.5:.1f}" y="{cy_m-8:.1f}" width="9" height="6" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                    out.append(f'<rect x="{chair_x-4.5:.1f}" y="{cy_m+ch+2:.1f}" width="9" height="6" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                out.append(f'<rect x="{cx-8:.1f}" y="{cy_m+ch/2-4.5:.1f}" width="6" height="9" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                out.append(f'<rect x="{cx+cw+2:.1f}" y="{cy_m+ch/2-4.5:.1f}" width="6" height="9" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                out.append(f'<text x="{cx+cw/2:.1f}" y="{cy_m+ch/2 + 2:.1f}" fill="#fde68a" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "CHURRASQUEIRA" in t or "BARBACOA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>')
+                pw, ph = rw * 0.75, rh * 0.55
+                px_pos = rx + (rw - pw) / 2.0
+                py_pos = ry + rh * 0.15
+                out.append(f'<rect x="{px_pos:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="2" fill="#451a03" stroke="#ea580c" stroke-width="1.0"/>')
+                n_bars = 6
+                for b in range(1, n_bars):
+                    by_bar = py_pos + b * (ph / n_bars)
+                    out.append(f'<line x1="{px_pos+2:.1f}" y1="{by_bar:.1f}" x2="{px_pos+pw-2:.1f}" y2="{by_bar:.1f}" stroke="#fb923c" stroke-width="0.8"/>')
+                fw, fh = rw * 0.50, rh * 0.20
+                fx = rx + (rw - fw) / 2.0
+                fy_sink = ry + rh * 0.74
+                out.append(f'<rect x="{fx:.1f}" y="{fy_sink:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="2" fill="#082f49" stroke="#38bdf8" stroke-width="0.7"/>')
+                out.append(f'<circle cx="{fx+fw/2:.1f}" cy="{fy_sink+fh/2:.1f}" r="1.8" fill="#e2e8f0"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#fdba74" font-family="monospace" font-size="4.6" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "ARCE" in t or "ARBOL" in t:
+                cx_tree, cy_tree = rx + rw/2.0, ry + rh/2.0
+                rad = min(rw, rh) * 0.46
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="{rad:.1f}" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,2"/>')
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="{rad*0.75:.1f}" fill="#047857" fill-opacity="0.65" stroke="#34d399" stroke-width="0.8"/>')
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="{rad*0.42:.1f}" fill="#065f46" stroke="#6ee7b7" stroke-width="0.6"/>')
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="2.8" fill="#78350f" stroke="#d97706" stroke-width="0.8"/>')
+                for ang in (0, 60, 120, 180, 240, 300):
+                    rad_ang = math.radians(ang)
+                    bx_br = cx_tree + rad * 0.65 * math.cos(rad_ang)
+                    by_br = cy_tree + rad * 0.65 * math.sin(rad_ang)
+                    out.append(f'<line x1="{cx_tree:.1f}" y1="{cy_tree:.1f}" x2="{bx_br:.1f}" y2="{by_br:.1f}" stroke="#b45309" stroke-width="0.8"/>')
+                out.append(f'<text x="{cx_tree:.1f}" y="{cy_tree+rad+7:.1f}" fill="#6ee7b7" font-family="monospace" font-size="4.5" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "LAVADORA" in t or "SECADORA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0"/>')
+                if rw >= rh and rw >= self.L(1.0):
+                    hw = rw / 2.0
+                    for i in range(2):
+                        mx = rx + i * hw
+                        out.append(f'<rect x="{mx+2:.1f}" y="{ry+2:.1f}" width="{hw-4:.1f}" height="{rh-4:.1f}" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
+                        out.append(f'<circle cx="{mx+hw/2:.1f}" cy="{ry+rh/2:.1f}" r="{min(hw,rh)*0.32:.1f}" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                        out.append(f'<circle cx="{mx+hw/2:.1f}" cy="{ry+rh/2:.1f}" r="2.0" fill="#7dd3fc"/>')
+                else:
+                    out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="{min(rw,rh)*0.35:.1f}" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="2.0" fill="#7dd3fc"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BICIS" in t or "TALLER" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#a3e635" stroke-width="1.0"/>')
+                n_slats = max(int(round(max(rw, rh) / self.L(0.60))), 2)
+                if rh >= rw:
+                    for k in range(1, n_slats):
+                        sy_s = ry + k * (rh / n_slats)
+                        out.append(f'<line x1="{rx+2:.1f}" y1="{sy_s:.1f}" x2="{rx+rw-2:.1f}" y2="{sy_s:.1f}" stroke="#4d7c0f" stroke-width="0.8"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#bef264" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BANCO" in t or "CONSOLA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.0"/>')
+                out.append(f'<line x1="{rx+3:.1f}" y1="{ry+rh/2:.1f}" x2="{rx+rw-3:.1f}" y2="{ry+rh/2:.1f}" stroke="#64748b" stroke-width="0.5"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#e2e8f0" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
