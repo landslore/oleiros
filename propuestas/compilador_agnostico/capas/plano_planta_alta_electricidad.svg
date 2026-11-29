@@ -348,6 +348,7 @@
 <line x1="599.1" y1="520.2" x2="627.0" y2="520.2" stroke="#334155" stroke-width="0.6"/>
 <line x1="599.1" y1="557.4" x2="627.0" y2="557.4" stroke="#334155" stroke-width="0.6"/>
 <line x1="599.1" y1="594.6" x2="627.0" y2="594.6" stroke="#334155" stroke-width="0.6"/>
+<line x1="625.0" y1="494.2" x2="625.0" y2="620.6" stroke="#38bdf8" stroke-width="2.2"/>
 <text x="613.0" y="559.2" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">Mueble Cine / Consolas</text>
 <rect x="594.1" y="495.4" width="3.7" height="124.0" rx="1" fill="#0369a1" fill-opacity="0.75" stroke="#38bdf8" stroke-width="1.4"/>
 <text x="596.0" y="559.2" fill="#bae6fd" font-family="monospace" font-size="4.2" font-weight="800" text-anchor="middle">Pantalla Cine 100&quot;</text>

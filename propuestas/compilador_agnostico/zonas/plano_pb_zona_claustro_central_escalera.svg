@@ -168,10 +168,12 @@
 <line x1="853.0" y1="630.0" x2="832.1" y2="593.7" stroke="#b45309" stroke-width="0.8"/>
 <line x1="853.0" y1="630.0" x2="873.9" y2="593.7" stroke="#b45309" stroke-width="0.8"/>
 <text x="853.0" y="701.4" fill="#6ee7b7" font-family="monospace" font-size="4.5" font-weight="800" text-anchor="middle">Arce Japonés</text>
-<rect x="48.0" y="952.0" width="280.0" height="63.0" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.0"/>
-<line x1="141.3" y1="952.0" x2="141.3" y2="1015.0" stroke="#334155" stroke-width="0.6"/>
-<line x1="234.7" y1="952.0" x2="234.7" y2="1015.0" stroke="#334155" stroke-width="0.6"/>
-<text x="188.0" y="985.3" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">Mueble Multimedia 2,00m</text>
+<rect x="34.0" y="952.0" width="280.0" height="56.0" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.0"/>
+<line x1="90.0" y1="953.0" x2="90.0" y2="1007.0" stroke="#475569" stroke-width="0.7"/>
+<line x1="146.0" y1="953.0" x2="146.0" y2="1007.0" stroke="#475569" stroke-width="0.7"/>
+<line x1="202.0" y1="953.0" x2="202.0" y2="1007.0" stroke="#475569" stroke-width="0.7"/>
+<line x1="258.0" y1="953.0" x2="258.0" y2="1007.0" stroke="#475569" stroke-width="0.7"/>
+<text x="174.0" y="981.8" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">Aparador Bajo Roble 2,00m</text>
 </g>
 <g id="sellos-estancias">
 <rect x="411.0" y="622.0" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>

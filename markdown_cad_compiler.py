@@ -1080,10 +1080,16 @@ class MarkdownCadRenderer:
                     for k in range(1, n_bays):
                         dx = rx + k * (rw / n_bays)
                         out.append(f'<line x1="{dx:.1f}" y1="{ry:.1f}" x2="{dx:.1f}" y2="{ry+rh:.1f}" stroke="#334155" stroke-width="0.6"/>')
+                    if "MUEBLE_TV" in t or "PANTALLA" in t:
+                        tv_w = min(rw * 0.85, self.L(2.40))
+                        out.append(f'<line x1="{rx+(rw-tv_w)/2:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+(rw+tv_w)/2:.1f}" y2="{ry+rh-2:.1f}" stroke="#38bdf8" stroke-width="2.2"/>')
                 else:
                     for k in range(1, n_bays):
                         dy = ry + k * (rh / n_bays)
                         out.append(f'<line x1="{rx:.1f}" y1="{dy:.1f}" x2="{rx+rw:.1f}" y2="{dy:.1f}" stroke="#334155" stroke-width="0.6"/>')
+                    if "MUEBLE_TV" in t or "PANTALLA" in t:
+                        tv_h = min(rh * 0.85, self.L(2.40))
+                        out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry+(rh-tv_h)/2:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+(rh+tv_h)/2:.1f}" stroke="#38bdf8" stroke-width="2.2"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "MESILLA" in t:
@@ -1127,10 +1133,14 @@ class MarkdownCadRenderer:
             elif "BUTACA" in t or "SOFA" in t:
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>')
                 if rh > rw:
-                    # Sofá pegado a pared Oeste X1, mirando hacia Este X2
                     bw = min(rw * 0.28, 8.0)
-                    out.append(f'<rect x="{rx+1:.1f}" y="{ry+1:.1f}" width="{bw:.1f}" height="{rh-2:.1f}" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.7"/>')
-                    out.append(f'<rect x="{rx+bw+2:.1f}" y="{ry+4:.1f}" width="{rw-bw-5:.1f}" height="{rh-8:.1f}" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
+                    if f.x1 >= 5.0:
+                        # Sofá en el lado Este, mirando hacia Oeste (respaldo al Este)
+                        out.append(f'<rect x="{rx+rw-bw-1:.1f}" y="{ry+1:.1f}" width="{bw:.1f}" height="{rh-2:.1f}" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.7"/>')
+                        out.append(f'<rect x="{rx+3:.1f}" y="{ry+4:.1f}" width="{rw-bw-5:.1f}" height="{rh-8:.1f}" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
+                    else:
+                        out.append(f'<rect x="{rx+1:.1f}" y="{ry+1:.1f}" width="{bw:.1f}" height="{rh-2:.1f}" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.7"/>')
+                        out.append(f'<rect x="{rx+bw+2:.1f}" y="{ry+4:.1f}" width="{rw-bw-5:.1f}" height="{rh-8:.1f}" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
                 else:
                     out.append(f'<rect x="{rx+3:.1f}" y="{ry+3:.1f}" width="{rw-6:.1f}" height="{rh-6:.1f}" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#e2e8f0" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
@@ -1999,7 +2009,7 @@ ZONAS_CONFIG = {
         },
         {
             "id": "plano_pb_zona_sur_salon_comedor_porche",
-            "title": "ZOOM ZONA SUR: SALÓN CHIMENEA · COMEDOR · PORCHE TECHADO",
+            "title": "ZOOM ZONA SUR: SALÓN PANTALLA 85\"-98\" OESTE · COMEDOR · PORCHE TECHADO",
             "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
             "crop_box": (3.60, 11.20, 12.20, 19.10),
             "rooms": ["PB-10", "PB-11", "PB-14", "PB-09"],

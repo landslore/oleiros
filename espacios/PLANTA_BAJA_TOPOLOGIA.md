@@ -26,7 +26,7 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja** (Single 
 | **PB-07** | Patio Claustro Abierto | `(8.95, 8.20) -> (11.55, 10.80)` | 2,60 × 2,60 m | 6,76 m² | Núcleo Bioclimático | **100% abierto al cielo.** Arce japonés, tarima Iroko y canaleta AISI 316 |
 | **PB-07B** | Galería Paso Sur Claustro | `(8.95, 10.80) -> (11.55, 11.80)` | 2,60 × 1,00 m | 2,60 m² | Claustro / Comedor | Paso acristalado conectando escalera, comedor y cocina |
 | **PB-08** | Cocina con Isla Santos Fine | `(11.55, 8.30) -> (14.65, 11.80)` | 3,10 × 3,50 m | 10,85 m² | Este / Patio | Isla con Bora Pure, salida a claustro y eje 100% abierto hacia Barra Bar |
-| **PB-10** | Salón Principal con Chimenea | `(3.85, 11.80) -> (8.65, 16.20)` | 4,80 × 4,40 m | 21,12 m² | Suroeste / Porche | Chimenea estanca 3 caras, TV 77", acceso inmediato a Baño PB y Porche |
+| **PB-10** | Salón Principal / Media Living | `(3.85, 11.80) -> (8.65, 16.20)` | 4,80 × 4,40 m | 21,12 m² | Suroeste / Porche | Gran pantalla 85"-98" en pared Oeste (luz Sur lateral a 90º sin reflejos), sofá modular y salida directa a Porche Sur |
 | **PB-11** | Comedor Principal | `(8.65, 11.80) -> (11.85, 16.20)` | 3,20 × 4,40 m | 14,08 m² | Sur / Claustro | Proporción equilibrada mirando simultáneamente al claustro y porche sur |
 | **PB-16** | Barra de Bar / Vinoteca In-Out | `(11.85, 11.80) -> (14.65, 16.20)` | 2,80 × 4,40 m | 12,32 m² | Sureste / Porche | Barra con taburetes, vinoteca y ventana pasaplatos al Porche/Churrasqueira |
 | **PB-14** | Porche Sur Techado + Churrasqueira | `(3.85, 16.20) -> (14.65, 18.80)` | 10,80 × 2,60 m | 28,08 m² | Sur / Pradera | Tarima Iroko cota cero y Churrasqueira de granito al Este junto a Barra Bar |
@@ -212,10 +212,10 @@ Este documento actúa como el **Master Plan Semántico de Planta Baja** (Single 
 | **MOB-BAN-08** | `BANCADA_COCINA` | PB-08 | `(14.05, 8.30) -> (14.65, 11.80)` | Bancada Santos 3,50m | Fregadero bajo encimera 70cm, grifo extraíble con osmosis y lavavajillas integrable bajo ventana Este C-03 |
 | **MOB-ISL-08** | `ISLA_COCINA` | PB-08 | `(12.20, 8.80) -> (13.20, 11.20)` | Isla Santos 2,40m | Isla central con placa inducción Bora Pure, extracción integrada y barra con 3 taburetes |
 | **MOB-ARB-07** | `ARCE_JAPONES` | PB-07 | `(9.75, 9.00) -> (10.75, 10.00)` | Arce Japonés | Acer Palmatum central sobre grava volcánica y tarima Iroko (núcleo bioclimático) |
-| **MOB-CHI-10** | `CHIMENEA` | PB-10 | `(3.85, 12.80) -> (4.65, 13.80)` | Chimenea 3 Caras | Chimenea estanca Passivhaus de leña con cristal a 3 caras y bancada suspendida |
-| **MOB-TV-10** | `MUEBLE_TV` | PB-10 | `(4.50, 11.80) -> (6.50, 12.25)` | Mueble Multimedia 2,00m | Mueble bajo de roble para receptor AV, consolas y TV OLED 77" montada en pared |
-| **MOB-SOF-10** | `SOFA` | PB-10 | `(6.00, 13.20) -> (8.30, 15.60)` | Gran Sofá Chaise Longue | Sofá modular tapizado en lino natural orientado a chimenea, TV y vistas al porche sur |
-| **MOB-MES-10** | `MESITA` | PB-10 | `(4.90, 13.90) -> (5.70, 14.70)` | Mesa Centro 0,80m | Mesa baja de centro en roble europeo y tapa de piedra caliza apomazada |
+| **MOB-TV-10** | `MUEBLE_TV` | PB-10 | `(3.85, 12.60) -> (4.30, 15.40)` | Pantalla 85"-98" Pared Oeste | Mueble multimedia suspendido en pared Oeste con panel alistonado acústico de roble y TV 85"-98" (luz natural Sur a 90º lateral sin reflejos) |
+| **MOB-SOF-10** | `SOFA` | PB-10 | `(6.10, 12.40) -> (7.90, 15.60)` | Gran Sofá Chaise Longue | Sofá modular en lino natural orientado frontalmente hacia pantalla Oeste (3,30 m visual) y abierto a Porche Sur |
+| **MOB-MES-10** | `MESITA` | PB-10 | `(4.80, 13.40) -> (5.60, 14.60)` | Mesa Centro 1,20x0,80m | Mesa baja de centro en roble europeo y piedra caliza apomazada |
+| **MOB-LIB-10** | `LIBRERIA` | PB-10 | `(4.40, 11.80) -> (6.40, 12.20)` | Aparador Bajo Roble 2,00m | Aparador bajo suspendido en pared norte divisoria con baño PB |
 | **MOB-MES-11** | `MESA_COMEDOR` | PB-11 | `(9.35, 12.90) -> (11.15, 15.10)` | Mesa Comedor 8-10 Pax | Mesa de roble macizo 2,20x1,00m con 8 sillas de diseño ergonómicas |
 | **MOB-BAR-16** | `BARRA_BAR` | PB-16 | `(12.20, 15.00) -> (14.30, 15.70)` | Barra Bar In-Out 2,10m | Barra de servicio con taburetes y ventana guillotina pasaplatos C-09 hacia Porche/Churrasqueira |
 | **MOB-VIN-16** | `VINOTECA` | PB-16 | `(14.05, 12.20) -> (14.65, 14.40)` | Vinoteca Santos Cava | Bodega climatizada acristalada multitemperatura y mueble coctelero |

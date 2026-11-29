@@ -100,7 +100,7 @@
 <text x="753.7" y="543.2" fill="#a7f3d0" font-family="monospace" font-size="6.0" font-weight="700" text-anchor="middle">Acer palmatum</text>
 <rect x="709.9" y="558.4" width="87.7" height="33.7" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
 <rect x="797.6" y="474.1" width="104.5" height="118.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="537.9" y="592.1" width="161.9" height="148.4" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="537.9" y="592.1" width="161.9" height="148.4" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
 <rect x="699.8" y="592.1" width="107.9" height="148.4" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
 <rect x="807.7" y="592.1" width="94.4" height="148.4" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
 <rect x="537.9" y="740.5" width="364.2" height="87.7" fill="url(#hatch-wood-deck)" stroke="#38bdf8" stroke-width="0.8"/>
@@ -324,7 +324,7 @@
 <text x="849.8" y="530.9" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.85 m²</text>
 <rect x="596.8" y="636.1" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
 <text x="618.8" y="643.8" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-10</text>
-<text x="618.8" y="654.6" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Salón Principal con …</text>
+<text x="618.8" y="654.6" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Salón Principal / Me…</text>
 <text x="618.8" y="664.1" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">21.12 m²</text>
 <rect x="731.7" y="636.1" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
 <text x="753.7" y="643.8" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PB-11</text>
@@ -433,7 +433,7 @@
 <text x="1832.0" y="295.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.85 m²</text>
 <line x1="1394.0" y1="299.0" x2="1882.0" y2="299.0" stroke="#1e293b" stroke-width="0.5"/>
 <text x="1396.0" y="312.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PB-10</text>
-<text x="1446.0" y="312.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Salón Principal con Chime…</text>
+<text x="1446.0" y="312.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Salón Principal / Media L…</text>
 <text x="1629.0" y="312.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,11.80)→(8.65,16.20)</text>
 <text x="1766.0" y="312.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.80×4.40</text>
 <text x="1832.0" y="312.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">21.12 m²</text>

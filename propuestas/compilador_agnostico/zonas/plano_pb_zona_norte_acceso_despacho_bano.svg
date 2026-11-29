@@ -241,10 +241,12 @@
 <line x1="821.8" y1="864.8" x2="807.3" y2="839.7" stroke="#b45309" stroke-width="0.8"/>
 <line x1="821.8" y1="864.8" x2="836.3" y2="839.7" stroke="#b45309" stroke-width="0.8"/>
 <text x="821.8" y="916.4" fill="#6ee7b7" font-family="monospace" font-size="4.5" font-weight="800" text-anchor="middle">Arce Japonés</text>
-<rect x="264.5" y="1087.7" width="193.8" height="43.6" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.0"/>
-<line x1="329.1" y1="1087.7" x2="329.1" y2="1131.3" stroke="#334155" stroke-width="0.6"/>
-<line x1="393.7" y1="1087.7" x2="393.7" y2="1131.3" stroke="#334155" stroke-width="0.6"/>
-<text x="361.4" y="1111.3" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">Mueble Multimedia 2,00m</text>
+<rect x="254.8" y="1087.7" width="193.8" height="38.8" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.0"/>
+<line x1="293.5" y1="1088.7" x2="293.5" y2="1125.5" stroke="#475569" stroke-width="0.7"/>
+<line x1="332.3" y1="1088.7" x2="332.3" y2="1125.5" stroke="#475569" stroke-width="0.7"/>
+<line x1="371.1" y1="1088.7" x2="371.1" y2="1125.5" stroke="#475569" stroke-width="0.7"/>
+<line x1="409.8" y1="1088.7" x2="409.8" y2="1125.5" stroke="#475569" stroke-width="0.7"/>
+<text x="351.7" y="1108.9" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">Aparador Bajo Roble 2,00m</text>
 <rect x="1190.1" y="1126.5" width="58.2" height="213.2" rx="2" fill="#0f172a" stroke="#c084fc" stroke-width="1.1"/>
 <line x1="1192.1" y1="1162.0" x2="1246.2" y2="1162.0" stroke="#4c1d95" stroke-width="0.6"/>
 <circle cx="1219.2" cy="1144.2" r="2.2" fill="#7c3aed" fill-opacity="0.7"/>
