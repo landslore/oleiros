@@ -124,10 +124,8 @@
 <line x1="862.6" y1="709.3" x2="915.3" y2="709.3" stroke="#34d399" stroke-width="1.6"/>
 <path d="M 862.6,656.6 A 52.7,52.7 0 0,1 915.3,709.3" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
 <text x="862.6" y="680.0" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-15</text>
-<line x1="927.7" y1="718.6" x2="989.7" y2="718.6" stroke="#070b14" stroke-width="3.6"/>
-<line x1="927.7" y1="716.6" x2="962.7" y2="716.6" stroke="#2dd4bf" stroke-width="1.6"/>
-<line x1="954.7" y1="720.6" x2="989.7" y2="720.6" stroke="#2dd4bf" stroke-width="1.6"/>
-<text x="958.7" y="714.6" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-16</text>
+<line x1="918.4" y1="718.6" x2="1023.8" y2="718.6" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="918.4" y1="718.6" x2="1023.8" y2="718.6" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
 <line x1="927.7" y1="594.6" x2="989.7" y2="594.6" stroke="#070b14" stroke-width="3.6"/>
 <line x1="927.7" y1="592.6" x2="962.7" y2="592.6" stroke="#2dd4bf" stroke-width="1.6"/>
 <line x1="954.7" y1="596.6" x2="989.7" y2="596.6" stroke="#2dd4bf" stroke-width="1.6"/>
