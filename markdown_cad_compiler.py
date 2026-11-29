@@ -417,9 +417,18 @@ class FloorTopology:
 
 class MarkdownCadRenderer:
     def __init__(self, topology: FloorTopology, enabled_layers: Optional[List[str]] = None,
-                 sheet_subtitle: str = "PLANO INTEGRADO MULTI-CAPA (4 DISCIPLINAS)"):
+                 sheet_subtitle: str = "PLANO INTEGRADO MULTI-CAPA (4 DISCIPLINAS)",
+                 crop_box: Optional[Tuple[float, float, float, float]] = None,
+                 room_ids_filter: Optional[List[str]] = None,
+                 zone_title: Optional[str] = None):
         self.topo = topology
-        self.rooms = topology.rooms
+        self.crop_box = crop_box
+        self.room_ids_filter = set(room_ids_filter) if room_ids_filter else None
+        self.zone_title = zone_title
+        if self.room_ids_filter:
+            self.rooms = [r for r in topology.rooms if r.room_id in self.room_ids_filter]
+        else:
+            self.rooms = topology.rooms
         self.W = 1920
         self.H = 1360
         self.sheet_subtitle = sheet_subtitle
@@ -427,21 +436,30 @@ class MarkdownCadRenderer:
             "layer-cotas", "layer-electricidad", "layer-aerotermia", "layer-suelo-radiante", "layer-mobiliario"
         }
 
-        # Auto-escalar de forma agnóstica para encajar planta + cotas perimetrales en área gráfica [90..1340] x [115..1250]
-        min_x, min_y, max_x, max_y = self.topo.bounding_box
-        pad_l, pad_r, pad_t, pad_b = 3.2, 2.8, 3.6, 2.8
-        span_x = max((max_x - min_x) + pad_l + pad_r, 10.0)
-        span_y = max((max_y - min_y) + pad_t + pad_b, 10.0)
-
-        avail_w = 1260.0
-        avail_h = 1160.0
-        self.S = min(avail_w / span_x, avail_h / span_y, 62.0)
-
-        # Centrar el dibujo dentro de X=[50..1350], Y=[55..1305]
-        plan_w_px = (max_x - min_x) * self.S
-        plan_h_px = (max_y - min_y) * self.S
-        self.OX = 700.0 - plan_w_px / 2.0 - min_x * self.S + 20.0
-        self.OY = 685.0 - plan_h_px / 2.0 - min_y * self.S + 15.0
+        if crop_box:
+            min_x, min_y, max_x, max_y = crop_box
+            pad_l, pad_r, pad_t, pad_b = 0.9, 0.9, 0.9, 0.9
+            span_x = max((max_x - min_x) + pad_l + pad_r, 4.0)
+            span_y = max((max_y - min_y) + pad_t + pad_b, 4.0)
+            avail_w = 1260.0
+            avail_h = 1160.0
+            self.S = min(avail_w / span_x, avail_h / span_y, 140.0)
+            plan_w_px = (max_x - min_x) * self.S
+            plan_h_px = (max_y - min_y) * self.S
+            self.OX = 700.0 - plan_w_px / 2.0 - min_x * self.S + 20.0
+            self.OY = 685.0 - plan_h_px / 2.0 - min_y * self.S + 15.0
+        else:
+            min_x, min_y, max_x, max_y = self.topo.bounding_box
+            pad_l, pad_r, pad_t, pad_b = 3.2, 2.8, 3.6, 2.8
+            span_x = max((max_x - min_x) + pad_l + pad_r, 10.0)
+            span_y = max((max_y - min_y) + pad_t + pad_b, 10.0)
+            avail_w = 1260.0
+            avail_h = 1160.0
+            self.S = min(avail_w / span_x, avail_h / span_y, 62.0)
+            plan_w_px = (max_x - min_x) * self.S
+            plan_h_px = (max_y - min_y) * self.S
+            self.OX = 700.0 - plan_w_px / 2.0 - min_x * self.S + 20.0
+            self.OY = 685.0 - plan_h_px / 2.0 - min_y * self.S + 15.0
 
     def X(self, xm: float) -> float:
         return self.OX + xm * self.S
@@ -462,7 +480,8 @@ class MarkdownCadRenderer:
         out.append(f'<rect x="20" y="20" width="{self.W - 40}" height="{self.H - 40}" fill="none" stroke="#334155" stroke-width="0.6"/>')
         out.append(f'<rect x="28" y="28" width="1340" height="{self.H - 56}" fill="url(#cad-grid-major)" stroke="#1e293b" stroke-width="0.8"/>')
 
-        # Capas arquitectónicas base
+        # Capas arquitectónicas y técnicas dentro del marco de dibujo acotado
+        out.append('<g id="cad-canvas-content" clip-path="url(#cad-drawing-area)">')
         out.append(self._render_structural_axes())
         out.append(self._render_room_floors())
         out.append(self._render_walls())
@@ -489,6 +508,7 @@ class MarkdownCadRenderer:
         # Capa independiente 1: Cotas interiores y perimetrales
         if "layer-cotas" in self.enabled_layers:
             out.append(self._render_layer_cotas())
+        out.append('</g>')
 
         # Cuadro de superficies, leyenda de capas técnicas y cajetín ISO 7200
         out.append(self._render_schedule_and_title_block())
@@ -500,6 +520,9 @@ class MarkdownCadRenderer:
         g = max(self.S, 20.0)
         return f"""
         <defs>
+          <clipPath id="cad-drawing-area">
+            <rect x="28" y="28" width="1340" height="{self.H - 56}"/>
+          </clipPath>
           <pattern id="cad-grid-major" width="{g:.2f}" height="{g:.2f}" patternUnits="userSpaceOnUse">
             <path d="M {g:.2f} 0 L 0 0 0 {g:.2f}" fill="none" stroke="#1e293b" stroke-width="0.45"/>
             <circle cx="0" cy="0" r="0.9" fill="#334155"/>
@@ -533,7 +556,7 @@ class MarkdownCadRenderer:
         out = ['<g id="ejes-estructurales" opacity="0.55">']
         x_coords = sorted(list({round(r.x1, 2) for r in self.rooms} | {round(r.x2, 2) for r in self.rooms}))
         y_coords = sorted(list({round(r.y1, 2) for r in self.rooms} | {round(r.y2, 2) for r in self.rooms}))
-        min_x, min_y, max_x, max_y = self.topo.bounding_box
+        min_x, min_y, max_x, max_y = self.crop_box if self.crop_box else self.topo.bounding_box
 
         labels_v = "A B C D E F G H I J K L M N O P".split()
         for idx, xm in enumerate(x_coords):
@@ -608,6 +631,11 @@ class MarkdownCadRenderer:
     def _render_layer_carpinterias(self) -> str:
         out = ['<g id="layer-carpinterias">']
         for op in self.topo.openings:
+            if self.crop_box:
+                min_ox, max_ox = min(op.x1, op.x2), max(op.x1, op.x2)
+                min_oy, max_oy = min(op.y1, op.y2), max(op.y1, op.y2)
+                if max_ox < self.crop_box[0] - 0.5 or min_ox > self.crop_box[2] + 0.5 or max_oy < self.crop_box[1] - 0.5 or min_oy > self.crop_box[3] + 0.5:
+                    continue
             x1p, y1p = self.X(op.x1), self.Y(op.y1)
             x2p, y2p = self.X(op.x2), self.Y(op.y2)
             mx, my = (x1p + x2p) / 2.0, (y1p + y2p) / 2.0
@@ -678,8 +706,18 @@ class MarkdownCadRenderer:
         for r in self.rooms:
             if "sin_sello" in r.notes.lower() or "subzona" in r.notes.lower():
                 continue
-            cx = self.X(r.x1 + r.width / 2.0)
-            cy = self.Y(r.y1 + r.height / 2.0)
+            if self.crop_box:
+                rx1 = max(r.x1, self.crop_box[0])
+                rx2 = min(r.x2, self.crop_box[2])
+                ry1 = max(r.y1, self.crop_box[1])
+                ry2 = min(r.y2, self.crop_box[3])
+                if rx1 >= rx2 - 0.2 or ry1 >= ry2 - 0.2:
+                    continue
+                cx = self.X((rx1 + rx2) / 2.0)
+                cy = self.Y((ry1 + ry2) / 2.0)
+            else:
+                cx = self.X(r.x1 + r.width / 2.0)
+                cy = self.Y(r.y1 + r.height / 2.0)
             if r.is_void_or_patio:
                 cy -= self.L(0.85)
             elif r.height >= 2.8:
@@ -701,6 +739,11 @@ class MarkdownCadRenderer:
     def _render_layer_cotas(self) -> str:
         out = ['<g id="layer-cotas">']
         for d in self.topo.dimensions:
+            if self.crop_box:
+                min_dx, max_dx = min(d.x1, d.x2), max(d.x1, d.x2)
+                min_dy, max_dy = min(d.y1, d.y2), max(d.y1, d.y2)
+                if max_dx < self.crop_box[0] - 0.5 or min_dx > self.crop_box[2] + 0.5 or max_dy < self.crop_box[1] - 0.5 or min_dy > self.crop_box[3] + 0.5:
+                    continue
             is_horiz = abs(d.y2 - d.y1) <= abs(d.x2 - d.x1)
             is_total = "total" in d.dim_type
             is_interior = "interior" in d.dim_type
@@ -969,6 +1012,9 @@ class MarkdownCadRenderer:
     def _render_layer_mobiliario(self) -> str:
         out = ['<g id="layer-mobiliario">']
         for f in self.topo.furniture:
+            if self.crop_box:
+                if f.x2 < self.crop_box[0] - 0.2 or f.x1 > self.crop_box[2] + 0.2 or f.y2 < self.crop_box[1] - 0.2 or f.y1 > self.crop_box[3] + 0.2:
+                    continue
             rx, ry = self.X(f.x1), self.Y(f.y1)
             rw, rh = self.L(f.width), self.L(f.height)
             t = f.furn_type
@@ -1405,9 +1451,11 @@ class MarkdownCadRenderer:
 
         # Total superficie útil
         row_y += 5
+        area_total = sum(r.area_m2 for r in self.rooms if not r.is_void_or_patio and not r.is_green_or_garden)
         out.append(f'<rect x="{px + 10}" y="{row_y - 11}" width="{pw - 20}" height="22" fill="#1e293b" rx="4"/>')
-        out.append(f'<text x="{px + 20}" y="{row_y + 3}" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>')
-        out.append(f'<text x="{px + pw - 20}" y="{row_y + 3}" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">{self.topo.total_useful_area:.2f} m²</text>')
+        lbl_area = "SUPERFICIE ÚTIL ZONA:" if self.crop_box else "TOTAL SUPERFICIE ÚTIL COMPUTABLE:"
+        out.append(f'<text x="{px + 20}" y="{row_y + 3}" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">{lbl_area}</text>')
+        out.append(f'<text x="{px + pw - 20}" y="{row_y + 3}" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">{area_total:.2f} m²</text>')
 
         # Leyenda de capas técnicas SVG independientes
         leg_y = row_y + 24
@@ -1497,7 +1545,8 @@ class MarkdownCadRenderer:
         caj_y = py + ph - caj_h - 10
         out.append(f'<rect x="{px + 10}" y="{caj_y}" width="{pw - 20}" height="{caj_h}" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 20}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 35}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">{esc(self.topo.title.upper())}</text>')
+        title_text = self.zone_title if self.zone_title else self.topo.title.upper()
+        out.append(f'<text x="{px + 22}" y="{caj_y + 35}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">{esc(title_text)}</text>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 49}" fill="#fbbf24" font-family="monospace" font-size="6.8" font-weight="800">{esc(self.sheet_subtitle)}</text>')
         out.append(f'<line x1="{px + 15}" y1="{caj_y + 57}" x2="{px + pw - 15}" y2="{caj_y + 57}" stroke="#334155" stroke-width="0.6"/>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 72}" fill="#cbd5e1" font-family="monospace" font-size="6.0">MOTOR: markdown_cad_compiler.py (100% Agnóstico al Dato)</text>')
@@ -1938,6 +1987,69 @@ LAYER_SHEETS = [
     ("suelo_radiante", ["layer-suelo-radiante"], "CAPA 4: SUELO RADIANTE-REFRESCANTE 10/15cm (layer-suelo-radiante)"),
 ]
 
+ZONAS_CONFIG = {
+    "plano_planta_baja": [
+        {
+            "id": "plano_pb_zona_este_cocina_bar_churrasqueira",
+            "title": "ZOOM ZONA ESTE: DESPENSA · COCINA SANTOS · BARRA BAR · CHURRASQUEIRA",
+            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
+            "crop_box": (10.50, 6.50, 15.00, 19.10),
+            "rooms": ["PB-08B", "PB-08", "PB-16", "PB-14"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_pb_zona_sur_salon_comedor_porche",
+            "title": "ZOOM ZONA SUR: SALÓN CHIMENEA · COMEDOR · PORCHE TECHADO",
+            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
+            "crop_box": (3.60, 11.20, 12.20, 19.10),
+            "rooms": ["PB-10", "PB-11", "PB-14", "PB-09"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_pb_zona_norte_acceso_despacho_bano",
+            "title": "ZOOM ZONA NORTE: ACCESO · DESPACHO SUITE · BAÑO COMPLETO · LAVANDERÍA",
+            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
+            "crop_box": (3.60, 3.60, 14.80, 12.00),
+            "rooms": ["PB-02", "PB-04", "PB-05", "PB-06", "PB-13", "PB-09"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_pb_zona_claustro_central_escalera",
+            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO · ARCE JAPONÉS · ESCALERA VOLADA",
+            "subtitle": "ZOOM DE ZONA 1:20 · BIOCLIMÁTICA Y NÚCLEO VERTICAL",
+            "crop_box": (6.40, 7.80, 12.20, 12.20),
+            "rooms": ["PB-07", "PB-07B", "PB-12", "PB-09"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        }
+    ],
+    "plano_planta_alta": [
+        {
+            "id": "plano_p1_zona_master_suite_este",
+            "title": "ZOOM P1 ALA ESTE: MASTER SUITE · VESTIDOR · BAÑO SUITE · BALCÓN",
+            "subtitle": "ZOOM DE ZONA 1:25 · SUITE PRINCIPAL Y TERRAZA PRIVADA",
+            "crop_box": (9.80, 9.40, 15.00, 20.20),
+            "rooms": ["PA-20", "PA-21", "PA-22", "PA-23"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_p1_zona_infantil_dormitorios_bano",
+            "title": "ZOOM P1 ALA OESTE: DORMITORIOS INFANTILES · ZONA LEGO · BAÑO COMPARTIDO",
+            "subtitle": "ZOOM DE ZONA 1:25 · HABITACIONES JUNIOR Y BAÑO INFANTIL",
+            "crop_box": (3.60, 13.40, 12.20, 20.20),
+            "rooms": ["PA-17", "PA-18", "PA-19", "PA-23"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_p1_zona_noroeste_multiusos_lectura",
+            "title": "ZOOM P1 ZONA NORTE: SALA MULTIUSOS · CINE / GAMING · DESEMBARCO",
+            "subtitle": "ZOOM DE ZONA 1:25 · MULTIUSOS, SOFÁS-CAMA Y LECTURA",
+            "crop_box": (3.60, 7.80, 12.00, 14.20),
+            "rooms": ["PA-16", "PA-07B", "PA-25", "PA-12"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        }
+    ]
+}
+
 
 def _compile_and_export(topo: FloorTopology, out_dir: str, file_stem: str,
                         enabled_layers: Optional[List[str]], subtitle: str):
@@ -1954,12 +2066,36 @@ def _compile_and_export(topo: FloorTopology, out_dir: str, file_stem: str,
     print(f"   ✓ {file_stem}.svg ({len(svg_content)} B) + {status_png}")
 
 
+def _compile_and_export_zone(topo: FloorTopology, out_dir: str, zone_cfg: dict):
+    renderer = MarkdownCadRenderer(
+        topo,
+        enabled_layers=zone_cfg.get("layers", ["layer-cotas", "layer-mobiliario"]),
+        sheet_subtitle=zone_cfg["subtitle"],
+        crop_box=zone_cfg["crop_box"],
+        room_ids_filter=zone_cfg.get("rooms"),
+        zone_title=zone_cfg["title"]
+    )
+    svg_content = renderer.render_svg()
+    file_stem = zone_cfg["id"]
+    out_svg_path = os.path.join(out_dir, f"{file_stem}.svg")
+    out_png_path = os.path.join(out_dir, f"{file_stem}.png")
+
+    with open(out_svg_path, "w", encoding="utf-8") as f:
+        f.write(svg_content)
+
+    ok_png = export_svg_to_png(out_svg_path, out_png_path, renderer.W, renderer.H)
+    status_png = f"PNG {os.path.getsize(out_png_path)} B" if ok_png else "PNG FAIL"
+    print(f"   ✓ [ZOOM] {file_stem}.svg ({len(svg_content)} B) + {status_png}")
+
+
 def main():
     target_dir = sys.argv[1] if len(sys.argv) > 1 else "/home/antigravity/landslore/oleiros/espacios"
     out_dir = sys.argv[2] if len(sys.argv) > 2 else "/home/antigravity/landslore/oleiros/propuestas/compilador_agnostico"
     capas_dir = os.path.join(out_dir, "capas")
+    zonas_dir = os.path.join(out_dir, "zonas")
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(capas_dir, exist_ok=True)
+    os.makedirs(zonas_dir, exist_ok=True)
 
     print("=== MOTOR CAD AGNÓSTICO MULTI-CAPA: COMPILANDO PLANOS DESDE MARKDOWN ===")
     print(f"Directorio fuente MD: {target_dir}")
@@ -1998,6 +2134,12 @@ def main():
         # 3. Láminas individuales por disciplina técnica
         for suffix, layers, subtitle in LAYER_SHEETS:
             _compile_and_export(topo, capas_dir, f"{base_name}_{suffix}", layers, subtitle)
+
+        # 4. Planos zoom por zonas funcionales con mobiliario a escala 1:20 / 1:25
+        if base_name in ZONAS_CONFIG:
+            print(f"   -- Generando zooms ampliados para {base_name} --")
+            for zcfg in ZONAS_CONFIG[base_name]:
+                _compile_and_export_zone(topo, zonas_dir, zcfg)
 
     print("\n--- VALIDACIÓN DE CONSISTENCIA VERTICAL ---")
     for r in validate_vertical_consistency(topologies):

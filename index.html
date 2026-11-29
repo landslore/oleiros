@@ -59,6 +59,9 @@
         <button id="tab-planos" onclick="switchTab('planos')" class="nav-tab active px-3.5 py-2 rounded-xl border border-sky-400 font-bold cursor-pointer transition">
           📐 Planos Multi-Capa (SVG/PNG)
         </button>
+        <button id="tab-zonas" onclick="switchTab('zonas')" class="nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition">
+          🔎 Zoom por Zonas (1:20/1:25)
+        </button>
         <button id="tab-fachadas" onclick="switchTab('fachadas')" class="nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition">
           🏛️ 4 Fachadas
         </button>
@@ -105,33 +108,55 @@
           </div>
         </div>
 
+        <!-- Presets rápidos de visualización -->
+        <div class="flex flex-wrap items-center gap-2 bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+          <span class="font-bold text-slate-400 uppercase tracking-wider mr-1">Vistas Rápidas:</span>
+          <button onclick="applyPreset('mobiliario')" class="px-3 py-1 rounded-lg bg-indigo-950/80 text-indigo-300 border border-indigo-500/50 hover:bg-indigo-900 font-semibold transition cursor-pointer">
+            🛋️ Arquitectura & Mobiliario
+          </button>
+          <button onclick="applyPreset('instalaciones')" class="px-3 py-1 rounded-lg bg-amber-950/80 text-amber-300 border border-amber-500/50 hover:bg-amber-900 font-semibold transition cursor-pointer">
+            ⚡ Solo Instalaciones (REBT/VMC/Suelo)
+          </button>
+          <button onclick="applyPreset('cotas')" class="px-3 py-1 rounded-lg bg-sky-950/80 text-sky-300 border border-sky-500/50 hover:bg-sky-900 font-semibold transition cursor-pointer">
+            📐 Distribución & Cotas
+          </button>
+          <button onclick="applyPreset('todo')" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-600 hover:bg-slate-700 font-semibold transition cursor-pointer">
+            🌐 Todas las Capas (Full)
+          </button>
+        </div>
+
         <!-- Layer toggles -->
         <div class="flex flex-wrap items-center gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs">
           <span class="font-bold text-slate-400 uppercase tracking-wider mr-1">Capas SVG:</span>
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/40 cursor-pointer">
-            <input type="checkbox" checked onchange="toggleLayer('layer-carpinterias', this.checked)" class="accent-emerald-400">
+            <input type="checkbox" id="chk-layer-carpinterias" checked onchange="toggleLayer('layer-carpinterias', this.checked)" class="accent-emerald-400">
             <span class="font-mono font-bold text-emerald-300">layer-carpinterias</span>
-            <span class="text-slate-400 hidden sm:inline">(Puertas, Ventanas, Pasos Diáfanos)</span>
+            <span class="text-slate-400 hidden sm:inline">(Puertas, Ventanas)</span>
           </label>
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-sky-500/40 cursor-pointer">
-            <input type="checkbox" checked onchange="toggleLayer('layer-cotas', this.checked)" class="accent-sky-400">
+            <input type="checkbox" id="chk-layer-cotas" checked onchange="toggleLayer('layer-cotas', this.checked)" class="accent-sky-400">
             <span class="font-mono font-bold text-sky-300">layer-cotas</span>
             <span class="text-slate-400 hidden sm:inline">(Perimetrales e Interiores)</span>
           </label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-indigo-500/50 cursor-pointer">
+            <input type="checkbox" id="chk-layer-mobiliario" checked onchange="toggleLayer('layer-mobiliario', this.checked)" class="accent-indigo-400">
+            <span class="font-mono font-bold text-indigo-300">layer-mobiliario</span>
+            <span class="text-slate-400 hidden sm:inline">(Mobiliario, Cocina Santos, Camas)</span>
+          </label>
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-yellow-400/40 cursor-pointer">
-            <input type="checkbox" checked onchange="toggleLayer('layer-electricidad', this.checked)" class="accent-yellow-400">
+            <input type="checkbox" id="chk-layer-electricidad" checked onchange="toggleLayer('layer-electricidad', this.checked)" class="accent-yellow-400">
             <span class="font-mono font-bold text-yellow-300">layer-electricidad</span>
-            <span class="text-slate-400 hidden sm:inline">(CGMP, Subcuadro, Wallbox, Luz, Schuko, RJ45)</span>
+            <span class="text-slate-400 hidden sm:inline">(CGMP, Wallbox, Mecanismos)</span>
           </label>
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-purple-400/40 cursor-pointer">
-            <input type="checkbox" checked onchange="toggleLayer('layer-aerotermia', this.checked)" class="accent-purple-400">
+            <input type="checkbox" id="chk-layer-aerotermia" checked onchange="toggleLayer('layer-aerotermia', this.checked)" class="accent-purple-400">
             <span class="font-mono font-bold text-purple-300">layer-aerotermia</span>
-            <span class="text-slate-400 hidden sm:inline">(Hidrokit 200L, UE Cubierta, VMC Zehnder)</span>
+            <span class="text-slate-400 hidden sm:inline">(Hidrokit, VMC Zehnder)</span>
           </label>
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-rose-400/40 cursor-pointer">
-            <input type="checkbox" checked onchange="toggleLayer('layer-suelo-radiante', this.checked)" class="accent-rose-400">
+            <input type="checkbox" id="chk-layer-suelo-radiante" checked onchange="toggleLayer('layer-suelo-radiante', this.checked)" class="accent-rose-400">
             <span class="font-mono font-bold text-rose-300">layer-suelo-radiante</span>
-            <span class="text-slate-400 hidden sm:inline">(Colectores PB/P1, Paso 10/15 cm)</span>
+            <span class="text-slate-400 hidden sm:inline">(Colectores, PEX-a 10/15cm)</span>
           </label>
         </div>
 
@@ -148,6 +173,26 @@
         </h3>
         <div id="sheets-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"></div>
       </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1B: ZOOM POR ZONAS FUNCIONALES (1:20 / 1:25)                 -->
+    <!-- ================================================================ -->
+    <section id="sec-zonas" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">🔎 Planos CAD de Zoom por Zonas Funcionales (Escala 1:20 / 1:25)</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Planos ampliados de detalle arquitectónico y mobiliario completo en alta resolución, generados desde <code class="text-emerald-400">espacios/</code>.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-filter-all" onclick="filterZonas('all')" class="btn-zona-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-400 cursor-pointer">Todas (7)</button>
+          <button id="btn-filter-pb" onclick="filterZonas('pb')" class="btn-zona-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white cursor-pointer">Planta Baja (4)</button>
+          <button id="btn-filter-p1" onclick="filterZonas('p1')" class="btn-zona-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white cursor-pointer">Planta Alta (3)</button>
+        </div>
+      </div>
+      <div id="zonas-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
     </section>
 
     <!-- ================================================================ -->
@@ -235,7 +280,8 @@
 
   <script>
     const SHEETS = [
-      { title: "PB-A · Integrado (4 Capas)", svg: "propuestas/compilador_agnostico/plano_planta_baja.svg", png: "propuestas/compilador_agnostico/plano_planta_baja.png", tag: "PB-A FULL", color: "sky" },
+      { title: "PB-A · Integrado (5 Capas)", svg: "propuestas/compilador_agnostico/plano_planta_baja.svg", png: "propuestas/compilador_agnostico/plano_planta_baja.png", tag: "PB-A FULL", color: "sky" },
+      { title: "PB-A · Distribución & Mobiliario", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_mobiliario.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_mobiliario.png", tag: "MOBILIARIO", color: "indigo" },
       { title: "PB-A · Cotas y Carpinterías", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.png", tag: "COTAS", color: "sky" },
       { title: "PB-A · Capa Electricidad", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_electricidad.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_electricidad.png", tag: "REBT", color: "amber" },
       { title: "PB-A · Aerotermia & VMC", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_aerotermia.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_aerotermia.png", tag: "VMC", color: "purple" },
@@ -246,6 +292,86 @@
       { title: "P1-A · Capa Electricidad", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.png", tag: "REBT", color: "amber" },
       { title: "P1-A · Aerotermia & VMC", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.png", tag: "VMC", color: "purple" },
       { title: "P1-A · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.png", tag: "10/15cm", color: "rose" }
+    ];
+
+    const ZONAS = [
+      {
+        id: "plano_pb_zona_este_cocina_bar_churrasqueira",
+        floor: "pb",
+        title: "PB Zona Este · Despensa, Cocina Santos, Barra Bar y Churrasqueira",
+        desc: "Bancada longitudinal, isla Santos con placa Bora Pure integrada, barra de bar pasaplatos al porche y churrasqueira de granito gallego al exterior.",
+        scale: "Escala 1:25",
+        useful: "55,28 m²",
+        svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_este_cocina_bar_churrasqueira.svg",
+        png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_este_cocina_bar_churrasqueira.png",
+        rooms: ["PB-08B Despensa (4,03 m²)", "PB-08 Cocina Santos (10,85 m²)", "PB-16 Barra Bar (12,32 m²)", "PB-14 Porche / Churrasqueira (28,08 m²)"]
+      },
+      {
+        id: "plano_pb_zona_sur_salon_comedor_porche",
+        floor: "pb",
+        title: "PB Zona Sur · Salón Chimenea, Comedor y Porche Techado Lounge",
+        desc: "Salón diáfano con chimenea estanca a 3 caras, TV 77\" suspendida, gran sofá chaise longue, mesa de comedor 8-10 pax y porche techado continuo.",
+        scale: "Escala 1:25",
+        useful: "67,60 m²",
+        svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_sur_salon_comedor_porche.svg",
+        png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_sur_salon_comedor_porche.png",
+        rooms: ["PB-10 Salón Chimenea (21,12 m²)", "PB-11 Comedor Principal (14,08 m²)", "PB-14 Porche Sur (28,08 m²)", "PB-09 Galería Sur (4,32 m²)"]
+      },
+      {
+        id: "plano_pb_zona_norte_acceso_despacho_bano",
+        floor: "pb",
+        title: "PB Zona Norte · Acceso, Despacho Suite, Baño PB y Lavandería",
+        desc: "Porche cubierto de acceso, hall con gabanero enrasado y consola suspendida, despacho con sofá-cama y luz Norte, baño completo con ducha walk-in y sala técnica/lavandería.",
+        scale: "Escala 1:25",
+        useful: "49,08 m²",
+        svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_norte_acceso_despacho_bano.svg",
+        png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_norte_acceso_despacho_bano.png",
+        rooms: ["PB-02 Porche Norte (3,84 m²)", "PB-04 Hall Principal (15,68 m²)", "PB-05 Despacho Suite (8,96 m²)", "PB-06 Baño Completo (10,08 m²)", "PB-13 Lavandería (6,20 m²)"]
+      },
+      {
+        id: "plano_pb_zona_claustro_central_escalera",
+        floor: "pb",
+        title: "PB Zona Central · Patio Claustro, Arce Japonés y Escalera Volada",
+        desc: "Corazón bioclimático de la vivienda: patio abierto 2,60 × 2,60 m con Acer palmatum sobre tarima Iroko, galerías perimetrales acristaladas y arranque de la escalera volada de roble.",
+        scale: "Escala 1:20",
+        useful: "24,08 m²",
+        svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_claustro_central_escalera.svg",
+        png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_claustro_central_escalera.png",
+        rooms: ["PB-07 Patio Claustro (6,76 m²)", "PB-07B Galería Paso Sur (4,72 m²)", "PB-12 Escalera Volada (8,28 m²)", "PB-09 Galería Paso (4,32 m²)"]
+      },
+      {
+        id: "plano_p1_zona_master_suite_este",
+        floor: "p1",
+        title: "P1 Ala Este · Master Suite Matrimonio, Vestidor y Baño Privado",
+        desc: "Suite con cama King 1,80 × 2,00 m centrada, vestidor diáfano con iluminación perimetral, baño privado con bañera hidromasaje, ducha walk-in y salida a balcón corrido Sur.",
+        scale: "Escala 1:25",
+        useful: "25,90 m²",
+        svg: "propuestas/compilador_agnostico/zonas/plano_p1_zona_master_suite_este.svg",
+        png: "propuestas/compilador_agnostico/zonas/plano_p1_zona_master_suite_este.png",
+        rooms: ["PA-20 Dormitorio Matrimonio (13,50 m²)", "PA-21 Vestidor Suite (6,20 m²)", "PA-22 Baño Hidromasaje (6,20 m²)", "PA-23 Balcón Corrido Sur"]
+      },
+      {
+        id: "plano_p1_zona_infantil_dormitorios_bano",
+        floor: "p1",
+        title: "P1 Ala Oeste · Dormitorios Infantiles, Zona Lego y Baño Compartido",
+        desc: "Dormitorio infantil con gran mesa de legos y almacenaje modular, dormitorio con estanterías para libros, armarios empotrados integrados y baño completo compartido.",
+        scale: "Escala 1:25",
+        useful: "29,28 m²",
+        svg: "propuestas/compilador_agnostico/zonas/plano_p1_zona_infantil_dormitorios_bano.svg",
+        png: "propuestas/compilador_agnostico/zonas/plano_p1_zona_infantil_dormitorios_bano.png",
+        rooms: ["PA-17 Dormitorio Niña / Libros (12,58 m²)", "PA-18 Dormitorio Niño / Legos (10,54 m²)", "PA-19 Baño Niños (6,16 m²)", "PA-23 Balcón Corrido Sur"]
+      },
+      {
+        id: "plano_p1_zona_noroeste_multiusos_lectura",
+        floor: "p1",
+        title: "P1 Zona Norte · Sala Cine / Gaming, Multiusos y Desembarco Galería",
+        desc: "Espacio polivalente con dos sofás-cama de alta gama, pantalla de proyección retráctil, librería corrida, zona de lectura con sillón relax y conexión directa al claustro.",
+        scale: "Escala 1:25",
+        useful: "23,64 m²",
+        svg: "propuestas/compilador_agnostico/zonas/plano_p1_zona_noroeste_multiusos_lectura.svg",
+        png: "propuestas/compilador_agnostico/zonas/plano_p1_zona_noroeste_multiusos_lectura.png",
+        rooms: ["PA-25 Sala Cine / Gaming (9,52 m²)", "PA-16 Desembarco Escalera (8,28 m²)", "PA-07B Galería Claustro (5,84 m²)"]
+      }
     ];
 
     const FACHADAS = [
@@ -282,21 +408,115 @@
     const layerState = {
       'layer-carpinterias': true,
       'layer-cotas': true,
+      'layer-mobiliario': true,
       'layer-electricidad': true,
       'layer-aerotermia': true,
       'layer-suelo-radiante': true
     };
 
+    function applyPreset(preset) {
+      const presets = {
+        mobiliario: {
+          'layer-carpinterias': true,
+          'layer-cotas': true,
+          'layer-mobiliario': true,
+          'layer-electricidad': false,
+          'layer-aerotermia': false,
+          'layer-suelo-radiante': false
+        },
+        instalaciones: {
+          'layer-carpinterias': true,
+          'layer-cotas': false,
+          'layer-mobiliario': false,
+          'layer-electricidad': true,
+          'layer-aerotermia': true,
+          'layer-suelo-radiante': true
+        },
+        cotas: {
+          'layer-carpinterias': true,
+          'layer-cotas': true,
+          'layer-mobiliario': false,
+          'layer-electricidad': false,
+          'layer-aerotermia': false,
+          'layer-suelo-radiante': false
+        },
+        todo: {
+          'layer-carpinterias': true,
+          'layer-cotas': true,
+          'layer-mobiliario': true,
+          'layer-electricidad': true,
+          'layer-aerotermia': true,
+          'layer-suelo-radiante': true
+        }
+      };
+      const cfg = presets[preset] || presets.todo;
+      Object.entries(cfg).forEach(([lid, val]) => {
+        const chk = document.getElementById('chk-' + lid);
+        if (chk) chk.checked = val;
+        toggleLayer(lid, val);
+      });
+    }
+
     function switchTab(id) {
-      ['planos', 'fachadas', 'pb', 'p1', 'visores'].forEach(t => {
-        document.getElementById('sec-' + t).classList.toggle('hidden', t !== id);
+      ['planos', 'zonas', 'fachadas', 'pb', 'p1', 'visores'].forEach(t => {
+        const sec = document.getElementById('sec-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== id);
         const btn = document.getElementById('tab-' + t);
-        if (t === id) {
-          btn.className = 'nav-tab active px-3.5 py-2 rounded-xl border border-sky-400 font-bold cursor-pointer transition';
-        } else {
-          btn.className = 'nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition';
+        if (btn) {
+          if (t === id) {
+            btn.className = 'nav-tab active px-3.5 py-2 rounded-xl border border-sky-400 font-bold cursor-pointer transition';
+          } else {
+            btn.className = 'nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition';
+          }
         }
       });
+    }
+
+    let currentZonaFilter = 'all';
+    function filterZonas(filter) {
+      currentZonaFilter = filter;
+      ['all', 'pb', 'p1'].forEach(f => {
+        const btn = document.getElementById('btn-filter-' + f);
+        if (btn) {
+          btn.className = f === filter
+            ? 'btn-zona-filter active px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-400 cursor-pointer'
+            : 'btn-zona-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white cursor-pointer';
+        }
+      });
+      renderZonas();
+    }
+
+    function renderZonas() {
+      const grid = document.getElementById('zonas-grid');
+      if (!grid) return;
+      const filtered = currentZonaFilter === 'all'
+        ? ZONAS
+        : ZONAS.filter(z => z.floor === currentZonaFilter);
+
+      grid.innerHTML = filtered.map(z => `
+        <div class="card-hover bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative bg-slate-950 aspect-[16/11] overflow-hidden cursor-zoom-in" onclick="openLightbox('${z.png}', '${z.title}')">
+            <img src="${z.png}" alt="${z.title}" loading="lazy" class="w-full h-full object-cover">
+            <div class="absolute top-2 left-2 flex gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-extrabold bg-sky-950/90 text-sky-300 border border-sky-500/40">${z.scale}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-extrabold bg-slate-950/90 text-emerald-300 border border-emerald-500/40">${z.useful} útil</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">${z.title}</h3>
+              <p class="text-xs text-slate-400 mt-1">${z.desc}</p>
+              <div class="flex flex-wrap gap-1 mt-2.5">
+                ${z.rooms.map(rm => `<span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300 text-[10px] font-mono border border-slate-700/60">${rm}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex gap-2 pt-3 border-t border-slate-800/80 text-[11px] font-mono">
+              <a href="${z.svg}" target="_blank" class="flex-1 text-center py-1.5 rounded-lg bg-slate-800 hover:bg-sky-700 text-sky-300 hover:text-white border border-slate-700 transition font-bold">Ver SVG Vectorial</a>
+              <a href="${z.png}" target="_blank" class="flex-1 text-center py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-slate-700 transition font-bold">Descargar PNG</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
     async function loadInteractiveFloor(floor) {
@@ -404,10 +624,12 @@
     }
 
     renderSheets();
+    renderZonas();
     renderFachadas();
     document.getElementById('pb-rooms-list').innerHTML = PB_ROOMS.map(renderRoomBlock).join('');
     document.getElementById('p1-rooms-list').innerHTML = P1_ROOMS.map(renderRoomBlock).join('');
     loadInteractiveFloor('pb');
+    applyPreset('mobiliario'); // Iniciar con la vista limpia recomendada de Arquitectura y Mobiliario
   </script>
 </body>
 </html>
