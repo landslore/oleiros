@@ -33,280 +33,293 @@
 <rect x="20" y="20" width="1880" height="1320" fill="none" stroke="#334155" stroke-width="0.6"/>
 <rect x="28" y="28" width="1340" height="1304" fill="url(#cad-grid-major)" stroke="#1e293b" stroke-width="0.8"/>
 <g id="ejes-estructurales" opacity="0.55">
-<line x1="385.2" y1="403.0" x2="385.2" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="558.8" y1="403.0" x2="558.8" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="614.6" y1="403.0" x2="614.6" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="633.2" y1="403.0" x2="633.2" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="701.4" y1="403.0" x2="701.4" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="806.8" y1="403.0" x2="806.8" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="862.6" y1="403.0" x2="862.6" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="1054.8" y1="403.0" x2="1054.8" y2="997.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="367.2" y1="421.0" x2="1072.8" y2="421.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="367.2" y1="520.2" x2="1072.8" y2="520.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="367.2" y1="582.2" x2="1072.8" y2="582.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="367.2" y1="631.8" x2="1072.8" y2="631.8" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="367.2" y1="644.2" x2="1072.8" y2="644.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="367.2" y1="768.2" x2="1072.8" y2="768.2" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
-<line x1="367.2" y1="979.0" x2="1072.8" y2="979.0" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="385.2" y1="353.4" x2="385.2" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="558.8" y1="353.4" x2="558.8" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="633.2" y1="353.4" x2="633.2" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="701.4" y1="353.4" x2="701.4" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="723.1" y1="353.4" x2="723.1" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="862.6" y1="353.4" x2="862.6" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="887.4" y1="353.4" x2="887.4" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="1054.8" y1="353.4" x2="1054.8" y2="1046.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="371.4" x2="1072.8" y2="371.4" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="470.6" x2="1072.8" y2="470.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="532.6" x2="1072.8" y2="532.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="594.6" x2="1072.8" y2="594.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="681.4" x2="1072.8" y2="681.4" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="718.6" x2="1072.8" y2="718.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="867.4" x2="1072.8" y2="867.4" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
+<line x1="367.2" y1="1028.6" x2="1072.8" y2="1028.6" stroke="#334155" stroke-width="0.5" stroke-dasharray="6,4,1.5,4"/>
 </g>
 <g id="pavimentos-estancias">
-<rect x="701.4" y="421.0" width="161.2" height="161.2" fill="url(#hatch-void-patio)" stroke="#10b981" stroke-width="1.8"/>
-<line x1="701.4" y1="421.0" x2="862.6" y2="582.2" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
-<line x1="862.6" y1="421.0" x2="701.4" y2="582.2" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
-<circle cx="782.0" cy="501.6" r="40.3" fill="#b91c1c" fill-opacity="0.25" stroke="#ef4444" stroke-width="0.9" stroke-dasharray="3,2"/>
-<circle cx="782.0" cy="501.6" r="13.6" fill="#451a03" stroke="#78350f" stroke-width="0.8"/>
-<text x="782.0" y="554.3" fill="#a7f3d0" font-family="monospace" font-size="6.0" font-weight="700" text-anchor="middle">Acer palmatum</text>
-<rect x="701.4" y="582.2" width="161.2" height="62.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="558.8" y="421.0" width="74.4" height="223.2" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="633.2" y="421.0" width="68.2" height="223.2" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<line x1="635.2" y1="436.9" x2="699.4" y2="436.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="452.9" x2="699.4" y2="452.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="468.8" x2="699.4" y2="468.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="484.8" x2="699.4" y2="484.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="500.7" x2="699.4" y2="500.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="516.7" x2="699.4" y2="516.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="532.6" x2="699.4" y2="532.6" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="548.5" x2="699.4" y2="548.5" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="564.5" x2="699.4" y2="564.5" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="580.4" x2="699.4" y2="580.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="596.4" x2="699.4" y2="596.4" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="612.3" x2="699.4" y2="612.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<line x1="635.2" y1="628.3" x2="699.4" y2="628.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
-<circle cx="667.3" cy="440.1" r="3.2" fill="#fbbf24"/>
-<line x1="667.3" y1="440.1" x2="667.3" y2="625.1" stroke="#fbbf24" stroke-width="1.4"/>
-<polygon points="667.3,629.1 662.8,621.1 671.8,621.1" fill="#fbbf24"/>
-<rect x="649.3" y="607.1" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>
-<text x="667.3" y="614.3" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">BAJA ↓</text>
-<rect x="385.2" y="421.0" width="173.6" height="210.8" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="385.2" y="631.8" width="173.6" height="136.4" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="558.8" y="644.2" width="303.8" height="124.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="385.2" y="768.2" width="229.4" height="210.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="614.6" y="768.2" width="192.2" height="210.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="806.8" y="768.2" width="248.0" height="210.8" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
-<rect x="862.6" y="644.2" width="192.2" height="124.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
-<rect x="862.6" y="520.2" width="192.2" height="124.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="701.4" y="371.4" width="161.2" height="161.2" fill="url(#hatch-void-patio)" stroke="#10b981" stroke-width="1.8"/>
+<line x1="701.4" y1="371.4" x2="862.6" y2="532.6" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
+<line x1="862.6" y1="371.4" x2="701.4" y2="532.6" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>
+<circle cx="782.0" cy="452.0" r="40.3" fill="#b91c1c" fill-opacity="0.25" stroke="#ef4444" stroke-width="0.9" stroke-dasharray="3,2"/>
+<circle cx="782.0" cy="452.0" r="13.6" fill="#451a03" stroke="#78350f" stroke-width="0.8"/>
+<text x="782.0" y="504.7" fill="#a7f3d0" font-family="monospace" font-size="6.0" font-weight="700" text-anchor="middle">Acer palmatum</text>
+<rect x="701.4" y="532.6" width="161.2" height="62.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="558.8" y="371.4" width="74.4" height="223.2" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="633.2" y="371.4" width="68.2" height="223.2" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<line x1="635.2" y1="387.3" x2="699.4" y2="387.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="403.3" x2="699.4" y2="403.3" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="419.2" x2="699.4" y2="419.2" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="435.2" x2="699.4" y2="435.2" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="451.1" x2="699.4" y2="451.1" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="467.1" x2="699.4" y2="467.1" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="483.0" x2="699.4" y2="483.0" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="498.9" x2="699.4" y2="498.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="514.9" x2="699.4" y2="514.9" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="530.8" x2="699.4" y2="530.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="546.8" x2="699.4" y2="546.8" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="562.7" x2="699.4" y2="562.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<line x1="635.2" y1="578.7" x2="699.4" y2="578.7" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>
+<circle cx="667.3" cy="390.5" r="3.2" fill="#fbbf24"/>
+<line x1="667.3" y1="390.5" x2="667.3" y2="575.5" stroke="#fbbf24" stroke-width="1.4"/>
+<polygon points="667.3,579.5 662.8,571.5 671.8,571.5" fill="#fbbf24"/>
+<rect x="649.3" y="557.5" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>
+<text x="667.3" y="564.7" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">BAJA ↓</text>
+<rect x="385.2" y="371.4" width="173.6" height="310.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="558.8" y="594.6" width="303.8" height="124.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="385.2" y="867.4" width="173.6" height="161.2" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="385.2" y="681.4" width="173.6" height="186.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="558.8" y="718.6" width="164.3" height="310.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="723.1" y="718.6" width="164.3" height="310.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="887.4" y="718.6" width="167.4" height="310.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
+<rect x="862.6" y="594.6" width="192.2" height="124.0" fill="#0b1324" stroke="#475569" stroke-width="0.8"/>
+<rect x="862.6" y="470.6" width="192.2" height="124.0" fill="url(#hatch-tile)" stroke="#0284c7" stroke-width="0.8"/>
 </g>
 <g id="muros-y-cerramientos">
-<rect x="701.4" y="421.0" width="161.2" height="161.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="701.4" y="582.2" width="161.2" height="62.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="558.8" y="421.0" width="74.4" height="223.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="633.2" y="421.0" width="68.2" height="223.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="385.2" y="421.0" width="173.6" height="210.8" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="385.2" y="631.8" width="173.6" height="136.4" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="558.8" y="644.2" width="303.8" height="124.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="385.2" y="768.2" width="229.4" height="210.8" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="614.6" y="768.2" width="192.2" height="210.8" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="806.8" y="768.2" width="248.0" height="210.8" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="862.6" y="644.2" width="192.2" height="124.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
-<rect x="862.6" y="520.2" width="192.2" height="124.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="701.4" y="371.4" width="161.2" height="161.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="701.4" y="532.6" width="161.2" height="62.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="558.8" y="371.4" width="74.4" height="223.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="633.2" y="371.4" width="68.2" height="223.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="385.2" y="371.4" width="173.6" height="310.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="558.8" y="594.6" width="303.8" height="124.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="385.2" y="867.4" width="173.6" height="161.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="385.2" y="681.4" width="173.6" height="186.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="558.8" y="718.6" width="164.3" height="310.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="723.1" y="718.6" width="164.3" height="310.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="887.4" y="718.6" width="167.4" height="310.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="862.6" y="594.6" width="192.2" height="124.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="862.6" y="470.6" width="192.2" height="124.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
 </g>
 <g id="layer-carpinterias">
-<line x1="558.8" y1="644.2" x2="633.2" y2="644.2" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="558.8" y1="644.2" x2="633.2" y2="644.2" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="701.4" y1="644.2" x2="862.6" y2="644.2" stroke="#0b1324" stroke-width="4.2"/>
-<line x1="701.4" y1="644.2" x2="862.6" y2="644.2" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
-<line x1="558.8" y1="693.8" x2="558.8" y2="746.5" stroke="#070b14" stroke-width="3.6"/>
-<line x1="558.8" y1="693.8" x2="506.1" y2="693.8" stroke="#34d399" stroke-width="1.6"/>
-<path d="M 558.8,746.5 A 52.7,52.7 0 0,1 506.1,693.8" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="558.8" y="717.1" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-11</text>
-<line x1="558.8" y1="560.5" x2="558.8" y2="613.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="558.8" y1="560.5" x2="506.1" y2="560.5" stroke="#34d399" stroke-width="1.6"/>
-<path d="M 558.8,613.2 A 52.7,52.7 0 0,1 506.1,560.5" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="558.8" y="583.9" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-12</text>
-<line x1="560.7" y1="768.2" x2="613.4" y2="768.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="560.7" y1="768.2" x2="560.7" y2="820.9" stroke="#34d399" stroke-width="1.6"/>
-<path d="M 613.4,768.2 A 52.7,52.7 0 0,1 560.7,820.9" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="587.0" y="765.2" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-13</text>
-<line x1="682.8" y1="768.2" x2="735.5" y2="768.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="682.8" y1="768.2" x2="682.8" y2="820.9" stroke="#34d399" stroke-width="1.6"/>
-<path d="M 735.5,768.2 A 52.7,52.7 0 0,1 682.8,820.9" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="709.2" y="765.2" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-14</text>
-<line x1="808.7" y1="768.2" x2="861.4" y2="768.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="808.7" y1="768.2" x2="808.7" y2="820.9" stroke="#34d399" stroke-width="1.6"/>
-<path d="M 861.4,768.2 A 52.7,52.7 0 0,1 808.7,820.9" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
-<text x="835.0" y="765.2" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-15</text>
-<line x1="927.7" y1="768.2" x2="989.7" y2="768.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="927.7" y1="766.2" x2="962.7" y2="766.2" stroke="#2dd4bf" stroke-width="1.6"/>
-<line x1="954.7" y1="770.2" x2="989.7" y2="770.2" stroke="#2dd4bf" stroke-width="1.6"/>
-<text x="958.7" y="764.2" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-16</text>
-<line x1="927.7" y1="644.2" x2="989.7" y2="644.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="927.7" y1="642.2" x2="962.7" y2="642.2" stroke="#2dd4bf" stroke-width="1.6"/>
-<line x1="954.7" y1="646.2" x2="989.7" y2="646.2" stroke="#2dd4bf" stroke-width="1.6"/>
-<text x="958.7" y="640.2" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-17</text>
-<line x1="385.2" y1="470.6" x2="385.2" y2="582.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="383.0" y1="470.6" x2="383.0" y2="582.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="387.4" y1="470.6" x2="387.4" y2="582.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="385.2" y1="470.6" x2="385.2" y2="582.2" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="385.2" y="521.9" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-11</text>
-<line x1="422.4" y1="421.0" x2="521.6" y2="421.0" stroke="#070b14" stroke-width="3.6"/>
-<line x1="422.4" y1="418.8" x2="521.6" y2="418.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="422.4" y1="423.2" x2="521.6" y2="423.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="422.4" y1="421.0" x2="521.6" y2="421.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="472.0" y="416.5" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-11N</text>
-<line x1="385.2" y1="662.8" x2="385.2" y2="737.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="383.0" y1="662.8" x2="383.0" y2="737.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="387.4" y1="662.8" x2="387.4" y2="737.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="385.2" y1="662.8" x2="385.2" y2="737.2" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="385.2" y="695.5" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-12</text>
-<line x1="385.2" y1="830.2" x2="385.2" y2="917.0" stroke="#070b14" stroke-width="3.6"/>
-<line x1="383.0" y1="830.2" x2="383.0" y2="917.0" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="387.4" y1="830.2" x2="387.4" y2="917.0" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="385.2" y1="830.2" x2="385.2" y2="917.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="385.2" y="869.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-13</text>
-<line x1="425.5" y1="979.0" x2="574.3" y2="979.0" stroke="#070b14" stroke-width="3.6"/>
-<line x1="425.5" y1="976.8" x2="574.3" y2="976.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="425.5" y1="981.2" x2="574.3" y2="981.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="425.5" y1="979.0" x2="574.3" y2="979.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="499.9" y="974.5" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-14</text>
-<line x1="642.5" y1="979.0" x2="778.9" y2="979.0" stroke="#070b14" stroke-width="3.6"/>
-<line x1="642.5" y1="976.8" x2="778.9" y2="976.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="642.5" y1="981.2" x2="778.9" y2="981.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="642.5" y1="979.0" x2="778.9" y2="979.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="710.7" y="974.5" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-15</text>
-<line x1="856.4" y1="979.0" x2="1005.2" y2="979.0" stroke="#070b14" stroke-width="3.6"/>
-<line x1="856.4" y1="976.8" x2="1005.2" y2="976.8" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="856.4" y1="981.2" x2="1005.2" y2="981.2" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="856.4" y1="979.0" x2="1005.2" y2="979.0" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="930.8" y="974.5" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-16</text>
-<line x1="1054.8" y1="672.1" x2="1054.8" y2="740.3" stroke="#070b14" stroke-width="3.6"/>
-<line x1="1052.6" y1="672.1" x2="1052.6" y2="740.3" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="1057.0" y1="672.1" x2="1057.0" y2="740.3" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="1054.8" y1="672.1" x2="1054.8" y2="740.3" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="1054.8" y="701.7" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-17</text>
-<line x1="1054.8" y1="548.1" x2="1054.8" y2="616.3" stroke="#070b14" stroke-width="3.6"/>
-<line x1="1052.6" y1="548.1" x2="1052.6" y2="616.3" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="1057.0" y1="548.1" x2="1057.0" y2="616.3" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="1054.8" y1="548.1" x2="1054.8" y2="616.3" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="1054.8" y="577.7" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-18</text>
-<line x1="707.6" y1="582.2" x2="856.4" y2="582.2" stroke="#070b14" stroke-width="3.6"/>
-<line x1="707.6" y1="580.0" x2="856.4" y2="580.0" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="707.6" y1="584.4" x2="856.4" y2="584.4" stroke="#38bdf8" stroke-width="1.4"/>
-<line x1="707.6" y1="582.2" x2="856.4" y2="582.2" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
-<text x="782.0" y="577.7" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-19</text>
+<line x1="558.8" y1="594.6" x2="633.2" y2="594.6" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="558.8" y1="594.6" x2="633.2" y2="594.6" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="701.4" y1="594.6" x2="862.6" y2="594.6" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="701.4" y1="594.6" x2="862.6" y2="594.6" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="558.8" y1="681.4" x2="558.8" y2="718.6" stroke="#0b1324" stroke-width="4.2"/>
+<line x1="558.8" y1="681.4" x2="558.8" y2="718.6" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>
+<line x1="456.5" y1="867.4" x2="509.2" y2="867.4" stroke="#070b14" stroke-width="3.6"/>
+<line x1="456.5" y1="867.4" x2="456.5" y2="920.1" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 509.2,867.4 A 52.7,52.7 0 0,1 456.5,920.1" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="482.8" y="864.4" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-11</text>
+<line x1="558.8" y1="510.9" x2="558.8" y2="563.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="558.8" y1="510.9" x2="506.1" y2="510.9" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 558.8,563.6 A 52.7,52.7 0 0,1 506.1,510.9" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="558.8" y="534.2" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-12</text>
+<line x1="568.1" y1="718.6" x2="620.8" y2="718.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="568.1" y1="718.6" x2="568.1" y2="771.3" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 620.8,718.6 A 52.7,52.7 0 0,1 568.1,771.3" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="594.4" y="715.6" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-13</text>
+<line x1="735.5" y1="718.6" x2="788.2" y2="718.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="735.5" y1="718.6" x2="735.5" y2="771.3" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 788.2,718.6 A 52.7,52.7 0 0,1 735.5,771.3" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="761.8" y="715.6" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-14</text>
+<line x1="896.7" y1="718.6" x2="949.4" y2="718.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="896.7" y1="718.6" x2="896.7" y2="771.3" stroke="#34d399" stroke-width="1.6"/>
+<path d="M 949.4,718.6 A 52.7,52.7 0 0,1 896.7,771.3" fill="none" stroke="#34d399" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>
+<text x="923.0" y="715.6" fill="#34d399" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-15</text>
+<line x1="927.7" y1="718.6" x2="989.7" y2="718.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="927.7" y1="716.6" x2="962.7" y2="716.6" stroke="#2dd4bf" stroke-width="1.6"/>
+<line x1="954.7" y1="720.6" x2="989.7" y2="720.6" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="958.7" y="714.6" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-16</text>
+<line x1="927.7" y1="594.6" x2="989.7" y2="594.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="927.7" y1="592.6" x2="962.7" y2="592.6" stroke="#2dd4bf" stroke-width="1.6"/>
+<line x1="954.7" y1="596.6" x2="989.7" y2="596.6" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="958.7" y="590.6" fill="#2dd4bf" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">P-17</text>
+<line x1="385.2" y1="445.8" x2="385.2" y2="569.8" stroke="#070b14" stroke-width="3.6"/>
+<line x1="383.0" y1="445.8" x2="383.0" y2="569.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="387.4" y1="445.8" x2="387.4" y2="569.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="385.2" y1="445.8" x2="385.2" y2="569.8" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="385.2" y="503.3" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-11</text>
+<line x1="422.4" y1="371.4" x2="521.6" y2="371.4" stroke="#070b14" stroke-width="3.6"/>
+<line x1="422.4" y1="369.2" x2="521.6" y2="369.2" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="422.4" y1="373.6" x2="521.6" y2="373.6" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="422.4" y1="371.4" x2="521.6" y2="371.4" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="472.0" y="366.9" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-11N</text>
+<line x1="385.2" y1="917.0" x2="385.2" y2="991.4" stroke="#070b14" stroke-width="3.6"/>
+<line x1="383.0" y1="917.0" x2="383.0" y2="991.4" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="387.4" y1="917.0" x2="387.4" y2="991.4" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="385.2" y1="917.0" x2="385.2" y2="991.4" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="385.2" y="949.7" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-12</text>
+<line x1="385.2" y1="731.0" x2="385.2" y2="817.8" stroke="#070b14" stroke-width="3.6"/>
+<line x1="383.0" y1="731.0" x2="383.0" y2="817.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="387.4" y1="731.0" x2="387.4" y2="817.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="385.2" y1="731.0" x2="385.2" y2="817.8" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="385.2" y="769.9" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-13</text>
+<line x1="586.7" y1="1028.6" x2="698.3" y2="1028.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="586.7" y1="1026.4" x2="698.3" y2="1026.4" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="586.7" y1="1030.8" x2="698.3" y2="1030.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="586.7" y1="1028.6" x2="698.3" y2="1028.6" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="642.5" y="1024.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-14</text>
+<line x1="747.9" y1="1028.6" x2="859.5" y2="1028.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="747.9" y1="1026.4" x2="859.5" y2="1026.4" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="747.9" y1="1030.8" x2="859.5" y2="1030.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="747.9" y1="1028.6" x2="859.5" y2="1028.6" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="803.7" y="1024.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-15</text>
+<line x1="915.3" y1="1028.6" x2="1026.9" y2="1028.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="915.3" y1="1026.4" x2="1026.9" y2="1026.4" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="915.3" y1="1030.8" x2="1026.9" y2="1030.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="915.3" y1="1028.6" x2="1026.9" y2="1028.6" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="971.1" y="1024.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-16</text>
+<line x1="1054.8" y1="622.5" x2="1054.8" y2="690.7" stroke="#070b14" stroke-width="3.6"/>
+<line x1="1052.6" y1="622.5" x2="1052.6" y2="690.7" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="1057.0" y1="622.5" x2="1057.0" y2="690.7" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="1054.8" y1="622.5" x2="1054.8" y2="690.7" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="1054.8" y="652.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-17</text>
+<line x1="1054.8" y1="498.5" x2="1054.8" y2="566.7" stroke="#070b14" stroke-width="3.6"/>
+<line x1="1052.6" y1="498.5" x2="1052.6" y2="566.7" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="1057.0" y1="498.5" x2="1057.0" y2="566.7" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="1054.8" y1="498.5" x2="1054.8" y2="566.7" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="1054.8" y="528.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-18</text>
+<line x1="707.6" y1="532.6" x2="856.4" y2="532.6" stroke="#070b14" stroke-width="3.6"/>
+<line x1="707.6" y1="530.4" x2="856.4" y2="530.4" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="707.6" y1="534.8" x2="856.4" y2="534.8" stroke="#38bdf8" stroke-width="1.4"/>
+<line x1="707.6" y1="532.6" x2="856.4" y2="532.6" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
+<text x="782.0" y="528.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-19</text>
 </g>
 <g id="sellos-estancias">
-<rect x="760.0" y="433.9" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#10b981" stroke-width="0.7"/>
-<text x="782.0" y="441.6" fill="#10b981" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-07</text>
-<text x="782.0" y="452.4" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Patio Claustro Abier…</text>
-<text x="782.0" y="461.9" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.76 m²</text>
-<rect x="760.0" y="598.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="782.0" y="605.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-07B</text>
-<text x="782.0" y="616.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Paso Sur Cla…</text>
-<text x="782.0" y="626.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">2.60 m²</text>
-<rect x="574.0" y="489.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="596.0" y="497.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-09</text>
-<text x="596.0" y="508.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Norte / Acce…</text>
-<text x="596.0" y="517.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">4.32 m²</text>
-<rect x="645.3" y="489.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="667.3" y="497.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-12</text>
-<text x="667.3" y="508.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Hueco y Desembarco E…</text>
-<text x="667.3" y="517.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">3.96 m²</text>
+<rect x="760.0" y="384.3" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#10b981" stroke-width="0.7"/>
+<text x="782.0" y="392.0" fill="#10b981" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-07</text>
+<text x="782.0" y="402.8" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Patio Claustro Abier…</text>
+<text x="782.0" y="412.3" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.76 m²</text>
+<rect x="760.0" y="548.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="782.0" y="556.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-07B</text>
+<text x="782.0" y="567.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Paso Sur Cla…</text>
+<text x="782.0" y="576.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">2.60 m²</text>
+<rect x="574.0" y="440.1" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="596.0" y="447.8" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-09</text>
+<text x="596.0" y="458.6" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Norte / Acce…</text>
+<text x="596.0" y="468.1" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">4.32 m²</text>
+<rect x="645.3" y="440.1" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="667.3" y="447.8" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-12</text>
+<text x="667.3" y="458.6" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Hueco y Desembarco E…</text>
+<text x="667.3" y="468.1" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">3.96 m²</text>
 <rect x="450.0" y="483.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
 <text x="472.0" y="491.2" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-25</text>
-<text x="472.0" y="502.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Dormitorio 4 / Invit…</text>
-<text x="472.0" y="511.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">9.52 m²</text>
-<rect x="450.0" y="685.0" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="472.0" y="692.7" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-19</text>
-<text x="472.0" y="703.5" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Compartido Hijo…</text>
-<text x="472.0" y="713.0" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.16 m²</text>
-<rect x="688.7" y="691.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="710.7" y="698.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-16</text>
-<text x="710.7" y="709.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Distribuidor…</text>
-<text x="710.7" y="719.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">9.80 m²</text>
-<rect x="477.9" y="830.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="499.9" y="838.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-17</text>
-<text x="499.9" y="849.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Dormitorio Infantil …</text>
-<text x="499.9" y="858.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">12.58 m²</text>
-<rect x="688.7" y="830.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="710.7" y="838.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-18</text>
-<text x="710.7" y="849.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Dormitorio Infantil …</text>
-<text x="710.7" y="858.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">10.54 m²</text>
-<rect x="908.8" y="830.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="930.8" y="838.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-20</text>
-<text x="930.8" y="849.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Master Suite Matrimo…</text>
-<text x="930.8" y="858.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">13.60 m²</text>
-<rect x="936.7" y="691.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="958.7" y="698.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-21</text>
-<text x="958.7" y="709.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Vestidor Suite Optim…</text>
-<text x="958.7" y="719.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.20 m²</text>
-<rect x="936.7" y="567.2" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
-<text x="958.7" y="574.9" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-22</text>
-<text x="958.7" y="585.7" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Privado Suite O…</text>
-<text x="958.7" y="595.2" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.20 m²</text>
+<text x="472.0" y="502.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Dormitorio 4 / Sala …</text>
+<text x="472.0" y="511.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">14.00 m²</text>
+<rect x="688.7" y="641.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="710.7" y="649.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-16</text>
+<text x="710.7" y="660.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Galería Distribuidor…</text>
+<text x="710.7" y="669.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">9.80 m²</text>
+<rect x="450.0" y="933.0" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="472.0" y="940.7" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-19</text>
+<text x="472.0" y="951.5" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Compartido Hijo…</text>
+<text x="472.0" y="961.0" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">7.28 m²</text>
+<rect x="450.0" y="731.5" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="472.0" y="739.2" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-19B</text>
+<text x="472.0" y="750.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Distribuidor / Paso …</text>
+<text x="472.0" y="759.5" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">8.40 m²</text>
+<rect x="619.0" y="830.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="641.0" y="838.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-17</text>
+<text x="641.0" y="849.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Dormitorio Infantil …</text>
+<text x="641.0" y="858.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">13.25 m²</text>
+<rect x="783.2" y="830.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="805.2" y="838.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-18</text>
+<text x="805.2" y="849.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Dormitorio Infantil …</text>
+<text x="805.2" y="858.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">13.25 m²</text>
+<rect x="949.1" y="830.7" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="971.1" y="838.4" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-20</text>
+<text x="971.1" y="849.2" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Master Suite Matrimo…</text>
+<text x="971.1" y="858.7" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">13.50 m²</text>
+<rect x="936.7" y="641.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="958.7" y="649.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-21</text>
+<text x="958.7" y="660.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Vestidor Suite Optim…</text>
+<text x="958.7" y="669.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.20 m²</text>
+<rect x="936.7" y="517.6" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-width="0.7"/>
+<text x="958.7" y="525.3" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-22</text>
+<text x="958.7" y="536.1" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="7.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.4" paint-order="stroke">Baño Privado Suite O…</text>
+<text x="958.7" y="545.6" fill="#7dd3fc" font-family="monospace" font-size="6.2" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.2" paint-order="stroke">6.20 m²</text>
 </g>
 <g id="layer-electricidad">
-<polyline points="896.7,545.0 896.7,665.9 828.5,665.9" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.85"/>
-<polyline points="828.5,665.9 828.5,749.6 499.9,749.6" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.85"/>
-<polyline points="896.7,545.0 828.5,665.9 710.7,665.9" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="2.5,2.5" opacity="0.85"/>
-<rect x="816.5" y="659.4" width="24.0" height="13.0" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
-<polygon points="816.5,659.4 840.5,659.4 816.5,672.4" fill="#facc15"/>
-<text x="828.5" y="656.4" fill="#fde047" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">SUB-P1</text>
-<circle cx="472.0" cy="532.6" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="468.4" y1="529.0" x2="475.6" y2="536.2" stroke="#facc15" stroke-width="1.1"/>
-<line x1="468.4" y1="536.2" x2="475.6" y2="529.0" stroke="#facc15" stroke-width="1.1"/>
-<text x="479.0" y="528.6" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-21</text>
-<circle cx="958.7" cy="582.2" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="955.1" y1="578.6" x2="962.3" y2="585.8" stroke="#facc15" stroke-width="1.1"/>
-<line x1="955.1" y1="585.8" x2="962.3" y2="578.6" stroke="#facc15" stroke-width="1.1"/>
-<text x="965.7" y="578.2" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-22</text>
-<circle cx="472.0" cy="700.0" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="468.4" y1="696.4" x2="475.6" y2="703.6" stroke="#facc15" stroke-width="1.1"/>
-<line x1="468.4" y1="703.6" x2="475.6" y2="696.4" stroke="#facc15" stroke-width="1.1"/>
-<text x="479.0" y="696.0" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-23</text>
-<circle cx="710.7" cy="706.2" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="707.1" y1="702.6" x2="714.3" y2="709.8" stroke="#facc15" stroke-width="1.1"/>
-<line x1="707.1" y1="709.8" x2="714.3" y2="702.6" stroke="#facc15" stroke-width="1.1"/>
-<text x="717.7" y="702.2" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-24</text>
-<circle cx="958.7" cy="706.2" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="955.1" y1="702.6" x2="962.3" y2="709.8" stroke="#facc15" stroke-width="1.1"/>
-<line x1="955.1" y1="709.8" x2="962.3" y2="702.6" stroke="#facc15" stroke-width="1.1"/>
-<text x="965.7" y="702.2" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-25</text>
-<circle cx="499.9" cy="879.8" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="496.3" y1="876.2" x2="503.5" y2="883.4" stroke="#facc15" stroke-width="1.1"/>
-<line x1="496.3" y1="883.4" x2="503.5" y2="876.2" stroke="#facc15" stroke-width="1.1"/>
-<text x="506.9" y="875.8" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-26</text>
-<circle cx="710.7" cy="879.8" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="707.1" y1="876.2" x2="714.3" y2="883.4" stroke="#facc15" stroke-width="1.1"/>
-<line x1="707.1" y1="883.4" x2="714.3" y2="876.2" stroke="#facc15" stroke-width="1.1"/>
-<text x="717.7" y="875.8" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-27</text>
-<circle cx="930.8" cy="879.8" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
-<line x1="927.2" y1="876.2" x2="934.4" y2="883.4" stroke="#facc15" stroke-width="1.1"/>
-<line x1="927.2" y1="883.4" x2="934.4" y2="876.2" stroke="#facc15" stroke-width="1.1"/>
-<text x="937.8" y="875.8" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-28</text>
-<path d="M 402.4,551.2 A 4.5,4.5 0 0,1 411.4,551.2" fill="none" stroke="#fb923c" stroke-width="1.3"/>
-<line x1="406.9" y1="546.7" x2="406.9" y2="543.7" stroke="#fb923c" stroke-width="1.1"/>
-<line x1="402.4" y1="551.2" x2="411.4" y2="551.2" stroke="#fb923c" stroke-width="1.1"/>
-<text x="406.9" y="558.7" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-21</text>
-<path d="M 1025.5,582.2 A 4.5,4.5 0 0,1 1034.5,582.2" fill="none" stroke="#fb923c" stroke-width="1.3"/>
-<line x1="1030.0" y1="577.7" x2="1030.0" y2="574.7" stroke="#fb923c" stroke-width="1.1"/>
-<line x1="1025.5" y1="582.2" x2="1034.5" y2="582.2" stroke="#fb923c" stroke-width="1.1"/>
-<text x="1030.0" y="589.7" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-22</text>
-<path d="M 402.4,718.6 A 4.5,4.5 0 0,1 411.4,718.6" fill="none" stroke="#fb923c" stroke-width="1.3"/>
-<line x1="406.9" y1="714.1" x2="406.9" y2="711.1" stroke="#fb923c" stroke-width="1.1"/>
-<line x1="402.4" y1="718.6" x2="411.4" y2="718.6" stroke="#fb923c" stroke-width="1.1"/>
-<text x="406.9" y="726.1" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-23</text>
-<path d="M 402.4,830.2 A 4.5,4.5 0 0,1 411.4,830.2" fill="none" stroke="#fb923c" stroke-width="1.3"/>
-<line x1="406.9" y1="825.7" x2="406.9" y2="822.7" stroke="#fb923c" stroke-width="1.1"/>
-<line x1="402.4" y1="830.2" x2="411.4" y2="830.2" stroke="#fb923c" stroke-width="1.1"/>
-<text x="406.9" y="837.7" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-24</text>
-<path d="M 631.8,830.2 A 4.5,4.5 0 0,1 640.8,830.2" fill="none" stroke="#fb923c" stroke-width="1.3"/>
-<line x1="636.3" y1="825.7" x2="636.3" y2="822.7" stroke="#fb923c" stroke-width="1.1"/>
-<line x1="631.8" y1="830.2" x2="640.8" y2="830.2" stroke="#fb923c" stroke-width="1.1"/>
-<text x="636.3" y="837.7" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-25</text>
-<path d="M 1025.5,842.6 A 4.5,4.5 0 0,1 1034.5,842.6" fill="none" stroke="#fb923c" stroke-width="1.3"/>
-<line x1="1030.0" y1="838.1" x2="1030.0" y2="835.1" stroke="#fb923c" stroke-width="1.1"/>
-<line x1="1025.5" y1="842.6" x2="1034.5" y2="842.6" stroke="#fb923c" stroke-width="1.1"/>
-<text x="1030.0" y="850.1" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-26</text>
-<polygon points="406.9,595.3 401.9,604.8 411.9,604.8" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
-<text x="406.9" y="611.8" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-21</text>
-<polygon points="710.7,660.4 705.7,669.9 715.7,669.9" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
-<text x="710.7" y="676.9" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">AP-P1</text>
-<polygon points="406.9,899.1 401.9,908.6 411.9,908.6" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
-<text x="406.9" y="915.6" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-23</text>
-<polygon points="636.3,899.1 631.3,908.6 641.3,908.6" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
-<text x="636.3" y="915.6" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-24</text>
-<polygon points="831.6,899.1 826.6,908.6 836.6,908.6" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
-<text x="831.6" y="915.6" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-25</text>
+<polyline points="896.7,495.4 896.7,616.3 828.5,616.3" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.85"/>
+<polyline points="828.5,616.3 828.5,700.0 472.0,700.0" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.85"/>
+<polyline points="896.7,495.4 828.5,616.3 710.7,616.3" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="2.5,2.5" opacity="0.85"/>
+<rect x="816.5" y="609.8" width="24.0" height="13.0" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+<polygon points="816.5,609.8 840.5,609.8 816.5,622.8" fill="#facc15"/>
+<text x="828.5" y="606.8" fill="#fde047" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2" paint-order="stroke">SUB-P1</text>
+<circle cx="472.0" cy="526.4" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="468.4" y1="522.8" x2="475.6" y2="530.0" stroke="#facc15" stroke-width="1.1"/>
+<line x1="468.4" y1="530.0" x2="475.6" y2="522.8" stroke="#facc15" stroke-width="1.1"/>
+<text x="479.0" y="522.4" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-21</text>
+<circle cx="958.7" cy="532.6" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="955.1" y1="529.0" x2="962.3" y2="536.2" stroke="#facc15" stroke-width="1.1"/>
+<line x1="955.1" y1="536.2" x2="962.3" y2="529.0" stroke="#facc15" stroke-width="1.1"/>
+<text x="965.7" y="528.6" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-22</text>
+<circle cx="472.0" cy="948.0" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="468.4" y1="944.4" x2="475.6" y2="951.6" stroke="#facc15" stroke-width="1.1"/>
+<line x1="468.4" y1="951.6" x2="475.6" y2="944.4" stroke="#facc15" stroke-width="1.1"/>
+<text x="479.0" y="944.0" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-23</text>
+<circle cx="472.0" cy="774.4" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="468.4" y1="770.8" x2="475.6" y2="778.0" stroke="#facc15" stroke-width="1.1"/>
+<line x1="468.4" y1="778.0" x2="475.6" y2="770.8" stroke="#facc15" stroke-width="1.1"/>
+<text x="479.0" y="770.4" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-23B</text>
+<circle cx="710.7" cy="656.6" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="707.1" y1="653.0" x2="714.3" y2="660.2" stroke="#facc15" stroke-width="1.1"/>
+<line x1="707.1" y1="660.2" x2="714.3" y2="653.0" stroke="#facc15" stroke-width="1.1"/>
+<text x="717.7" y="652.6" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-24</text>
+<circle cx="958.7" cy="656.6" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="955.1" y1="653.0" x2="962.3" y2="660.2" stroke="#facc15" stroke-width="1.1"/>
+<line x1="955.1" y1="660.2" x2="962.3" y2="653.0" stroke="#facc15" stroke-width="1.1"/>
+<text x="965.7" y="652.6" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-25</text>
+<circle cx="639.4" cy="873.6" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="635.8" y1="870.0" x2="643.0" y2="877.2" stroke="#facc15" stroke-width="1.1"/>
+<line x1="635.8" y1="877.2" x2="643.0" y2="870.0" stroke="#facc15" stroke-width="1.1"/>
+<text x="646.4" y="869.6" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-26</text>
+<circle cx="803.7" cy="873.6" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="800.1" y1="870.0" x2="807.3" y2="877.2" stroke="#facc15" stroke-width="1.1"/>
+<line x1="800.1" y1="877.2" x2="807.3" y2="870.0" stroke="#facc15" stroke-width="1.1"/>
+<text x="810.7" y="869.6" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-27</text>
+<circle cx="971.1" cy="873.6" r="5.0" fill="#070b14" fill-opacity="0.7" stroke="#facc15" stroke-width="1.2"/>
+<line x1="967.5" y1="870.0" x2="974.7" y2="877.2" stroke="#facc15" stroke-width="1.1"/>
+<line x1="967.5" y1="877.2" x2="974.7" y2="870.0" stroke="#facc15" stroke-width="1.1"/>
+<text x="978.1" y="869.6" fill="#fef08a" font-family="monospace" font-size="5.0" font-weight="700" stroke="#070b14" stroke-width="1.6" paint-order="stroke">L-28</text>
+<path d="M 402.4,526.4 A 4.5,4.5 0 0,1 411.4,526.4" fill="none" stroke="#fb923c" stroke-width="1.3"/>
+<line x1="406.9" y1="521.9" x2="406.9" y2="518.9" stroke="#fb923c" stroke-width="1.1"/>
+<line x1="402.4" y1="526.4" x2="411.4" y2="526.4" stroke="#fb923c" stroke-width="1.1"/>
+<text x="406.9" y="533.9" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-21</text>
+<path d="M 1025.5,532.6 A 4.5,4.5 0 0,1 1034.5,532.6" fill="none" stroke="#fb923c" stroke-width="1.3"/>
+<line x1="1030.0" y1="528.1" x2="1030.0" y2="525.1" stroke="#fb923c" stroke-width="1.1"/>
+<line x1="1025.5" y1="532.6" x2="1034.5" y2="532.6" stroke="#fb923c" stroke-width="1.1"/>
+<text x="1030.0" y="540.1" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-22</text>
+<path d="M 402.4,948.0 A 4.5,4.5 0 0,1 411.4,948.0" fill="none" stroke="#fb923c" stroke-width="1.3"/>
+<line x1="406.9" y1="943.5" x2="406.9" y2="940.5" stroke="#fb923c" stroke-width="1.1"/>
+<line x1="402.4" y1="948.0" x2="411.4" y2="948.0" stroke="#fb923c" stroke-width="1.1"/>
+<text x="406.9" y="955.5" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-23</text>
+<path d="M 576.0,793.0 A 4.5,4.5 0 0,1 585.0,793.0" fill="none" stroke="#fb923c" stroke-width="1.3"/>
+<line x1="580.5" y1="788.5" x2="580.5" y2="785.5" stroke="#fb923c" stroke-width="1.1"/>
+<line x1="576.0" y1="793.0" x2="585.0" y2="793.0" stroke="#fb923c" stroke-width="1.1"/>
+<text x="580.5" y="800.5" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-24</text>
+<path d="M 743.4,793.0 A 4.5,4.5 0 0,1 752.4,793.0" fill="none" stroke="#fb923c" stroke-width="1.3"/>
+<line x1="747.9" y1="788.5" x2="747.9" y2="785.5" stroke="#fb923c" stroke-width="1.1"/>
+<line x1="743.4" y1="793.0" x2="752.4" y2="793.0" stroke="#fb923c" stroke-width="1.1"/>
+<text x="747.9" y="800.5" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-25</text>
+<path d="M 1025.5,793.0 A 4.5,4.5 0 0,1 1034.5,793.0" fill="none" stroke="#fb923c" stroke-width="1.3"/>
+<line x1="1030.0" y1="788.5" x2="1030.0" y2="785.5" stroke="#fb923c" stroke-width="1.1"/>
+<line x1="1025.5" y1="793.0" x2="1034.5" y2="793.0" stroke="#fb923c" stroke-width="1.1"/>
+<text x="1030.0" y="800.5" fill="#fdba74" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">S-26</text>
+<polygon points="406.9,570.5 401.9,580.0 411.9,580.0" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+<text x="406.9" y="587.0" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-21</text>
+<polygon points="710.7,610.8 705.7,620.3 715.7,620.3" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+<text x="710.7" y="627.3" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">AP-P1</text>
+<polygon points="580.5,942.5 575.5,952.0 585.5,952.0" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+<text x="580.5" y="959.0" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-23</text>
+<polygon points="747.9,942.5 742.9,952.0 752.9,952.0" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+<text x="747.9" y="959.0" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-24</text>
+<polygon points="909.1,942.5 904.1,952.0 914.1,952.0" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+<text x="909.1" y="959.0" fill="#6ee7b7" font-family="monospace" font-size="5.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="1.6" paint-order="stroke">RJ45-25</text>
 </g>
 <g id="cuadro-tecnico-y-cajetin">
 <rect x="1384.0" y="28.0" width="508.0" height="1304.0" fill="#0b1120" stroke="#334155" stroke-width="1.0"/>
@@ -331,7 +344,7 @@
 <text x="1832.0" y="108.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">2.60 m²</text>
 <line x1="1394.0" y1="112.0" x2="1882.0" y2="112.0" stroke="#1e293b" stroke-width="0.5"/>
 <text x="1396.0" y="125.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-09</text>
-<text x="1446.0" y="125.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Norte / Acceso Do…</text>
+<text x="1446.0" y="125.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Norte / Acceso Mu…</text>
 <text x="1629.0" y="125.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,8.20)→(7.85,11.80)</text>
 <text x="1766.0" y="125.0" fill="#94a3b8" font-family="monospace" font-size="5.6">1.20×3.60</text>
 <text x="1832.0" y="125.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">4.32 m²</text>
@@ -343,99 +356,105 @@
 <text x="1832.0" y="142.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">3.96 m²</text>
 <line x1="1394.0" y1="146.0" x2="1882.0" y2="146.0" stroke="#1e293b" stroke-width="0.5"/>
 <text x="1396.0" y="159.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-25</text>
-<text x="1446.0" y="159.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Dormitorio 4 / Invitados …</text>
-<text x="1629.0" y="159.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,8.20)→(6.65,11.60)</text>
-<text x="1766.0" y="159.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×3.40</text>
-<text x="1832.0" y="159.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">9.52 m²</text>
+<text x="1446.0" y="159.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Dormitorio 4 / Sala Multi…</text>
+<text x="1629.0" y="159.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,8.20)→(6.65,13.20)</text>
+<text x="1766.0" y="159.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×5.00</text>
+<text x="1832.0" y="159.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">14.00 m²</text>
 <line x1="1394.0" y1="163.0" x2="1882.0" y2="163.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="176.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-19</text>
-<text x="1446.0" y="176.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Baño Compartido Hijos / I…</text>
-<text x="1629.0" y="176.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,11.60)→(6.65,13.80)</text>
-<text x="1766.0" y="176.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×2.20</text>
-<text x="1832.0" y="176.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.16 m²</text>
+<text x="1396.0" y="176.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-16</text>
+<text x="1446.0" y="176.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Distribuidora Cla…</text>
+<text x="1629.0" y="176.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,11.80)→(11.55,13.80)</text>
+<text x="1766.0" y="176.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.90×2.00</text>
+<text x="1832.0" y="176.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">9.80 m²</text>
 <line x1="1394.0" y1="180.0" x2="1882.0" y2="180.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="193.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-16</text>
-<text x="1446.0" y="193.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Galería Distribuidora Cla…</text>
-<text x="1629.0" y="193.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,11.80)→(11.55,13.80)</text>
-<text x="1766.0" y="193.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.90×2.00</text>
-<text x="1832.0" y="193.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">9.80 m²</text>
+<text x="1396.0" y="193.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-19</text>
+<text x="1446.0" y="193.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Baño Compartido Hijos (Su…</text>
+<text x="1629.0" y="193.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,16.20)→(6.65,18.80)</text>
+<text x="1766.0" y="193.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×2.60</text>
+<text x="1832.0" y="193.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">7.28 m²</text>
 <line x1="1394.0" y1="197.0" x2="1882.0" y2="197.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="210.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-17</text>
-<text x="1446.0" y="210.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Dormitorio Infantil Niña …</text>
-<text x="1629.0" y="210.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,13.80)→(7.55,17.20)</text>
-<text x="1766.0" y="210.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.70×3.40</text>
-<text x="1832.0" y="210.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">12.58 m²</text>
+<text x="1396.0" y="210.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-19B</text>
+<text x="1446.0" y="210.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Distribuidor / Paso Baño …</text>
+<text x="1629.0" y="210.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(3.85,13.20)→(6.65,16.20)</text>
+<text x="1766.0" y="210.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.80×3.00</text>
+<text x="1832.0" y="210.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">8.40 m²</text>
 <line x1="1394.0" y1="214.0" x2="1882.0" y2="214.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="227.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-18</text>
-<text x="1446.0" y="227.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Dormitorio Infantil Niño …</text>
-<text x="1629.0" y="227.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(7.55,13.80)→(10.65,17.20)</text>
-<text x="1766.0" y="227.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×3.40</text>
-<text x="1832.0" y="227.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">10.54 m²</text>
+<text x="1396.0" y="227.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-17</text>
+<text x="1446.0" y="227.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Dormitorio Infantil Niña …</text>
+<text x="1629.0" y="227.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(6.65,13.80)→(9.30,18.80)</text>
+<text x="1766.0" y="227.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.65×5.00</text>
+<text x="1832.0" y="227.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">13.25 m²</text>
 <line x1="1394.0" y1="231.0" x2="1882.0" y2="231.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="244.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-20</text>
-<text x="1446.0" y="244.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Master Suite Matrimonio (…</text>
-<text x="1629.0" y="244.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(10.65,13.80)→(14.65,17.20)</text>
-<text x="1766.0" y="244.0" fill="#94a3b8" font-family="monospace" font-size="5.6">4.00×3.40</text>
-<text x="1832.0" y="244.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">13.60 m²</text>
+<text x="1396.0" y="244.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-18</text>
+<text x="1446.0" y="244.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Dormitorio Infantil Niño …</text>
+<text x="1629.0" y="244.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(9.30,13.80)→(11.95,18.80)</text>
+<text x="1766.0" y="244.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.65×5.00</text>
+<text x="1832.0" y="244.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">13.25 m²</text>
 <line x1="1394.0" y1="248.0" x2="1882.0" y2="248.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="261.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-21</text>
-<text x="1446.0" y="261.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Vestidor Suite Optimizado</text>
-<text x="1629.0" y="261.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,11.80)→(14.65,13.80)</text>
-<text x="1766.0" y="261.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×2.00</text>
-<text x="1832.0" y="261.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.20 m²</text>
+<text x="1396.0" y="261.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-20</text>
+<text x="1446.0" y="261.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Master Suite Matrimonio (…</text>
+<text x="1629.0" y="261.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.95,13.80)→(14.65,18.80)</text>
+<text x="1766.0" y="261.0" fill="#94a3b8" font-family="monospace" font-size="5.6">2.70×5.00</text>
+<text x="1832.0" y="261.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">13.50 m²</text>
 <line x1="1394.0" y1="265.0" x2="1882.0" y2="265.0" stroke="#1e293b" stroke-width="0.5"/>
-<text x="1396.0" y="278.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-22</text>
-<text x="1446.0" y="278.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Baño Privado Suite Optimi…</text>
-<text x="1629.0" y="278.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,9.80)→(14.65,11.80)</text>
+<text x="1396.0" y="278.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-21</text>
+<text x="1446.0" y="278.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Vestidor Suite Optimizado</text>
+<text x="1629.0" y="278.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,11.80)→(14.65,13.80)</text>
 <text x="1766.0" y="278.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×2.00</text>
 <text x="1832.0" y="278.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.20 m²</text>
 <line x1="1394.0" y1="282.0" x2="1882.0" y2="282.0" stroke="#1e293b" stroke-width="0.5"/>
-<rect x="1394.0" y="289.0" width="488.0" height="22" fill="#1e293b" rx="4"/>
-<text x="1404.0" y="303.0" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>
-<text x="1872.0" y="303.0" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">85.48 m²</text>
-<rect x="1394.0" y="324.0" width="488.0" height="268" fill="#0f172a" stroke="#334155" stroke-width="0.9" rx="4"/>
-<rect x="1394.0" y="324.0" width="488.0" height="24" fill="#1e293b" rx="4"/>
-<text x="1406.0" y="339.5" fill="#f8fafc" font-family="monospace" font-size="7.8" font-weight="800">LEYENDA DE CAPAS TÉCNICAS SVG (LEÍDAS DEL .MD)</text>
-<line x1="1408.0" y1="363.0" x2="1438.0" y2="363.0" stroke="#38bdf8" stroke-width="1.3"/>
-<line x1="1406.0" y1="366.0" x2="1410.0" y2="360.0" stroke="#38bdf8" stroke-width="1.2"/>
-<line x1="1436.0" y1="366.0" x2="1440.0" y2="360.0" stroke="#38bdf8" stroke-width="1.2"/>
-<text x="1450.0" y="366.0" fill="#38bdf8" font-family="monospace" font-size="7.0" font-weight="800">layer-cotas</text>
-<text x="1562.0" y="366.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Perimetrales totales/parciales e interiores (20 cotas)</text>
-<rect x="1408.0" y="384.0" width="16" height="10" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
-<polygon points="1408.0,384.0 1424.0,384.0 1408.0,394.0" fill="#facc15"/>
-<text x="1450.0" y="392.0" fill="#facc15" font-family="monospace" font-size="7.0" font-weight="800">layer-electricidad</text>
-<text x="1579.0" y="392.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">CGMP, Subcuadro P1, Wallbox VE, Luz, Schuko, RJ45 (20 elem.)</text>
-<circle cx="1414.0" cy="409.0" r="4" fill="none" stroke="#facc15" stroke-width="1.1"/>
-<line x1="1411.0" y1="406.0" x2="1417.0" y2="412.0" stroke="#facc15" stroke-width="1.0"/>
-<line x1="1411.0" y1="412.0" x2="1417.0" y2="406.0" stroke="#facc15" stroke-width="1.0"/>
-<text x="1426.0" y="412.0" fill="#fef08a" font-family="monospace" font-size="6.0">Punto Luz</text>
-<path d="M 1498.0,411.0 A 4,4 0 0,1 1506.0,411.0" fill="none" stroke="#fb923c" stroke-width="1.2"/>
-<line x1="1498.0" y1="411.0" x2="1506.0" y2="411.0" stroke="#fb923c" stroke-width="1.1"/>
-<text x="1512.0" y="412.0" fill="#fdba74" font-family="monospace" font-size="6.0">Schuko 16A</text>
-<polygon points="1594.0,405.0 1590.0,413.0 1598.0,413.0" fill="#064e3b" stroke="#34d399" stroke-width="1.1"/>
-<text x="1604.0" y="412.0" fill="#6ee7b7" font-family="monospace" font-size="6.0">RJ45 Cat 6A / AP Wi-Fi 7</text>
-<rect x="1740.0" y="405.0" width="14" height="9" rx="2" fill="#064e3b" stroke="#4ade80" stroke-width="1.1"/>
-<text x="1760.0" y="412.0" fill="#4ade80" font-family="monospace" font-size="6.0">Wallbox VE 7,4kW</text>
-<rect x="1408.0" y="431.0" width="18" height="12" rx="2" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
-<text x="1450.0" y="440.0" fill="#c084fc" font-family="monospace" font-size="7.0" font-weight="800">layer-aerotermia</text>
-<text x="1579.0" y="440.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Hidrokit 200L, UE Azotea, VMC Zehnder (9 elem.)</text>
-<line x1="1408.0" y1="457.0" x2="1432.0" y2="457.0" stroke="#38bdf8" stroke-width="2.0"/>
-<text x="1438.0" y="460.0" fill="#7dd3fc" font-family="monospace" font-size="6.0">Impulsión VMC (+m³/h)</text>
-<line x1="1579.0" y1="457.0" x2="1603.0" y2="457.0" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5,2"/>
-<text x="1609.0" y="460.0" fill="#fda4af" font-family="monospace" font-size="6.0">Extracción VMC (-m³/h)</text>
-<line x1="1749.0" y1="457.0" x2="1773.0" y2="457.0" stroke="#c084fc" stroke-width="2.4"/>
-<text x="1779.0" y="460.0" fill="#e9d5ff" font-family="monospace" font-size="6.0">Línea Aerotermia</text>
-<rect x="1408.0" y="480.0" width="22" height="10" rx="1.5" fill="#450a0a" stroke="#fb7185" stroke-width="1.2"/>
-<text x="1450.0" y="488.0" fill="#fb7185" font-family="monospace" font-size="7.0" font-weight="800">layer-suelo-radiante</text>
-<text x="1594.0" y="488.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Colectores PB/P1 y circuitos PEX-a (9 zonas)</text>
-<rect x="1408.0" y="500.0" width="18" height="9" fill="#be123c" fill-opacity="0.3" stroke="#fb7185" stroke-width="1.0"/>
-<text x="1432.0" y="508.0" fill="#fda4af" font-family="monospace" font-size="6.0">Paso 10 cm (Baños y Ventanales)</text>
-<rect x="1626.0" y="500.0" width="18" height="9" fill="#b45309" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.0"/>
-<text x="1650.0" y="508.0" fill="#fde68a" font-family="monospace" font-size="6.0">Paso 15 cm (Estancias Generales)</text>
-<rect x="1408.0" y="522.0" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
-<text x="1413.0" y="529.2" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>
-<text x="1426.0" y="530.0" fill="#cbd5e1" font-family="monospace" font-size="6.0">Termostato Zonal (h=1,45 m)</text>
-<text x="1408.0" y="554.0" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>
+<text x="1396.0" y="295.0" fill="#38bdf8" font-family="monospace" font-size="6.2" font-weight="700">PA-22</text>
+<text x="1446.0" y="295.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.2">Baño Privado Suite Optimi…</text>
+<text x="1629.0" y="295.0" fill="#cbd5e1" font-family="monospace" font-size="5.6">(11.55,9.80)→(14.65,11.80)</text>
+<text x="1766.0" y="295.0" fill="#94a3b8" font-family="monospace" font-size="5.6">3.10×2.00</text>
+<text x="1832.0" y="295.0" fill="#34d399" font-family="monospace" font-size="6.2" font-weight="700">6.20 m²</text>
+<line x1="1394.0" y1="299.0" x2="1882.0" y2="299.0" stroke="#1e293b" stroke-width="0.5"/>
+<rect x="1394.0" y="306.0" width="488.0" height="22" fill="#1e293b" rx="4"/>
+<text x="1404.0" y="320.0" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>
+<text x="1872.0" y="320.0" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">102.76 m²</text>
+<rect x="1394.0" y="341.0" width="488.0" height="268" fill="#0f172a" stroke="#334155" stroke-width="0.9" rx="4"/>
+<rect x="1394.0" y="341.0" width="488.0" height="24" fill="#1e293b" rx="4"/>
+<text x="1406.0" y="356.5" fill="#f8fafc" font-family="monospace" font-size="7.8" font-weight="800">LEYENDA DE CAPAS TÉCNICAS SVG (LEÍDAS DEL .MD)</text>
+<line x1="1408.0" y1="380.0" x2="1438.0" y2="380.0" stroke="#38bdf8" stroke-width="1.3"/>
+<line x1="1406.0" y1="383.0" x2="1410.0" y2="377.0" stroke="#38bdf8" stroke-width="1.2"/>
+<line x1="1436.0" y1="383.0" x2="1440.0" y2="377.0" stroke="#38bdf8" stroke-width="1.2"/>
+<text x="1450.0" y="383.0" fill="#38bdf8" font-family="monospace" font-size="7.0" font-weight="800">layer-cotas</text>
+<text x="1562.0" y="383.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Perimetrales totales/parciales e interiores (21 cotas)</text>
+<rect x="1408.0" y="401.0" width="16" height="10" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
+<polygon points="1408.0,401.0 1424.0,401.0 1408.0,411.0" fill="#facc15"/>
+<text x="1450.0" y="409.0" fill="#facc15" font-family="monospace" font-size="7.0" font-weight="800">layer-electricidad</text>
+<text x="1579.0" y="409.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">CGMP, Subcuadro P1, Wallbox VE, Luz, Schuko, RJ45 (21 elem.)</text>
+<circle cx="1414.0" cy="426.0" r="4" fill="none" stroke="#facc15" stroke-width="1.1"/>
+<line x1="1411.0" y1="423.0" x2="1417.0" y2="429.0" stroke="#facc15" stroke-width="1.0"/>
+<line x1="1411.0" y1="429.0" x2="1417.0" y2="423.0" stroke="#facc15" stroke-width="1.0"/>
+<text x="1426.0" y="429.0" fill="#fef08a" font-family="monospace" font-size="6.0">Punto Luz</text>
+<path d="M 1498.0,428.0 A 4,4 0 0,1 1506.0,428.0" fill="none" stroke="#fb923c" stroke-width="1.2"/>
+<line x1="1498.0" y1="428.0" x2="1506.0" y2="428.0" stroke="#fb923c" stroke-width="1.1"/>
+<text x="1512.0" y="429.0" fill="#fdba74" font-family="monospace" font-size="6.0">Schuko 16A</text>
+<polygon points="1594.0,422.0 1590.0,430.0 1598.0,430.0" fill="#064e3b" stroke="#34d399" stroke-width="1.1"/>
+<text x="1604.0" y="429.0" fill="#6ee7b7" font-family="monospace" font-size="6.0">RJ45 Cat 6A / AP Wi-Fi 7</text>
+<rect x="1740.0" y="422.0" width="14" height="9" rx="2" fill="#064e3b" stroke="#4ade80" stroke-width="1.1"/>
+<text x="1760.0" y="429.0" fill="#4ade80" font-family="monospace" font-size="6.0">Wallbox VE 7,4kW</text>
+<rect x="1408.0" y="448.0" width="18" height="12" rx="2" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
+<text x="1450.0" y="457.0" fill="#c084fc" font-family="monospace" font-size="7.0" font-weight="800">layer-aerotermia</text>
+<text x="1579.0" y="457.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Hidrokit 200L, UE Azotea, VMC Zehnder (9 elem.)</text>
+<line x1="1408.0" y1="474.0" x2="1432.0" y2="474.0" stroke="#38bdf8" stroke-width="2.0"/>
+<text x="1438.0" y="477.0" fill="#7dd3fc" font-family="monospace" font-size="6.0">Impulsión VMC (+m³/h)</text>
+<line x1="1579.0" y1="474.0" x2="1603.0" y2="474.0" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5,2"/>
+<text x="1609.0" y="477.0" fill="#fda4af" font-family="monospace" font-size="6.0">Extracción VMC (-m³/h)</text>
+<line x1="1749.0" y1="474.0" x2="1773.0" y2="474.0" stroke="#c084fc" stroke-width="2.4"/>
+<text x="1779.0" y="477.0" fill="#e9d5ff" font-family="monospace" font-size="6.0">Línea Aerotermia</text>
+<rect x="1408.0" y="497.0" width="22" height="10" rx="1.5" fill="#450a0a" stroke="#fb7185" stroke-width="1.2"/>
+<text x="1450.0" y="505.0" fill="#fb7185" font-family="monospace" font-size="7.0" font-weight="800">layer-suelo-radiante</text>
+<text x="1594.0" y="505.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Colectores PB/P1 y circuitos PEX-a (9 zonas)</text>
+<rect x="1408.0" y="517.0" width="18" height="9" fill="#be123c" fill-opacity="0.3" stroke="#fb7185" stroke-width="1.0"/>
+<text x="1432.0" y="525.0" fill="#fda4af" font-family="monospace" font-size="6.0">Paso 10 cm (Baños y Ventanales)</text>
+<rect x="1626.0" y="517.0" width="18" height="9" fill="#b45309" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.0"/>
+<text x="1650.0" y="525.0" fill="#fde68a" font-family="monospace" font-size="6.0">Paso 15 cm (Estancias Generales)</text>
+<rect x="1408.0" y="539.0" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1413.0" y="546.2" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>
+<text x="1426.0" y="547.0" fill="#cbd5e1" font-family="monospace" font-size="6.0">Termostato Zonal (h=1,45 m)</text>
+<text x="1408.0" y="571.0" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>
 <rect x="1394.0" y="1200.0" width="488.0" height="122" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>
 <text x="1406.0" y="1220.0" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>
 <text x="1406.0" y="1235.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">PLANTA ALTA: TOPOLOGÍA ESPACIAL, BOUNDING BOXES Y GRAFO DE ADYACENCIA</text>
