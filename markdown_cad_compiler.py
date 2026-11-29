@@ -1041,6 +1041,33 @@ class MarkdownCadRenderer:
                 out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="{min(rw,rh)/2:.1f}" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.5:.1f}" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">{esc(f.label)}</text>')
 
+            elif "LIBRERIA" in t or "ESTANTERIA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.0"/>')
+                if rh >= rw:
+                    n_shelves = max(int(round(f.height / 0.40)), 2)
+                    for k in range(1, n_shelves):
+                        sy = ry + k * (rh / n_shelves)
+                        out.append(f'<line x1="{rx+1:.1f}" y1="{sy:.1f}" x2="{rx+rw-1:.1f}" y2="{sy:.1f}" stroke="#475569" stroke-width="0.7"/>')
+                else:
+                    n_shelves = max(int(round(f.width / 0.40)), 2)
+                    for k in range(1, n_shelves):
+                        sx = rx + k * (rw / n_shelves)
+                        out.append(f'<line x1="{sx:.1f}" y1="{ry+1:.1f}" x2="{sx:.1f}" y2="{ry+rh-1:.1f}" stroke="#475569" stroke-width="0.7"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "REPOSAPIES" in t or "OTOMANA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
+                out.append(f'<rect x="{rx+2:.1f}" y="{ry+2:.1f}" width="{rw-4:.1f}" height="{rh-4:.1f}" rx="2.5" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.5:.1f}" fill="#cbd5e1" font-family="monospace" font-size="3.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "LAMPARA" in t:
+                cx, cy = rx + rw/2.0, ry + rh/2.0
+                r = min(rw, rh) * 0.42
+                out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#0f172a" stroke="#facc15" stroke-width="1.0"/>')
+                out.append(f'<line x1="{cx-r*0.6:.1f}" y1="{cy:.1f}" x2="{cx+r*0.6:.1f}" y2="{cy:.1f}" stroke="#facc15" stroke-width="0.8"/>')
+                out.append(f'<line x1="{cx:.1f}" y1="{cy-r*0.6:.1f}" x2="{cx:.1f}" y2="{cy+r*0.6:.1f}" stroke="#facc15" stroke-width="0.8"/>')
+                out.append(f'<text x="{cx:.1f}" y="{cy - r - 2:.1f}" fill="#fde047" font-family="monospace" font-size="3.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
             elif "DUCHA" in t:
                 # Plato de ducha
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#082f49" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.3"/>')

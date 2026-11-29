@@ -197,3 +197,9 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
 | **MOB-MAM-22** | `MAMPARA` | PA-22 | `(12.55, 9.80) -> (12.55, 10.80)` | Mampara Vidrio | Vidrio templado fijo 10 mm extraclaro |
 | **MOB-LAV-22** | `LAVABO` | PA-22 | `(12.70, 9.80) -> (13.80, 10.30)` | Lavabo 1,10m | Mueble suspendido roble con seno encimera y espejo LED |
 | **MOB-INO-22** | `INODORO_SUSPENDIDO` | PA-22 | `(11.55, 11.10) -> (12.25, 11.80)` | WC Suspendido | Geberit Sigma Rimless en hornacina privada suroeste |
+| **MOB-LIB-07B** | `LIBRERIA` | PA-07B | `(11.20, 10.90) -> (11.55, 12.50)` | Librería Baja 1,60m | Librería baja de roble H=0,90m con baldas para libros y arte |
+| **MOB-BUT-07B** | `BUTACA` | PA-07B | `(9.50, 11.50) -> (10.35, 12.35)` | Lounge Chair | Butaca ergonómica de lectura orientada al patio claustro |
+| **MOB-OTO-07B** | `REPOSAPIES` | PA-07B | `(9.55, 10.95) -> (10.30, 11.40)` | Reposapiés | Otomana/reposapiés tapizado en lino a juego con butaca |
+| **MOB-TAB-07B** | `MESITA` | PA-07B | `(10.50, 11.60) -> (10.95, 12.05)` | Velador Ø45 | Mesa auxiliar redonda de roble y piedra natural |
+| **MOB-LMP-07B** | `LAMPARA_PIE` | PA-07B | `(10.55, 12.15) -> (10.90, 12.50)` | Lámpara Pie | Lámpara de lectura orientable negro texturado RAL 9005 ST |
+
