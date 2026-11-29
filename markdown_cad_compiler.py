@@ -1053,6 +1053,29 @@ class MarkdownCadRenderer:
                 out.append(f'<rect x="{rx+4:.1f}" y="{ry+12:.1f}" width="4" height="{rh-24:.1f}" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.6"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh-7:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
 
+            elif "BANERA" in t or "HIDROMASAJE" in t:
+                # Contorno exterior de bañera
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>')
+                # Cubeta interior ovalada / cantos redondeados
+                out.append(f'<rect x="{rx+3:.1f}" y="{ry+3:.1f}" width="{rw-6:.1f}" height="{rh-6:.1f}" rx="12" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
+                # Jets de hidromasaje en los laterales
+                if rh >= rw:
+                    for k in (0.25, 0.50, 0.75):
+                        out.append(f'<circle cx="{rx+5:.1f}" cy="{ry+rh*k:.1f}" r="1.8" fill="#38bdf8"/>')
+                        out.append(f'<circle cx="{rx+rw-5:.1f}" cy="{ry+rh*k:.1f}" r="1.8" fill="#38bdf8"/>')
+                    out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh*0.12:.1f}" r="2.5" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                else:
+                    for k in (0.25, 0.50, 0.75):
+                        out.append(f'<circle cx="{rx+rw*k:.1f}" cy="{ry+5:.1f}" r="1.8" fill="#38bdf8"/>')
+                        out.append(f'<circle cx="{rx+rw*k:.1f}" cy="{ry+rh-5:.1f}" r="1.8" fill="#38bdf8"/>')
+                    out.append(f'<circle cx="{rx+rw*0.12:.1f}" cy="{ry+rh/2:.1f}" r="2.5" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "ESPEJO" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="1" fill="#3b0764" fill-opacity="0.65" stroke="#c084fc" stroke-width="1.3"/>')
+                out.append(f'<line x1="{rx+1:.1f}" y1="{ry+4:.1f}" x2="{rx+rw-1:.1f}" y2="{ry+rh-4:.1f}" stroke="#e9d5ff" stroke-width="0.7" stroke-dasharray="2,3"/>')
+                out.append(f'<text x="{rx+rw+5:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#e9d5ff" font-family="monospace" font-size="4.6" font-weight="700">{esc(f.label)}</text>')
+
             elif "MAMPARA" in t:
                 out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>')
                 out.append(f'<line x1="{rx-2:.1f}" y1="{ry-2:.1f}" x2="{rx+2:.1f}" y2="{ry+2:.1f}" stroke="#7dd3fc" stroke-width="1.5"/>')
@@ -1596,7 +1619,7 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
         fx1, fx2 = f.x1, f.x2
         fy1, fy2 = cy(f.y1), cy(f.y2)
         min_fy, max_fy = min(fy1, fy2), max(fy1, fy2)
-        is_san = any(k in f.furn_type for k in ("DUCHA", "LAVABO", "INODORO", "MAMPARA"))
+        is_san = any(k in f.furn_type for k in ("DUCHA", "LAVABO", "INODORO", "MAMPARA", "BANERA", "HIDROMASAJE"))
         col = 4 if is_san else 8
         if "MAMPARA" in f.furn_type:
             msp.add_line((fx1, fy1), (fx2, fy2), dxfattribs={"layer": "08_MOBILIARIO", "color": 4})

@@ -1,5 +1,5 @@
 # Ficha de Estancia: [PA-22] Baño Privado Master Suite (6,20 m²)
-## Planta Primera (+3,15 m) · Versión Definitiva P1-A (Alineación Norte Y=9,80 m)
+## Planta Primera (+3,15 m) · Versión Wellness: Ducha + Bañera Hidromasaje + Lavabo + WC
 
 * **ID Plano:** `PA-22` (Espacio Wellness Privado Suite).
 * **Superficie Útil:** `6,20 m²` (Dimensiones interiores: `3,10 m × 2,00 m`).
@@ -11,17 +11,23 @@
 
 ## 1. Delimitación Perimetral y Conexiones de Enganche
 
-* **Cara NORTE:** Muro exterior hacia cubierta plana de Lavandería (`PB-13`), con mueble lavabo doble suspendido (`MOB-LAV-22`) y patinillo técnico de instalaciones `CL-PAT-P1` (`X = 12.10, Y = 10.20 m`).
-* **Cara SUR:** Tabique divisorio fonoaislante con `PA-21 (Gran Vestidor Suite)` con puerta corredera empotrada `P-17`.
-* **Cara ESTE:** Fachada exterior Este con ventana oscilobatiente `C-18` (1,10 × 1,00 m, antepecho 1,20 m, `Y = 10.25..11.35 m`) para ventilación natural e iluminación directa matutina.
-* **Cara OESTE:** Muro interior colindante con hueco técnico / núcleo central. Acoge la ducha doble walk-in de obra.
+* **Cara NORTE:** Muro exterior hacia cubierta de Lavandería (`PB-13`), con mueble lavabo suspendido (`MOB-LAV-22`), ducha walk-in en esquina NO y cabecero de la bañera de hidromasaje en esquina NE.
+* **Cara SUR:** Tabique divisorio con `PA-21 (Gran Vestidor Suite)` con puerta corredera empotrada central `P-17` e inodoro en hornacina privada al Suroeste.
+* **Cara ESTE:** Fachada exterior Este con ventana oscilobatiente `C-18` (1,10 × 1,00 m, antepecho 1,20 m, `Y = 10.25..11.35 m`) situada **directamente sobre la bañera de hidromasaje**.
+* **Cara OESTE:** Muro interior colindante con hueco técnico / núcleo central. Acoge la ducha walk-in y la hornacina del inodoro.
 
 ---
 
 ## 2. Equipamiento Wellness y Mobiliario CAD (`layer-mobiliario`)
 
-* **Ducha Doble Walk-in (`MOB-DUC-22`):** `1,50 m × 1,00 m` (`X = 11.55..12.55, Y = 9.80..11.30 m`). Plato enrasado porcelánico rectificado C3 caliza arena (NCS S 2005-Y20R), rociador de lluvia empotrado en techo (Grohe Rainshower 310 mm) y sumidero lineal oculto.
-* **Mampara Fija de Vidrio Templado (`MOB-MAM-22`):** Vidrio templado 10 mm extraclaro de 1,05 m de longitud (`X = 12.55, Y = 9.80..10.85 m`, H = 2,20 m), dejando un paso walk-in holgado de 0,45 m hacia la zona de secado.
-* **Mueble Lavabo Doble Seno (`MOB-LAV-22`):** `1,60 m × 0,50 m` (`X = 12.80..14.40, Y = 9.80..10.30 m`). Encimera suspendida de roble macizo con dos senos cerámicos bajo encimera y gran espejo retroiluminado LED continuo con lámina antivaho.
-* **Inodoro Suspendido Rimless (`MOB-INO-22`):** `0,60 m × 0,60 m` (`X = 13.80..14.40, Y = 11.20..11.80 m`). Geberit Sigma Rimless suspendido en hornacina privada al Este de la puerta, con pulsador táctil negro mate texturado (RAL 9005 ST) y cisterna empotrada en murete técnico.
-* **Circulación Central Despejada:** Entrada directa de 1,00 × 1,50 m limpios frente al mueble de doble lavabo.
+* **Bañera de Hidromasaje (`MOB-BAN-22`):** `1,70 m × 0,75 m` (`X = 13.90..14.65, Y = 9.80..11.50 m`).
+  * Bañera acrílica de hidromasaje (con jets dorsales y laterales, cromoterapia y calentador de agua integrado) ubicada a lo largo del muro Este, **justo debajo de la ventana `C-18`**, permitiendo relajarse con luz natural matutina y vistas al arbolado exterior.
+* **Ducha Walk-in de Obra (`MOB-DUC-22`):** `1,00 m × 1,00 m` (`X = 11.55..12.55, Y = 9.80..10.80 m`).
+  * Plato de ducha enrasado a cota cero en porcelánico C3 caliza arena, rociador Rainshower en techo (Ø310 mm) y sumidero lineal oculto.
+* **Mampara Fija de Vidrio Templado (`MOB-MAM-22`):** Vidrio templado 10 mm extraclaro (`X = 12.55, Y = 9.80..10.80 m`, H = 2,20 m).
+* **Mueble Lavabo Suspendido (`MOB-LAV-22`):** `1,10 m × 0,50 m` (`X = 12.70..13.80, Y = 9.80..10.30 m`).
+  * Encimera suspendida de roble macizo con seno cerámico sobre encimera, grifería monomando empotrada negra mate texturada, 2 cajones con uñero y gran espejo retroiluminado LED continuo con lámina antivaho.
+* **Inodoro Suspendido en Hornacina (`MOB-INO-22`):** `0,70 m × 0,70 m` (`X = 11.55..12.25, Y = 11.10..11.80 m`).
+  * Geberit Sigma Rimless suspendido en la esquina Suroeste privada, con murete de cisterna empotrada en pared sur y pulsador táctil negro mate (RAL 9005 ST).
+* **Circulación Central Amplia:**
+  * Zona central diáfana de **1,35 m × 1,50 m libres** ($2,03\text{ m}^2$ de suelo despejado) entre bañera, lavabo, ducha y puerta.

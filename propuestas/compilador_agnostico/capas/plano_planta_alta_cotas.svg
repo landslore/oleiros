@@ -182,23 +182,18 @@
 <text x="782.0" y="528.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-19</text>
 </g>
 <g id="layer-mobiliario">
-<rect x="930.8" y="768.2" width="124.0" height="111.6" rx="3" fill="#1e293b" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.1"/>
-<rect x="933.3" y="770.7" width="119.0" height="106.6" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.7"/>
-<rect x="1026.0" y="772.7" width="24.8" height="48.8" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>
-<rect x="1026.0" y="826.5" width="24.8" height="48.8" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>
-<line x1="1018.0" y1="772.2" x2="1018.0" y2="875.8" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>
-<text x="986.8" y="826.0" fill="#cbd5e1" font-family="monospace" font-size="5.2" font-weight="700" text-anchor="middle">Cama King 1,80×2,00</text>
-<rect x="1026.9" y="734.1" width="27.9" height="27.9" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>
-<circle cx="1040.8" cy="748.1" r="6.1" fill="none" stroke="#facc15" stroke-width="0.8"/>
-<text x="1040.8" y="749.5" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Mesilla N</text>
-<rect x="1026.9" y="886.0" width="27.9" height="27.9" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>
-<circle cx="1040.8" cy="900.0" r="6.1" fill="none" stroke="#facc15" stroke-width="0.8"/>
-<text x="1040.8" y="901.4" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Mesilla S</text>
-<rect x="902.9" y="941.8" width="49.6" height="49.6" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>
-<rect x="905.9" y="944.8" width="43.6" height="43.6" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>
-<text x="927.7" y="968.6" fill="#e2e8f0" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle">Butaca Relax</text>
-<circle cx="916.9" cy="921.7" r="14.0" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>
-<text x="916.9" y="923.2" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Velador</text>
+<rect x="930.8" y="817.8" width="124.0" height="111.6" rx="3" fill="#1e293b" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.1"/>
+<rect x="933.3" y="820.3" width="119.0" height="106.6" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.7"/>
+<rect x="1026.0" y="822.3" width="24.8" height="48.8" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>
+<rect x="1026.0" y="876.1" width="24.8" height="48.8" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>
+<line x1="1018.0" y1="821.8" x2="1018.0" y2="925.4" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="986.8" y="875.6" fill="#cbd5e1" font-family="monospace" font-size="5.2" font-weight="700" text-anchor="middle">Cama King 1,80×2,00</text>
+<rect x="1026.9" y="780.6" width="27.9" height="31.0" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>
+<circle cx="1040.8" cy="796.1" r="6.1" fill="none" stroke="#facc15" stroke-width="0.8"/>
+<text x="1040.8" y="797.5" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Mesilla N</text>
+<rect x="1026.9" y="935.6" width="27.9" height="31.0" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>
+<circle cx="1040.8" cy="951.1" r="6.1" fill="none" stroke="#facc15" stroke-width="0.8"/>
+<text x="1040.8" y="952.5" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Mesilla S</text>
 <rect x="862.6" y="594.6" width="62.0" height="37.2" fill="#0f172a" fill-opacity="0.92" stroke="#64748b" stroke-width="1.1"/>
 <line x1="864.6" y1="613.2" x2="922.6" y2="613.2" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>
 <line x1="893.6" y1="594.6" x2="893.6" y2="631.8" stroke="#334155" stroke-width="0.6"/>
@@ -214,30 +209,43 @@
 <rect x="1023.8" y="681.4" width="31.0" height="37.2" fill="#0f172a" fill-opacity="0.92" stroke="#64748b" stroke-width="1.1"/>
 <line x1="1039.3" y1="683.4" x2="1039.3" y2="716.6" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>
 <text x="1039.3" y="702.0" fill="#94a3b8" font-family="monospace" font-size="4.6" font-weight="700" text-anchor="middle">Armario SE (0,50m)</text>
+<rect x="862.6" y="634.9" width="6.2" height="43.4" rx="1" fill="#3b0764" fill-opacity="0.65" stroke="#c084fc" stroke-width="1.3"/>
+<line x1="863.6" y1="638.9" x2="867.8" y2="674.3" stroke="#e9d5ff" stroke-width="0.7" stroke-dasharray="2,3"/>
+<text x="873.8" y="658.6" fill="#e9d5ff" font-family="monospace" font-size="4.6" font-weight="700">Espejo Cuerpo Entero</text>
 <rect x="1030.0" y="634.9" width="24.8" height="43.4" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="1.0"/>
 <circle cx="1022.0" cy="656.6" r="5.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
-<text x="1042.4" y="658.4" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">Tocador Este</text>
-<rect x="862.6" y="470.6" width="62.0" height="93.0" fill="#082f49" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.3"/>
-<line x1="862.6" y1="470.6" x2="924.6" y2="563.6" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>
-<line x1="924.6" y1="470.6" x2="862.6" y2="563.6" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>
-<circle cx="893.6" cy="517.1" r="8.5" fill="none" stroke="#38bdf8" stroke-width="1.1"/>
-<circle cx="893.6" cy="517.1" r="2.2" fill="#38bdf8"/>
-<rect x="866.6" y="482.6" width="4" height="69.0" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.6"/>
-<text x="893.6" y="556.6" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">Ducha 1,50×1,00m</text>
-<line x1="924.6" y1="470.6" x2="924.6" y2="535.7" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1042.4" y="658.4" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">Tocador/Banco</text>
+<rect x="1008.3" y="470.6" width="46.5" height="105.4" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+<rect x="1011.3" y="473.6" width="40.5" height="99.4" rx="12" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>
+<circle cx="1013.3" cy="497.0" r="1.8" fill="#38bdf8"/>
+<circle cx="1049.8" cy="497.0" r="1.8" fill="#38bdf8"/>
+<circle cx="1013.3" cy="523.3" r="1.8" fill="#38bdf8"/>
+<circle cx="1049.8" cy="523.3" r="1.8" fill="#38bdf8"/>
+<circle cx="1013.3" cy="549.6" r="1.8" fill="#38bdf8"/>
+<circle cx="1049.8" cy="549.6" r="1.8" fill="#38bdf8"/>
+<circle cx="1031.6" cy="483.2" r="2.5" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>
+<text x="1031.6" y="525.3" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">Bañera Hidromasaje 1,70×0,75m</text>
+<rect x="862.6" y="470.6" width="62.0" height="62.0" fill="#082f49" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.3"/>
+<line x1="862.6" y1="470.6" x2="924.6" y2="532.6" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>
+<line x1="924.6" y1="470.6" x2="862.6" y2="532.6" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>
+<circle cx="893.6" cy="501.6" r="8.5" fill="none" stroke="#38bdf8" stroke-width="1.1"/>
+<circle cx="893.6" cy="501.6" r="2.2" fill="#38bdf8"/>
+<rect x="866.6" y="482.6" width="4" height="38.0" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.6"/>
+<text x="893.6" y="525.6" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">Ducha 1,00×1,00m</text>
+<line x1="924.6" y1="470.6" x2="924.6" y2="532.6" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="922.6" y1="468.6" x2="926.6" y2="472.6" stroke="#7dd3fc" stroke-width="1.5"/>
-<line x1="922.6" y1="533.7" x2="926.6" y2="537.7" stroke="#7dd3fc" stroke-width="1.5"/>
-<rect x="940.1" y="470.6" width="99.2" height="31.0" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-<rect x="950.8" y="476.0" width="34.1" height="20.2" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>
-<circle cx="967.9" cy="479.0" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>
-<rect x="994.5" y="476.0" width="34.1" height="20.2" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>
-<circle cx="1011.5" cy="479.0" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>
-<text x="989.7" y="509.6" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">Doble Seno 1,60m</text>
-<rect x="1002.1" y="582.6" width="37.2" height="12.0" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>
-<rect x="1016.7" y="585.1" width="8" height="4.5" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>
-<rect x="1006.8" y="559.4" width="27.9" height="23.2" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>
-<rect x="1009.8" y="562.4" width="21.9" height="17.2" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>
-<text x="1020.7" y="573.0" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">WC</text>
+<line x1="922.6" y1="530.6" x2="926.6" y2="534.6" stroke="#7dd3fc" stroke-width="1.5"/>
+<rect x="933.9" y="470.6" width="68.2" height="31.0" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+<rect x="940.7" y="476.0" width="24.6" height="20.2" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>
+<circle cx="953.0" cy="479.0" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>
+<rect x="970.7" y="476.0" width="24.6" height="20.2" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>
+<circle cx="983.0" cy="479.0" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>
+<text x="968.0" y="509.6" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">Lavabo 1,10m</text>
+<rect x="862.6" y="582.6" width="43.4" height="12.0" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>
+<rect x="880.3" y="585.1" width="8" height="4.5" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="868.0" y="553.2" width="32.5" height="29.4" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>
+<rect x="871.0" y="556.2" width="26.5" height="23.4" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>
+<text x="884.3" y="569.9" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">WC</text>
 </g>
 <g id="sellos-estancias">
 <rect x="760.0" y="384.3" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#10b981" stroke-width="0.7"/>
