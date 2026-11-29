@@ -181,6 +181,64 @@
 <line x1="707.6" y1="532.6" x2="856.4" y2="532.6" stroke="#38bdf8" stroke-width="0.7" opacity="0.7"/>
 <text x="782.0" y="528.1" fill="#38bdf8" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">C-19</text>
 </g>
+<g id="layer-mobiliario">
+<rect x="930.8" y="768.2" width="124.0" height="111.6" rx="3" fill="#1e293b" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.1"/>
+<rect x="933.3" y="770.7" width="119.0" height="106.6" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.7"/>
+<rect x="1026.0" y="772.7" width="24.8" height="48.8" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>
+<rect x="1026.0" y="826.5" width="24.8" height="48.8" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>
+<line x1="1018.0" y1="772.2" x2="1018.0" y2="875.8" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="986.8" y="826.0" fill="#cbd5e1" font-family="monospace" font-size="5.2" font-weight="700" text-anchor="middle">Cama King 1,80×2,00</text>
+<rect x="1026.9" y="734.1" width="27.9" height="27.9" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>
+<circle cx="1040.8" cy="748.1" r="6.1" fill="none" stroke="#facc15" stroke-width="0.8"/>
+<text x="1040.8" y="749.5" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Mesilla N</text>
+<rect x="1026.9" y="886.0" width="27.9" height="27.9" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>
+<circle cx="1040.8" cy="900.0" r="6.1" fill="none" stroke="#facc15" stroke-width="0.8"/>
+<text x="1040.8" y="901.4" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Mesilla S</text>
+<rect x="902.9" y="941.8" width="49.6" height="49.6" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>
+<rect x="905.9" y="944.8" width="43.6" height="43.6" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="927.7" y="968.6" fill="#e2e8f0" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle">Butaca Relax</text>
+<circle cx="916.9" cy="921.7" r="14.0" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="916.9" y="923.2" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">Velador</text>
+<rect x="862.6" y="594.6" width="62.0" height="37.2" fill="#0f172a" fill-opacity="0.92" stroke="#64748b" stroke-width="1.1"/>
+<line x1="864.6" y1="613.2" x2="922.6" y2="613.2" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>
+<line x1="893.6" y1="594.6" x2="893.6" y2="631.8" stroke="#334155" stroke-width="0.6"/>
+<text x="893.6" y="615.2" fill="#94a3b8" font-family="monospace" font-size="4.6" font-weight="700" text-anchor="middle">Armario NO (1,00m)</text>
+<rect x="992.8" y="594.6" width="62.0" height="37.2" fill="#0f172a" fill-opacity="0.92" stroke="#64748b" stroke-width="1.1"/>
+<line x1="994.8" y1="613.2" x2="1052.8" y2="613.2" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>
+<line x1="1023.8" y1="594.6" x2="1023.8" y2="631.8" stroke="#334155" stroke-width="0.6"/>
+<text x="1023.8" y="615.2" fill="#94a3b8" font-family="monospace" font-size="4.6" font-weight="700" text-anchor="middle">Armario NE (1,00m)</text>
+<rect x="862.6" y="681.4" width="52.7" height="37.2" fill="#0f172a" fill-opacity="0.92" stroke="#64748b" stroke-width="1.1"/>
+<line x1="864.6" y1="700.0" x2="913.3" y2="700.0" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>
+<line x1="889.0" y1="681.4" x2="889.0" y2="718.6" stroke="#334155" stroke-width="0.6"/>
+<text x="889.0" y="702.0" fill="#94a3b8" font-family="monospace" font-size="4.6" font-weight="700" text-anchor="middle">Armario SO (0,85m)</text>
+<rect x="1023.8" y="681.4" width="31.0" height="37.2" fill="#0f172a" fill-opacity="0.92" stroke="#64748b" stroke-width="1.1"/>
+<line x1="1039.3" y1="683.4" x2="1039.3" y2="716.6" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>
+<text x="1039.3" y="702.0" fill="#94a3b8" font-family="monospace" font-size="4.6" font-weight="700" text-anchor="middle">Armario SE (0,50m)</text>
+<rect x="1030.0" y="634.9" width="24.8" height="43.4" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="1.0"/>
+<circle cx="1022.0" cy="656.6" r="5.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="1042.4" y="658.4" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">Tocador Este</text>
+<rect x="862.6" y="470.6" width="62.0" height="93.0" fill="#082f49" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.3"/>
+<line x1="862.6" y1="470.6" x2="924.6" y2="563.6" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>
+<line x1="924.6" y1="470.6" x2="862.6" y2="563.6" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>
+<circle cx="893.6" cy="517.1" r="8.5" fill="none" stroke="#38bdf8" stroke-width="1.1"/>
+<circle cx="893.6" cy="517.1" r="2.2" fill="#38bdf8"/>
+<rect x="866.6" y="482.6" width="4" height="69.0" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.6"/>
+<text x="893.6" y="556.6" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">Ducha 1,50×1,00m</text>
+<line x1="924.6" y1="470.6" x2="924.6" y2="535.7" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="922.6" y1="468.6" x2="926.6" y2="472.6" stroke="#7dd3fc" stroke-width="1.5"/>
+<line x1="922.6" y1="533.7" x2="926.6" y2="537.7" stroke="#7dd3fc" stroke-width="1.5"/>
+<rect x="940.1" y="470.6" width="99.2" height="31.0" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+<rect x="950.8" y="476.0" width="34.1" height="20.2" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>
+<circle cx="967.9" cy="479.0" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>
+<rect x="994.5" y="476.0" width="34.1" height="20.2" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>
+<circle cx="1011.5" cy="479.0" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>
+<text x="989.7" y="509.6" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">Doble Seno 1,60m</text>
+<rect x="1002.1" y="582.6" width="37.2" height="12.0" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>
+<rect x="1016.7" y="585.1" width="8" height="4.5" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="1006.8" y="559.4" width="27.9" height="23.2" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>
+<rect x="1009.8" y="562.4" width="21.9" height="17.2" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>
+<text x="1020.7" y="573.0" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">WC</text>
+</g>
 <g id="sellos-estancias">
 <rect x="760.0" y="384.3" width="44" height="11" rx="2.5" fill="#070b14" fill-opacity="0.88" stroke="#10b981" stroke-width="0.7"/>
 <text x="782.0" y="392.0" fill="#10b981" font-family="monospace" font-size="6.2" font-weight="800" text-anchor="middle">PA-07</text>
@@ -428,7 +486,10 @@
 <rect x="1408.0" y="522.0" width="10" height="10" rx="1.5" fill="#451a03" stroke="#f59e0b" stroke-width="1.1"/>
 <text x="1413.0" y="529.2" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>
 <text x="1426.0" y="530.0" fill="#cbd5e1" font-family="monospace" font-size="6.0">Termostato Zonal (h=1,45 m)</text>
-<text x="1408.0" y="554.0" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>
+<rect x="1408.0" y="546.0" width="20" height="10" rx="1.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="1450.0" y="554.0" fill="#cbd5e1" font-family="monospace" font-size="7.0" font-weight="800">layer-mobiliario</text>
+<text x="1579.0" y="554.0" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Mobiliario Fijo, Sanitario y Equipamiento CAD (14 elem.)</text>
+<text x="1408.0" y="578.0" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>
 <rect x="1394.0" y="1200.0" width="488.0" height="122" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>
 <text x="1406.0" y="1220.0" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>
 <text x="1406.0" y="1235.0" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">PLANTA ALTA: TOPOLOGÍA ESPACIAL, BOUNDING BOXES Y GRAFO DE ADYACENCIA</text>
