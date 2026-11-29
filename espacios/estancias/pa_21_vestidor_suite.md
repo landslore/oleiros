@@ -18,20 +18,8 @@
 
 ---
 
-## 2. Tipología de Armarios y Espejo de Cuerpo Entero (`layer-mobiliario`)
+## 2. Estado de Amueblamiento CAD (`layer-mobiliario`)
 
-* **¿Cómo son los armarios?**
-  * **Diseño e Integración:** Armarios empotrados de suelo a techo estricto (H = 2,65 m) sin remates vistos ni falsos techos sobrantes.
-  * **Frentes / Acabado Exterior:** Puertas lisas batientes con bisagras ocultas de 110º con amortiguación Blum, lacadas en blanco lino mate (NCS S 0502-Y) con tirador uñero integrado en inglete o gola oculta en negro texturado (RAL 9005 ST).
-  * **Interior y Zonificación Modular:**
-    * **Módulo Noroeste (`MOB-ARM-21NO` · 1,00 × 0,60 m):** Módulo de colgar largo para vestidos y trajes largos + balda superior maletero.
-    * **Módulo Noreste (`MOB-ARM-21NE` · 1,00 × 0,60 m):** Doble barra abatible (servetto) para camisas y chaquetas en dos niveles + cajonera de 3 gavetas con guías de extracción total.
-    * **Módulo Suroeste (`MOB-ARM-21SO` · 0,85 × 0,60 m):** Pantalonero extraíble para 12 pantalones + baldas regulables para jerséis y camisetas.
-    * **Módulo Sureste Retorno (`MOB-ARM-21SE` · 0,50 × 0,60 m):** Columna de bandejas zapatero inclinadas + bandeja superior con frontal de cristal para relojes, cinturones y joyería.
-  * **Iluminación Interior:** Tiras LED cálidas verticales (3000K, CRI > 90) integradas en las cremalleras laterales de los costados, con sensor de apertura/presencia.
-* **¿Dónde va el Espejo de Cuerpo Entero?**
-  * **Espejo de Cuerpo Entero (`MOB-ESP-21`):** `0,70 m ancho × 2,20 m alto` (`X = 11.55, Y = 12.45..13.15 m`).
-  * **Ubicación Estratégica:** En el paramento Oeste, justo frente a la ventana Este `C-17`.
-  * **Ventaja Óptica:** Recibe luz natural directa y homogénea de la mañana sin contraluces, permitiendo verse de pies a cabeza con total nitidez al vestirse en el pasillo central.
-* **Tocador / Banco de Apoyo (`MOB-TOC-21` · 0,70 × 0,40 m):**
-  * Consola suspendida de roble macizo bajo la ventana Este con taburete auxiliar.
+* **Estado Actual:** Mobiliario provisional retirado de los planos vectoriales CAD 2D por indicación del usuario para mantener el espacio diáfano y retomar su definición detallada y personalizada en una fase posterior.
+* **Superficie y Envolvente Reservada:** Espacio diáfano limpio de `6,20 m²` (`3,10 m × 2,00 m`) con iluminación natural de mañana mediante ventana Este `C-17` y pasos limpios hacia `PA-22` (baño) y `PA-20` (dormitorio).
+

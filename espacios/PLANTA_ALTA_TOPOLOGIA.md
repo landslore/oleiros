@@ -186,12 +186,6 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
 | **MOB-CAMA-20** | `CAMA_MATRIMONIO` | PA-20 | `(12.65, 15.40) -> (14.65, 17.20)` | Cama King 1,80×2,00 | Cama centrada en pared este con cabecero tapizado roble/lino |
 | **MOB-MES-20N** | `MESILLA` | PA-20 | `(14.20, 14.80) -> (14.65, 15.30)` | Mesilla N | Mesilla suspendida roble europeo con base USB-C |
 | **MOB-MES-20S** | `MESILLA` | PA-20 | `(14.20, 17.30) -> (14.65, 17.80)` | Mesilla S | Mesilla suspendida roble europeo con base USB-C |
-| **MOB-ARM-21NO** | `ARMARIO` | PA-21 | `(11.55, 11.80) -> (12.55, 12.40)` | Armario NO (1,00m) | Módulo suelo a techo vestidos/abrigos frente lino blanco |
-| **MOB-ARM-21NE** | `ARMARIO` | PA-21 | `(13.65, 11.80) -> (14.65, 12.40)` | Armario NE (1,00m) | Módulo doble barra camisas/chaquetas y cajones interiores |
-| **MOB-ARM-21SO** | `ARMARIO` | PA-21 | `(11.55, 13.20) -> (12.40, 13.80)` | Armario SO (0,85m) | Módulo pantalonero extraíble y baldas para jerséis |
-| **MOB-ARM-21SE** | `ARMARIO` | PA-21 | `(14.15, 13.20) -> (14.65, 13.80)` | Armario SE (0,50m) | Columna zapatero inclinado y gaveta de joyería |
-| **MOB-ESP-21** | `ESPEJO_CUERPO_ENTERO` | PA-21 | `(11.55, 12.45) -> (11.65, 13.15)` | Espejo Cuerpo Entero | Espejo vertical H=2,20m x 0,70m con retroiluminación LED frontal a ventana |
-| **MOB-TOC-21** | `TOCADOR` | PA-21 | `(14.25, 12.45) -> (14.65, 13.15)` | Tocador/Banco | Consola suspendida de apoyo bajo ventana este C-17 con taburete |
 | **MOB-BAN-22** | `BANERA_HIDROMASAJE` | PA-22 | `(13.90, 9.80) -> (14.65, 11.50)` | Bañera Hidromasaje 1,70×0,75m | Bañera acrílica hidromasaje bajo ventana este C-18 |
 | **MOB-DUC-22** | `DUCHA_WALK_IN` | PA-22 | `(11.55, 9.80) -> (12.55, 10.80)` | Ducha 1,00×1,00m | Plato enrasado porcelánico C3 con rociador Rainshower en techo |
 | **MOB-MAM-22** | `MAMPARA` | PA-22 | `(12.55, 9.80) -> (12.55, 10.80)` | Mampara Vidrio | Vidrio templado fijo 10 mm extraclaro |
