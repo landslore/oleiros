@@ -182,7 +182,9 @@ class FloorTopology:
         return cell.replace("**", "").replace("`", "").strip()
 
     def _detect_section(self, heading_lower: str) -> Optional[str]:
-        if "layer-carpinterias" in heading_lower or "carpinter" in heading_lower or "puertas" in heading_lower:
+        if "matriz" in heading_lower or "bounding" in heading_lower or "estancias" in heading_lower:
+            return "rooms"
+        if "layer-carpinterias" in heading_lower or "carpinter" in heading_lower:
             return "carpinterias"
         if "layer-cotas" in heading_lower or ("cotas" in heading_lower and ("interior" in heading_lower or "perimetral" in heading_lower)):
             return "cotas"
@@ -192,8 +194,6 @@ class FloorTopology:
             return "aerotermia"
         if "layer-suelo-radiante" in heading_lower or "suelo radiante" in heading_lower:
             return "suelo_radiante"
-        if "matriz" in heading_lower or "bounding" in heading_lower or "estancias" in heading_lower:
-            return "rooms"
         return None
 
     def _parse(self):
@@ -590,19 +590,23 @@ class MarkdownCadRenderer:
 
             if t in ("PUERTA_BATIENTE", "PUERTA_PIVOTANTE"):
                 col = "#34d399" if t == "PUERTA_BATIENTE" else "#fbbf24"
-                # Determinar sentido de abatimiento desde spec (+X, -X, +Y, -Y)
                 spec_u = op.spec.upper()
                 if is_horiz:
                     dy = -length_px if "(-Y)" in spec_u else length_px
-                    # Hoja abierta desde (x1p, y1p) hacia (x1p, y1p + dy)
-                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x1p:.1f}" y2="{y1p + dy:.1f}" stroke="{col}" stroke-width="1.6"/>')
-                    sweep = 1 if dy > 0 else 0
-                    out.append(f'<path d="M {x2p:.1f},{y2p:.1f} A {length_px:.1f},{length_px:.1f} 0 0,{sweep} {x1p:.1f},{y1p + dy:.1f}" fill="none" stroke="{col}" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>')
+                    dx = 0.0
+                    leaf_x, leaf_y = x1p, y1p + dy
                 else:
                     dx = -length_px if "(-X)" in spec_u else length_px
-                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x1p + dx:.1f}" y2="{y1p:.1f}" stroke="{col}" stroke-width="1.6"/>')
-                    sweep = 0 if dx > 0 else 1
-                    out.append(f'<path d="M {x2p:.1f},{y2p:.1f} A {length_px:.1f},{length_px:.1f} 0 0,{sweep} {x1p + dx:.1f},{y1p:.1f}" fill="none" stroke="{col}" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>')
+                    dy = 0.0
+                    leaf_x, leaf_y = x1p + dx, y1p
+
+                # Hoja abierta desde la bisagra (x1p, y1p) hacia (leaf_x, leaf_y)
+                out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{leaf_x:.1f}" y2="{leaf_y:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                # Vector desde bisagra hasta el extremo libre del marco cerrado (x2p, y2p)
+                vlx, vly = x2p - x1p, y2p - y1p
+                cross = vlx * dy - vly * dx
+                sweep = 1 if cross > 0 else 0
+                out.append(f'<path d="M {x2p:.1f},{y2p:.1f} A {length_px:.1f},{length_px:.1f} 0 0,{sweep} {leaf_x:.1f},{leaf_y:.1f}" fill="none" stroke="{col}" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>')
                 out.append(f'<text x="{mx:.1f}" y="{my - 3:.1f}" fill="{col}" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">{esc(op.op_id)}</text>')
 
             elif t in ("PUERTA_CORREDERA", "PUERTA_GARAJE"):
@@ -636,6 +640,8 @@ class MarkdownCadRenderer:
     def _render_room_stamps(self) -> str:
         out = ['<g id="sellos-estancias">']
         for r in self.rooms:
+            if "sin_sello" in r.notes.lower() or "subzona" in r.notes.lower():
+                continue
             cx = self.X(r.x1 + r.width / 2.0)
             cy = self.Y(r.y1 + r.height / 2.0)
             if r.is_void_or_patio:
