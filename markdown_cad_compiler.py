@@ -979,29 +979,66 @@ class MarkdownCadRenderer:
                 # Colchón interior
                 out.append(f'<rect x="{rx+2.5:.1f}" y="{ry+2.5:.1f}" width="{rw-5:.1f}" height="{rh-5:.1f}" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.7"/>')
                 
+                is_single = (f.width <= 1.25) or (f.height <= 1.25) or ("INDIVIDUAL" in t)
+                
                 # Orientación cabecero (si está pegado a pared este X2)
                 if rw >= rh:
                     # Cabecero en X2 (Este)
                     pw = self.L(0.40)
-                    ph = (rh - 14) / 2.0
                     px_pos = rx + rw - pw - 4
-                    # 2 Almohadas
-                    out.append(f'<rect x="{px_pos:.1f}" y="{ry+4.5:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
-                    out.append(f'<rect x="{px_pos:.1f}" y="{ry+rh-ph-4.5:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    if is_single:
+                        ph = rh - 12
+                        out.append(f'<rect x="{px_pos:.1f}" y="{ry+6:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    else:
+                        ph = (rh - 14) / 2.0
+                        out.append(f'<rect x="{px_pos:.1f}" y="{ry+4.5:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                        out.append(f'<rect x="{px_pos:.1f}" y="{ry+rh-ph-4.5:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
                     # Doblez embozo sábanas
                     fold_x = px_pos - 8
                     out.append(f'<line x1="{fold_x:.1f}" y1="{ry+4:.1f}" x2="{fold_x:.1f}" y2="{ry+rh-4:.1f}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>')
                 else:
-                    # Cabecero en Y1 o Y2
-                    pw = (rw - 14) / 2.0
+                    # Cabecero en Y1 (Norte)
                     ph = self.L(0.40)
                     py_pos = ry + 4
-                    out.append(f'<rect x="{rx+4.5:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
-                    out.append(f'<rect x="{rx+rw-pw-4.5:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    if is_single:
+                        pw = rw - 12
+                        out.append(f'<rect x="{rx+6:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    else:
+                        pw = (rw - 14) / 2.0
+                        out.append(f'<rect x="{rx+4.5:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                        out.append(f'<rect x="{rx+rw-pw-4.5:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
                     fold_y = py_pos + ph + 8
                     out.append(f'<line x1="{rx+4:.1f}" y1="{fold_y:.1f}" x2="{rx+rw-4:.1f}" y2="{fold_y:.1f}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>')
 
-                out.append(f'<text x="{rx + rw/2 - 6:.1f}" y="{ry + rh/2 + 2:.1f}" fill="#cbd5e1" font-family="monospace" font-size="5.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+                out.append(f'<text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 2:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "LEGO" in t or "JUEGO" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="4" fill="#064e3b" fill-opacity="0.85" stroke="#34d399" stroke-width="1.2"/>')
+                nx = max(int(round(f.width / 0.35)), 2)
+                ny = max(int(round(f.height / 0.35)), 2)
+                for ix in range(nx):
+                    for iy in range(ny):
+                        cx = rx + (ix + 0.5) * (rw / nx)
+                        cy = ry + (iy + 0.5) * (rh / ny)
+                        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.2" fill="#047857" stroke="#6ee7b7" stroke-width="0.5"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#a7f3d0" font-family="monospace" font-size="4.4" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "PANTALLA" in t or "CINE" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="1" fill="#0369a1" fill-opacity="0.75" stroke="#38bdf8" stroke-width="1.4"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#bae6fd" font-family="monospace" font-size="4.2" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "MUEBLE_TV" in t or "CONSOLA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.0"/>')
+                n_bays = max(int(round(max(rw, rh) / self.L(0.60))), 2)
+                if rw >= rh:
+                    for k in range(1, n_bays):
+                        dx = rx + k * (rw / n_bays)
+                        out.append(f'<line x1="{dx:.1f}" y1="{ry:.1f}" x2="{dx:.1f}" y2="{ry+rh:.1f}" stroke="#334155" stroke-width="0.6"/>')
+                else:
+                    for k in range(1, n_bays):
+                        dy = ry + k * (rh / n_bays)
+                        out.append(f'<line x1="{rx:.1f}" y1="{dy:.1f}" x2="{rx+rw:.1f}" y2="{dy:.1f}" stroke="#334155" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "MESILLA" in t:
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>')

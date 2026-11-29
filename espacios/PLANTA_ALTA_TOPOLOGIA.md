@@ -196,4 +196,27 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
 | **MOB-OTO-07B** | `REPOSAPIES` | PA-07B | `(9.55, 10.95) -> (10.30, 11.40)` | Reposapiés | Otomana/reposapiés tapizado en lino a juego con butaca |
 | **MOB-TAB-07B** | `MESITA` | PA-07B | `(10.50, 11.60) -> (10.95, 12.05)` | Velador Ø45 | Mesa auxiliar redonda de roble y piedra natural |
 | **MOB-LMP-07B** | `LAMPARA_PIE` | PA-07B | `(10.55, 12.15) -> (10.90, 12.50)` | Lámpara Pie | Lámpara de lectura orientable negro texturado RAL 9005 ST |
+| **MOB-CAMA-17** | `CAMA_INDIVIDUAL` | PA-17 | `(3.85, 13.80) -> (4.90, 15.80)` | Cama 1,05×2,00 | Cama individual en ángulo noroeste con cabecero en pared norte |
+| **MOB-MES-17** | `MESILLA` | PA-17 | `(4.95, 13.80) -> (5.40, 14.25)` | Mesilla | Mesilla de noche suspendida roble natural con cajón |
+| **MOB-ARM-17** | `ARMARIO` | PA-17 | `(5.95, 14.80) -> (6.55, 16.80)` | Armario 2,00m | Armario empotrado suelo a techo que actúa como barrera acústica con baño |
+| **MOB-ESC-17** | `ESCRITORIO` | PA-17 | `(3.85, 16.20) -> (4.45, 17.60)` | Escritorio 1,40m | Mesa de estudio suspendida con iluminación natural oeste |
+| **MOB-LIB-17** | `LIBRERIA` | PA-17 | `(6.15, 17.00) -> (6.55, 18.65)` | Gran Librería 1,65m | Librería modular de suelo a techo para colecciones de libros |
+| **MOB-CAMA-18** | `CAMA_INDIVIDUAL` | PA-18 | `(10.90, 13.80) -> (11.95, 15.80)` | Cama 1,05×2,00 | Cama individual en ángulo noreste con cabecero en pared norte |
+| **MOB-MES-18** | `MESILLA` | PA-18 | `(10.40, 13.80) -> (10.85, 14.25)` | Mesilla | Mesilla de noche suspendida roble natural con cajón |
+| **MOB-ARM-18** | `ARMARIO` | PA-18 | `(9.25, 14.80) -> (9.85, 16.80)` | Armario 2,00m | Armario empotrado suelo a techo que actúa como barrera acústica con baño |
+| **MOB-LEG-18** | `MESA_LEGOS` | PA-18 | `(11.20, 16.60) -> (11.95, 18.40)` | Mesa Legos 1,80m | Estación de construcción y montaje Lego con cajones clasificadores |
+| **MOB-EST-18** | `LIBRERIA` | PA-18 | `(9.25, 17.20) -> (9.55, 18.60)` | Vitrina Modelos | Estantería vitrina para exposición de modelos Lego montados |
+| **MOB-LAV-19** | `LAVABO_DOBLE` | PA-19 | `(8.75, 14.00) -> (9.25, 15.60)` | Doble Lavabo 1,60m | Mueble suspendido doble seno con 4 gavetas y espejo continuo LED |
+| **MOB-BAN-19** | `BANERA` | PA-19 | `(6.55, 15.00) -> (7.30, 16.70)` | Bañera Niños 1,70m | Bañera acrílica ergonómica para baño infantil y relax |
+| **MOB-DUC-19** | `DUCHA_WALK_IN` | PA-19 | `(6.55, 17.40) -> (7.55, 18.70)` | Ducha Walk-in 1,30m | Plato enrasado porcelánico C3 con rociador de techo y mampara |
+| **MOB-MAM-19** | `MAMPARA` | PA-19 | `(7.55, 17.40) -> (7.55, 18.70)` | Mampara Vidrio | Mampara fija de vidrio templado 10 mm |
+| **MOB-INO-19** | `INODORO_SUSPENDIDO` | PA-19 | `(8.55, 17.60) -> (9.25, 18.30)` | WC Suspendido | Geberit Sigma Rimless en hornacina privada sur |
+| **MOB-ARM-19** | `ARMARIO` | PA-19 | `(8.80, 15.90) -> (9.25, 17.10)` | Armario Toallas | Armario lencero empotrado suelo a techo para toallas y ropa limpia |
+| **MOB-ESC-25** | `ESCRITORIO` | PA-25 | `(5.00, 9.80) -> (6.60, 10.45)` | Despacho Luz Norte 1,60m | Escritorio noble bajo ventana norte C-11N sin reflejos en pantallas |
+| **MOB-TV-25** | `MUEBLE_TV` | PA-25 | `(7.30, 10.00) -> (7.75, 12.40)` | Mueble Cine / Consolas | Credenza baja multimedia para PS5/Switch, equipo audio y juegos |
+| **MOB-PAN-25** | `PANTALLA_CINE` | PA-25 | `(7.22, 10.20) -> (7.28, 12.20)` | Pantalla Cine 100" | Pantalla motorizada retráctil en techo / TV OLED 85" en muro este |
+| **MOB-SOF-25** | `SOFA` | PA-25 | `(4.60, 11.20) -> (6.40, 12.30)` | Sofá-Cama Italiano | Sofá cine de apertura italiana con cama doble visco 1,40x2,00m |
+| **MOB-SOF2-25** | `SOFA` | PA-25 | `(3.90, 10.60) -> (4.55, 11.50)` | Sillón-Cama Relax | Sillón convertible en cama individual supletoria (2ª cama) |
+| **MOB-LIB-25** | `LIBRERIA` | PA-25 | `(6.80, 9.80) -> (7.25, 10.45)` | Librería Norte | Estantería mural para manuales, libros y colecciones |
+
 

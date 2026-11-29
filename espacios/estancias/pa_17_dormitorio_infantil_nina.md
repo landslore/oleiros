@@ -1,20 +1,32 @@
-# Ficha de Estancia: [PA-17] Dormitorio Infantil Niña (14,50 m²)
-## Planta Primera (+3,15 m) · Morfología Amplia ~215 m² cerrados
-
-* **ID Plano:** `PA-17` (Zona de Descanso, Estudio y Juegos Sur).
-* **Superficie Útil:** `14,50 m²` (Dimensiones interiores: `3,70 m × 4,45 m`).
-* **Cota de Nivel Z:** `+3,15 m` | Altura libre: `2,65 m`.
-* **Ubicación:** Fachada Sur completa sobre el jardín, enrasada con el borde del Porche Sur (volando 3,00 metros sobre él en formato soportal).
-* **Vistas:** Ventanal limpio de suelo a techo orientado al mediodía con vistas al jardín. Cero terrazas abiertas que acumulen hojas o requieran mantenimiento.
-* **Acceso:** Puerta independiente `P-12` (0,82 × 2,10 m) directa desde la Galería Distribuidora `PA-16`.
+# Ficha de Estancia: [PA-17] Dormitorio Infantil Niña (13,50 m²)
+## Planta Primera (+3,15 m) · Dormitorio Estudio & Gran Biblioteca (Esquina SO)
 
 ---
 
-## 1. Ergonomía, Mobiliario e Instalaciones
+## 1. Identificación y Superficies
 
-* **Cama:** Espacio holgado para cama de 1,05 × 2,00 m (ampliable a 1,35/1,50 m en adolescencia).
-* **Zona de Estudio:** Mesa de estudio suspendida de 2,00 m en pared lateral con luz natural a 90° (cero reflejos en pantalla).
-* **Armario Empotrado:** Frente de armario de 2,20 m de suelo a techo con frentes lisos lacados en blanco lino.
-* **Zona Libre de Juegos:** Espacio central despejado de más de 6 m² para alfombra, rincón de lectura o juegos.
-* **Climatización y Confort:** Suelo radiante-refrescante zonificado y boca de impulsión silenciosa de ventilación mecánica controlada (VMC, 30 m³/h).
-* **Telecomunicaciones:** 2 tomas dobles RJ45 Cat 6A (10 Gbps) en la mesa de estudio enlazadas al rack técnico.
+* **Código Espacial:** `PA-17`
+* **Denominación:** Dormitorio Infantil Niña / Zona de Estudio y Gran Biblioteca.
+* **Superficie Útil:** `13,50 m²` (`2,70 m × 5,00 m`).
+* **Cota de Nivel Z:** `+3,15 m` (Tarima de roble europeo natural multicapa 14 mm).
+* **Altura Libre:** `2,65 m` a falso techo continuo con foso perimetral de iluminación cálida.
+* **Orientación Solar:** Doble orientación **Sur** (ventanal corredera de suelo a techo `C-13` sobre el Porche Sur) y **Oeste** (ventana oscilobatiente `C-12` con luz dorada de atardecer).
+* **Acceso:** Puerta batiente fonoaislante `P-13` (0,85 × 2,10 m) en pared norte pegada al tabique este, abatiendo hacia la pared.
+
+---
+
+## 2. Amueblamiento y Ergonomía (`layer-mobiliario`)
+
+* **Cama Individual Grande (`MOB-CAMA-17` · 1,05 × 2,00 m en `3.85..4.90, 13.80..15.80`):** Ubicada en la esquina Noroeste con cabecero apoyado en pared norte. Incluye mesilla suspendida de roble (`MOB-MES-17` · 0,45 × 0,45 m).
+* **Armario Empotrado Acústico (`MOB-ARM-17` · 2,00 × 0,60 m en `5.95..6.55, 14.80..16.80`):** Armario empotrado de suelo a techo ($H = 2,65\text{ m}$) adosado a la pared Este. Actúa como **colchón acústico de 60 cm de madera y ropa** aislando el dormitorio del baño compartido `PA-19`.
+* **Mesa de Estudio Suspendida (`MOB-ESC-17` · 1,40 × 0,60 m en `3.85..4.45, 16.20..17.60`):** Mesa de roble macizo junto a la ventana Oeste `C-12`, recibiendo iluminación natural lateral (sin reflejos sobre pantallas ni sombras al escribir).
+* **Gran Librería Modular (`MOB-LIB-17` · 1,65 × 0,40 m en `6.15..6.55, 17.00..18.65`):** Gran estantería de suelo a techo en el paramento Este para colecciones de libros, cómics, material escolar y arte.
+* **Zona Libre Central de Juego (> 5,5 m²):** Espacio diáfano central para alfombra de lectura o juego en suelo, con salida directa y despejada al ventanal sur `C-13`.
+
+---
+
+## 3. Instalaciones Técnicas
+
+* **Climatización:** Suelo radiante-refrescante `SR-PA-06` (paso 15 cm) con refuerzo perimetral sur `SR-PA-09V` (paso 10 cm). Termostato zonal `SR-TH23`.
+* **Ventilación VMC Zehnder:** Impulsión de aire nuevo filtrado `VMC-I21` (+30 m³/h).
+* **Telecomunicaciones:** 2 tomas dobles RJ45 Cat 6A (10 Gbps) en la mesa de estudio enlazadas al CGMP/rack.

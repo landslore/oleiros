@@ -1,32 +1,41 @@
-# Ficha de Estancia: [PA-19] Baño Compartido Hijos / Invitados
-## Planta Primera (+3,15 m) · Opción A (4 Dormitorios + Patio Claustro en "U")
+# Ficha de Estancia: [PA-19] Gran Baño Compartido Hijos (13,50 m²)
+## Planta Primera (+3,15 m) · Baño Completo Familiar Central Sur
 
 ---
 
 ## 1. Identificación y Superficies
 
 * **Código Espacial:** `PA-19`
-* **Denominación:** Baño Compartido de Hijos e Invitados de P1 (Ala Oeste Norte).
-* **Superficie Útil:** `9,20 m²` (`2,30 m × 4,00 m`).
-* **Cota de Nivel Z:** `+3,15 m` (Interior cota cero enrasada con el distribuidor general).
-* **Ubicación:** `(3.85, 8.50) -> (6.15, 12.50)` m, verticalmente alineado sobre la Sala Técnica `PB-13`.
+* **Denominación:** Baño Compartido de Hijos e Invitados de P1 (Ubicación Central Sur).
+* **Superficie Útil:** `13,50 m²` (`2,70 m × 5,00 m`).
+* **Cota de Nivel Z:** `+3,15 m` (Interior cota cero enrasado con porcelánico caliza antideslizante C3).
+* **Ubicación:** `(6.55, 13.80) -> (9.25, 18.80)` m, situado estratégicamente **entre ambos dormitorios infantiles**, actuando como amortiguador de intimidad.
+* **Ventilación e Iluminación Natural:** Ventana exterior Sur oscilobatiente `C-14` (1,30 × 1,20 m, antepecho 1,00 m) en vidrio translúcido/mate al ácido.
+* **Acceso:** Puerta batiente fonoaislante `P-11` (0,85 × 2,10 m) desde la galería distribuidora `PA-16`.
 
 ---
 
-## 2. Delimitación Perimetral y Red de Accesos
+## 2. Equipamiento Sanitario y Ergonomía (`layer-mobiliario`)
 
-* **Cara NORTE (`Y = 8.50 m`):** Cerramiento exterior de fachada norte.
-* **Cara SUR (`Y = 12.50 m`):** Tabique divisorio acústico ($R_w \ge 50\text{ dB}$) con la Sala Multiusos Atardecer `PA-19B`.
-* **Cara OESTE (`X = 3.85 m`):** Muro exterior con ventana oscilobatiente `C-16` en vidrio translúcido/mate.
-* **Cara ESTE (`X = 6.15 m`):** Tabique divisorio con `PA-12` (Escalera), puerta batiente `P-11` y **patinillo vertical de instalaciones** (`5.95, 10.20`) hacia la cubierta (+6,50 m).
+* **Mueble Doble Lavabo Suspendido (`MOB-LAV-19` · 1,60 × 0,50 m en `8.75..9.25, 14.00..15.60`):**
+  * Encimera en roble hidrófugo con dos senos independientes integrados para permitir el uso simultáneo sin esperas.
+  * Cuatro cajones gaveteros inferiores de extracción total con freno amortiguado Blum.
+  * Espejo continuo con retroiluminación perimetral LED cálida 3000K y lámina antivaho.
+* **Bañera Niños Ergonómica (`MOB-BAN-19` · 1,70 × 0,75 m en `6.55..7.30, 15.00..16.70`):**
+  * Bañera acrílica de fondo plano con grifería monomando termostática y repisa lateral para juguetes de baño y jabones.
+* **Ducha Walk-in de Obra (`MOB-DUC-19` · 1,30 × 1,00 m en `6.55..7.55, 17.40..18.70`):**
+  * Plato de ducha continuo a nivel cero en porcelánico C3 con sumidero lineal oculto.
+  * Mampara fija de vidrio templado de seguridad 10 mm (`MOB-MAM-19` · 1,30 m).
+  * Rociador cenital Rainshower de techo + teleducha orientable.
+* **Inodoro Suspendido (`MOB-INO-19` · 0,70 × 0,70 m en `8.55..9.25, 17.60..18.30`):**
+  * Geberit Sigma Rimless suspendido con cisterna oculta en murete técnico y pulsador negro mate. Ubicado en hornacina privada íntima con ventilación directa hacia la ventana `C-14`.
+* **Armario Lencero / Toallero Empotrado (`MOB-ARM-19` · 1,20 × 0,45 m en `8.80..9.25, 15.90..17.10`):**
+  * Mueble empotrado de suelo a techo para toallas, albornoces, cestas de colada y productos de aseo.
+* **Pasillo Central Diáfano:** Ancho libre de circulación de **1,45 m** desde la puerta hasta el ventanal sur.
 
 ---
 
-## 3. Equipamiento e Instalaciones Técnicas
+## 3. Instalaciones Técnicas
 
-* **Sanitarios:** Plato de ducha enrasado `150 × 90 cm`, mueble doble lavabo suspendido y sanitario suspendido Geberit Sigma Rimless.
-* **Electricidad (`layer-electricidad`):** Downlights IP44 + espejo LED (`EL-L21`) y base doble Schuko IP44 (`EL-S21`, circuito `C5-P1`).
-* **Aerotermia y VMC (`layer-aerotermia`):**
-  * Boca de extracción continua `VMC-E21` (`-40 m³/h`) conectada al patinillo vertical `CL-PAT-P1`.
-  * **Unidad Exterior Aerotermia en Azotea (`CL-UE1` en `4.95, 9.50`, cota `+6,50 m`):** Proyectada sobre la cubierta plana técnica encima de `PA-19` con bancada antivibratoria y conexión directa al patinillo hacia el Hidrokit 200L de `PB-13`.
-* **Suelo Radiante (`layer-suelo-radiante`):** Circuito `SR-PA-01` con tubería PEX-a Ø16 mm a **paso 10 cm** (alta densidad en cuarto húmedo) y termostato zonal `SR-TH21`.
+* **Climatización:** Suelo radiante `SR-PA-03` con tubería PEX-a Ø16 mm a **paso 10 cm** (alta densidad) y termostato zonal `SR-TH22`.
+* **Ventilación VMC Zehnder:** Boca de extracción continua `VMC-E21` (-45 m³/h) con conexión directa a patinillo central.
