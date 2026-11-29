@@ -1046,21 +1046,30 @@ class MarkdownCadRenderer:
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.4:.1f}" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "ARMARIO" in t:
-                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#0f172a" fill-opacity="0.92" stroke="#64748b" stroke-width="1.1"/>')
-                # Barra de perchas o divisiones
+                # Armario empotrado con muretes de remate y hojas correderas
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#0f172a" fill-opacity="0.95" stroke="#64748b" stroke-width="1.0"/>')
                 if rw >= rh:
-                    out.append(f'<line x1="{rx+2:.1f}" y1="{ry+rh/2:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+rh/2:.1f}" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>')
-                    n_mods = max(int(round(f.width / 0.50)), 1)
-                    for k in range(1, n_mods):
-                        dx = rx + k * (rw / n_mods)
-                        out.append(f'<line x1="{dx:.1f}" y1="{ry:.1f}" x2="{dx:.1f}" y2="{ry+rh:.1f}" stroke="#334155" stroke-width="0.6"/>')
+                    # Muretes laterales
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx:.1f}" y2="{ry+rh:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    out.append(f'<line x1="{rx+rw:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    # Hojas correderas superpuestas
+                    hw = rw / 2.0
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+hw+2:.1f}" y2="{ry+rh-2:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    out.append(f'<line x1="{rx+hw-2:.1f}" y1="{ry+rh-5:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh-5:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    # Aspa interior sutil de armario empotrado
+                    out.append(f'<line x1="{rx+3:.1f}" y1="{ry+3:.1f}" x2="{rx+rw-3:.1f}" y2="{ry+rh-7:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                    out.append(f'<line x1="{rx+rw-3:.1f}" y1="{ry+3:.1f}" x2="{rx+3:.1f}" y2="{ry+rh-7:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
                 else:
-                    out.append(f'<line x1="{rx+rw/2:.1f}" y1="{ry+2:.1f}" x2="{rx+rw/2:.1f}" y2="{ry+rh-2:.1f}" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,3"/>')
-                    n_mods = max(int(round(f.height / 0.50)), 1)
-                    for k in range(1, n_mods):
-                        dy = ry + k * (rh / n_mods)
-                        out.append(f'<line x1="{rx:.1f}" y1="{dy:.1f}" x2="{rx+rw:.1f}" y2="{dy:.1f}" stroke="#334155" stroke-width="0.6"/>')
-                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#94a3b8" font-family="monospace" font-size="4.6" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+                    # Muretes superior e inferior
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry+rh:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    # Hojas correderas verticales
+                    hh = rh / 2.0
+                    out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+hh+2:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    out.append(f'<line x1="{rx+rw-5:.1f}" y1="{ry+hh-2:.1f}" x2="{rx+rw-5:.1f}" y2="{ry+rh:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    out.append(f'<line x1="{rx+3:.1f}" y1="{ry+3:.1f}" x2="{rx+rw-7:.1f}" y2="{ry+rh-3:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                    out.append(f'<line x1="{rx+rw-7:.1f}" y1="{ry+3:.1f}" x2="{rx+3:.1f}" y2="{ry+rh-3:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.4" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "TOCADOR" in t or "ESCRITORIO" in t:
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="1.0"/>')
@@ -1070,8 +1079,14 @@ class MarkdownCadRenderer:
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "BUTACA" in t or "SOFA" in t:
-                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>')
-                out.append(f'<rect x="{rx+3:.1f}" y="{ry+3:.1f}" width="{rw-6:.1f}" height="{rh-6:.1f}" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>')
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>')
+                if rh > rw:
+                    # Sofá pegado a pared Oeste X1, mirando hacia Este X2
+                    bw = min(rw * 0.28, 8.0)
+                    out.append(f'<rect x="{rx+1:.1f}" y="{ry+1:.1f}" width="{bw:.1f}" height="{rh-2:.1f}" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.7"/>')
+                    out.append(f'<rect x="{rx+bw+2:.1f}" y="{ry+4:.1f}" width="{rw-bw-5:.1f}" height="{rh-8:.1f}" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
+                else:
+                    out.append(f'<rect x="{rx+3:.1f}" y="{ry+3:.1f}" width="{rw-6:.1f}" height="{rh-6:.1f}" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#e2e8f0" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "MESITA" in t or "VELADOR" in t:
@@ -1106,23 +1121,17 @@ class MarkdownCadRenderer:
                 out.append(f'<text x="{cx:.1f}" y="{cy - r - 2:.1f}" fill="#fde047" font-family="monospace" font-size="3.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "DUCHA" in t:
-                # Plato de ducha
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#082f49" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.3"/>')
                 out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>')
                 out.append(f'<line x1="{rx+rw:.1f}" y1="{ry:.1f}" x2="{rx:.1f}" y2="{ry+rh:.1f}" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>')
-                # Rociador lluvia cenital
                 out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="8.5" fill="none" stroke="#38bdf8" stroke-width="1.1"/>')
                 out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="2.2" fill="#38bdf8"/>')
-                # Sumidero lineal
                 out.append(f'<rect x="{rx+4:.1f}" y="{ry+12:.1f}" width="4" height="{rh-24:.1f}" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.6"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh-7:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "BANERA" in t or "HIDROMASAJE" in t:
-                # Contorno exterior de bañera
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>')
-                # Cubeta interior ovalada / cantos redondeados
                 out.append(f'<rect x="{rx+3:.1f}" y="{ry+3:.1f}" width="{rw-6:.1f}" height="{rh-6:.1f}" rx="12" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
-                # Jets de hidromasaje en los laterales
                 if rh >= rw:
                     for k in (0.25, 0.50, 0.75):
                         out.append(f'<circle cx="{rx+5:.1f}" cy="{ry+rh*k:.1f}" r="1.8" fill="#38bdf8"/>')
@@ -1146,40 +1155,50 @@ class MarkdownCadRenderer:
                 out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+rw+2:.1f}" y2="{ry+rh+2:.1f}" stroke="#7dd3fc" stroke-width="1.5"/>')
 
             elif "LAVABO" in t:
-                # Encimera suspendida
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>')
-                if "DOBLE" in t or rw >= 1.2 * rh:
-                    # Dos senos
-                    sw = min(rw * 0.36, self.L(0.55))
-                    sh = rh * 0.65
+                if "DOBLE" in t or (rw >= 1.2 * rh and rw >= self.L(1.30)):
+                    sw = min(rw * 0.34, self.L(0.50))
+                    sh = min(rh * 0.68, self.L(0.38))
                     s1_x = rx + rw * 0.28 - sw / 2.0
                     s2_x = rx + rw * 0.72 - sw / 2.0
                     sy = ry + (rh - sh) / 2.0
-                    out.append(f'<rect x="{s1_x:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>')
+                    out.append(f'<rect x="{s1_x:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="6" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
                     out.append(f'<circle cx="{s1_x+sw/2:.1f}" cy="{sy+3:.1f}" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
-                    out.append(f'<rect x="{s2_x:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>')
+                    out.append(f'<rect x="{s2_x:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="6" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
                     out.append(f'<circle cx="{s2_x+sw/2:.1f}" cy="{sy+3:.1f}" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
                 else:
-                    sw = rw * 0.65
-                    sh = rh * 0.65
+                    sw = min(rw * 0.65, self.L(0.55))
+                    sh = min(rh * 0.65, self.L(0.40))
                     sx = rx + (rw - sw) / 2.0
                     sy = ry + (rh - sh) / 2.0
-                    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="4.5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.8"/>')
+                    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
                     out.append(f'<circle cx="{sx+sw/2:.1f}" cy="{sy+3:.1f}" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
-                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh + 8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh + 8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
 
             elif "INODORO" in t:
-                # Murete cisterna empotrada Geberit (en pared posterior, p.ej. en Y2)
-                ch = min(rh * 0.35, 12.0)
-                out.append(f'<rect x="{rx:.1f}" y="{ry+rh-ch:.1f}" width="{rw:.1f}" height="{ch:.1f}" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>')
-                out.append(f'<rect x="{rx+rw/2-4:.1f}" y="{ry+rh-ch+2.5:.1f}" width="8" height="4.5" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>')
-                bw = rw * 0.75
-                bh = rh - ch - 2
-                bx = rx + (rw - bw) / 2.0
-                by = ry + 2
-                out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>')
-                out.append(f'<rect x="{bx+3:.1f}" y="{by+3:.1f}" width="{bw-6:.1f}" height="{bh-6:.1f}" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>')
-                out.append(f'<text x="{rx+rw/2:.1f}" y="{by+bh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">WC</text>')
+                # Cisterna pegada a la pared correspondiente
+                if rw >= rh:
+                    cw = min(rw * 0.35, 12.0)
+                    out.append(f'<rect x="{rx+rw-cw:.1f}" y="{ry:.1f}" width="{cw:.1f}" height="{rh:.1f}" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>')
+                    out.append(f'<rect x="{rx+rw-cw+2:.1f}" y="{ry+rh/2-4:.1f}" width="4.5" height="8" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>')
+                    bw = rw - cw - 2
+                    bh = rh * 0.75
+                    bx = rx + 2
+                    by = ry + (rh - bh) / 2.0
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>')
+                    out.append(f'<rect x="{bx+3:.1f}" y="{by+3:.1f}" width="{bw-6:.1f}" height="{bh-6:.1f}" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>')
+                else:
+                    ch = min(rh * 0.35, 12.0)
+                    out.append(f'<rect x="{rx:.1f}" y="{ry+rh-ch:.1f}" width="{rw:.1f}" height="{ch:.1f}" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>')
+                    out.append(f'<rect x="{rx+rw/2-4:.1f}" y="{ry+rh-ch+2.5:.1f}" width="8" height="4.5" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>')
+                    bw = rw * 0.75
+                    bh = rh - ch - 2
+                    bx = rx + (rw - bw) / 2.0
+                    by = ry + 2
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>')
+                    out.append(f'<rect x="{bx+3:.1f}" y="{by+3:.1f}" width="{bw-6:.1f}" height="{bh-6:.1f}" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">WC</text>')
+
 
             else:
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
