@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hogar Oleiros — Planos Técnicos Multi-Capa &amp; Galería Coherente (Opción A)</title>
+  <title>Hogar Oleiros — Liáns / Montrove 600 m² (Sin Sótano · Planos Multi-Capa)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -45,8 +45,8 @@
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">OPCIÓN A · 4 DORMITORIOS</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">CLAUSTRO EN U · PASSIVHAUS</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">LIÁNS / MONTROVE · 600 m² (ORD. 2B)</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">SIN SÓTANO · 205,38 m² · 4 DORMITORIOS</span>
             <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">SINGLE SOURCE OF TRUTH (espacios/*.md)</span>
           </div>
           <h1 class="text-lg md:text-xl font-black text-white tracking-tight mt-0.5">
@@ -63,10 +63,10 @@
           🏛️ 4 Fachadas
         </button>
         <button id="tab-pb" onclick="switchTab('pb')" class="nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition">
-          🛋️ Planta Baja (2 Vistas)
+          🛋️ Planta Baja (PB-A)
         </button>
         <button id="tab-p1" onclick="switchTab('p1')" class="nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition">
-          🛏️ Planta Alta (Opción A)
+          🛏️ Planta Alta (P1-A)
         </button>
         <button id="tab-visores" onclick="switchTab('visores')" class="nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition">
           🧭 Visores 3D y Estudios
@@ -84,24 +84,18 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-extrabold text-white">Visor CAD Interactivo por Capas</h2>
+            <h2 class="text-lg font-extrabold text-white">Visor CAD Interactivo por Capas (Sin Sótano · 600 m² Ord. 2B)</h2>
             <p class="text-xs text-slate-400">
-              Compilados de forma 100% agnóstica desde <code class="text-emerald-400">espacios/PLANTA_BAJA_TOPOLOGIA.md</code> y <code class="text-emerald-400">espacios/PLANTA_ALTA_TOPOLOGIA.md</code>. Activa o desactiva cada capa técnica en tiempo real.
+              Compilados de forma 100% agnóstica desde <code class="text-emerald-400">espacios/PLANTA_BAJA_TOPOLOGIA.md</code> (119,90 m² cerrados) y <code class="text-emerald-400">espacios/PLANTA_ALTA_TOPOLOGIA.md</code> (85,48 m² cerrados). Activa o desactiva cada capa técnica en tiempo real.
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button id="btn-floor-sot" onclick="loadInteractiveFloor('sot')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white cursor-pointer">
-              Sótano (-2,80 m)
-            </button>
             <button id="btn-floor-pb" onclick="loadInteractiveFloor('pb')" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-400 cursor-pointer">
               Planta Baja PB-A (±0,00 m)
             </button>
             <button id="btn-floor-p1" onclick="loadInteractiveFloor('p1')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white cursor-pointer">
               Planta Alta P1-A (+3,15 m)
             </button>
-            <a href="propuestas/compilador_agnostico/plano_planta_sotano.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-900/60 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-emerald-500/40 transition">
-              ⬇ Sótano.dxf
-            </a>
             <a href="propuestas/compilador_agnostico/plano_planta_baja.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-900/60 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-emerald-500/40 transition">
               ⬇ PB.dxf
             </a>
@@ -114,6 +108,11 @@
         <!-- Layer toggles -->
         <div class="flex flex-wrap items-center gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs">
           <span class="font-bold text-slate-400 uppercase tracking-wider mr-1">Capas SVG:</span>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/40 cursor-pointer">
+            <input type="checkbox" checked onchange="toggleLayer('layer-carpinterias', this.checked)" class="accent-emerald-400">
+            <span class="font-mono font-bold text-emerald-300">layer-carpinterias</span>
+            <span class="text-slate-400 hidden sm:inline">(Puertas, Ventanas, Pasos Diáfanos)</span>
+          </label>
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-sky-500/40 cursor-pointer">
             <input type="checkbox" checked onchange="toggleLayer('layer-cotas', this.checked)" class="accent-sky-400">
             <span class="font-mono font-bold text-sky-300">layer-cotas</span>
@@ -127,7 +126,7 @@
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-purple-400/40 cursor-pointer">
             <input type="checkbox" checked onchange="toggleLayer('layer-aerotermia', this.checked)" class="accent-purple-400">
             <span class="font-mono font-bold text-purple-300">layer-aerotermia</span>
-            <span class="text-slate-400 hidden sm:inline">(Hidrokit 200L, UE Azotea, VMC Zehnder)</span>
+            <span class="text-slate-400 hidden sm:inline">(Hidrokit 200L, UE Cubierta, VMC Zehnder)</span>
           </label>
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-rose-400/40 cursor-pointer">
             <input type="checkbox" checked onchange="toggleLayer('layer-suelo-radiante', this.checked)" class="accent-rose-400">
@@ -184,9 +183,9 @@
     <!-- ================================================================ -->
     <section id="sec-p1" class="hidden space-y-5">
       <div>
-        <h2 class="text-xl font-extrabold text-white">Interiores Planta Alta (+3,15 m · Opción A — 4 Dormitorios + Sala Multiusos)</h2>
+        <h2 class="text-xl font-extrabold text-white">Interiores Planta Alta (+3,15 m · P1-A Optimizada — 4 Dormitorios · 85,48 m²)</h2>
         <p class="text-sm text-slate-400 mt-1">
-          Todas las estancias de P1 siguen la paleta canónica (roble europeo natural 1 lama, blanco roto NCS S 0502-Y, microcemento greige en baños y visuales al claustro / jardín sur / atardecer oeste).
+          Todas las estancias de P1 siguen la paleta canónica (roble europeo natural 1 lama, blanco roto NCS S 0502-Y, microcemento greige en baños y visuales al claustro y jardín sur).
         </p>
       </div>
       <div id="p1-rooms-list" class="space-y-6"></div>
@@ -236,57 +235,51 @@
 
   <script>
     const SHEETS = [
-      { title: "Sótano · Integrado (4 Capas)", svg: "propuestas/compilador_agnostico/plano_planta_sotano.svg", png: "propuestas/compilador_agnostico/plano_planta_sotano.png", tag: "SÓTANO", color: "amber" },
-      { title: "Sótano · Capa Cotas", svg: "propuestas/compilador_agnostico/capas/plano_planta_sotano_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_sotano_cotas.png", tag: "COTAS", color: "sky" },
-      { title: "Sótano · Capa Electricidad", svg: "propuestas/compilador_agnostico/capas/plano_planta_sotano_electricidad.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_sotano_electricidad.png", tag: "REBT", color: "amber" },
-      { title: "Sótano · Aerotermia & VMC", svg: "propuestas/compilador_agnostico/capas/plano_planta_sotano_aerotermia.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_sotano_aerotermia.png", tag: "VMC", color: "purple" },
-      { title: "Sótano · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_sotano_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_sotano_suelo_radiante.png", tag: "15cm", color: "rose" },
       { title: "PB-A · Integrado (4 Capas)", svg: "propuestas/compilador_agnostico/plano_planta_baja.svg", png: "propuestas/compilador_agnostico/plano_planta_baja.png", tag: "PB-A FULL", color: "sky" },
-      { title: "PB-A · Capa Cotas", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.png", tag: "COTAS", color: "sky" },
+      { title: "PB-A · Cotas y Carpinterías", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.png", tag: "COTAS", color: "sky" },
       { title: "PB-A · Capa Electricidad", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_electricidad.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_electricidad.png", tag: "REBT", color: "amber" },
       { title: "PB-A · Aerotermia & VMC", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_aerotermia.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_aerotermia.png", tag: "VMC", color: "purple" },
       { title: "PB-A · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_suelo_radiante.png", tag: "10/15cm", color: "rose" },
       { title: "P1-A · Integrado (4 Capas)", svg: "propuestas/compilador_agnostico/plano_planta_alta.svg", png: "propuestas/compilador_agnostico/plano_planta_alta.png", tag: "P1-A FULL", color: "emerald" },
-      { title: "P1-A · Capa Cotas", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.png", tag: "COTAS", color: "sky" },
+      { title: "P1-A · Cotas y Carpinterías", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.png", tag: "COTAS", color: "sky" },
       { title: "P1-A · Capa Electricidad", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.png", tag: "REBT", color: "amber" },
       { title: "P1-A · Aerotermia & VMC", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.png", tag: "VMC", color: "purple" },
       { title: "P1-A · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.png", tag: "10/15cm", color: "rose" }
     ];
 
     const FACHADAS = [
-      { title: "Fachada Norte (Acceso Noble Ajardinado)", desc: "Porche Peatonal PB-02 con puerta pivotante Iroko, zócalo granito silvestre y volumen P1 en U mostrando el arce japonés. Cero salientes de pérgola al Norte.", img: "renders/coherentes/fachada_norte.jpg" },
-      { title: "Fachada Sur (Porche Techado 3,00 m y 4 Dormitorios)", desc: "Voladizo continuo P1 con falso techo y tarima Iroko, correderas Cortizo Cor Vision Plus, churrasqueira de granito al Este y 4 ventanales de dormitorios en P1.", img: "renders/coherentes/fachada_sur.jpg" },
-      { title: "Fachada Este (Cocina, Comedor y Ala Suite)", desc: "Chimenea de granito en esquina SE, ventanal longitudinal sobre bancada Santos, cristalera comedor y fachada este de Vestidor y Baño Suite.", img: "renders/coherentes/fachada_este.jpg" },
-      { title: "Fachada Oeste (Pérgola Lateral, Wallbox VE y Mirador C-18)", desc: "Pérgola metálica negra con lamas Iroko enrasada al Norte, Wallbox VE 7,4 kW y gran mirador panorámico C-18 de la Sala Multiusos al atardecer.", img: "renders/coherentes/fachada_oeste.jpg" }
+      { title: "Fachada Norte (Acceso Noble Ajardinado)", desc: "Porche Peatonal PB-02 con puerta pivotante Iroko, zócalo granito silvestre y volumen P1 en U mostrando el arce japonés. Pérgola 2 coches + Trastero Jardín al Noroeste.", img: "renders/coherentes/fachada_norte.jpg" },
+      { title: "Fachada Sur (Porche Techado 2,60 m y 3 Dormitorios Sur)", desc: "Voladizo continuo P1 con falso techo y tarima Iroko, correderas Cortizo Cor Vision Plus, churrasqueira de granito al Este junto a Barra Bar In-Out.", img: "renders/coherentes/fachada_sur.jpg" },
+      { title: "Fachada Este (Cocina, Barra Bar y Ala Suite Recortada)", desc: "Ventanal longitudinal sobre bancada Santos, salida exterior de Lavandería PB-13 y ala Este de Vestidor y Baño Suite optimizada.", img: "renders/coherentes/fachada_este.jpg" },
+      { title: "Fachada Oeste (Pérgola 2 Coches, Almacén Jardín y Wallbox VE)", desc: "Pérgola metálica negra con lamas Iroko, Almacén Jardinería/Herramientas PB-13T (5,70 m²), Wallbox VE 7,4 kW y fachada Oeste limpia.", img: "renders/coherentes/fachada_oeste.jpg" }
     ];
 
     const PB_ROOMS = [
-      { id: "PB-04", name: "Hall / Recibidor Principal (12,95 m²)", p1: { img: "renders/coherentes/pb_04_hall_p1.jpg", label: "Perspectiva 1 · Vista Sur directa al Patio Claustro" }, p2: { img: "renders/coherentes/pb_04_hall_p2.jpg", label: "Perspectiva 2 · Contraplano hacia puerta pivotante Iroko y jardín Norte" } },
-      { id: "PB-07", name: "Patio Claustro Abierto (10,24 m²)", p1: { img: "renders/coherentes/pb_07_patio_p1.jpg", label: "Perspectiva 1 · Eje central con Acer palmatum y tarima Iroko" }, p2: { img: "renders/coherentes/pb_07_patio_p2.jpg", label: "Perspectiva 2 · Ángulo diagonal hacia galerías acristaladas P1 en U" } },
-      { id: "PB-08", name: "Cocina con Isla Santos Fine (15,20 m²)", p1: { img: "renders/coherentes/pb_08_cocina_p1.jpg", label: "Perspectiva 1 · Isla con Bora Pure y vistas directas al Patio Claustro" }, p2: { img: "renders/coherentes/pb_08_cocina_p2.jpg", label: "Perspectiva 2 · Contraplano hacia columnas, cava Santos y ventana Este" } },
-      { id: "PB-10", name: "Salón - Comedor Principal (64,55 m²)", p1: { img: "renders/coherentes/pb_10_salon_p1.jpg", label: "Perspectiva 1 · Vista Oeste hacia chimenea estanca, TV 77\" y Porche Sur" }, p2: { img: "renders/coherentes/pb_10_salon_p2.jpg", label: "Perspectiva 2 · Contraplano Este hacia comedor, cocina y Patio Claustro" } },
-      { id: "PB-14", name: "Porche Sur Techado y Churrasqueira (32,55 m²)", p1: { img: "renders/coherentes/pb_14_porche_p1.jpg", label: "Perspectiva 1 · Vista Este hacia la churrasqueira de granito gallego" }, p2: { img: "renders/coherentes/pb_14_porche_p2.jpg", label: "Perspectiva 2 · Contraplano Oeste desde la churrasqueira hacia el jardín" } },
-      { id: "PB-05", name: "Despacho / Suite Invitados (13,30 m²)", p1: { img: "renders/coherentes/pb_05_despacho_p1.jpg", label: "Perspectiva 1 · Puesto de trabajo con luz Norte sin reflejos" }, p2: null },
-      { id: "PB-03", name: "Zaguán Mudroom Cortavientos (8,05 m²)", p1: null, p2: null },
-      { id: "PB-06", name: "Baño Completo PB (11,72 m²)", p1: null, p2: null },
-      { id: "PB-12 / PB-09", name: "Escalera Volada Roble y Galería Oeste Claustro (15,40 m²)", p1: null, p2: null },
-      { id: "PB-13", name: "Sala Técnica / Surf Passivhaus (9,20 m²)", p1: null, p2: null },
-      { id: "PB-13B", name: "Lavandería y Plancha Oeste (13,68 m²)", p1: null, p2: null }
+      { id: "PB-04", name: "Hall / Recibidor Principal (15,68 m²)", p1: { img: "renders/coherentes/pb_04_hall_p1.jpg", label: "Perspectiva 1 · Vista Sur directa al Patio Claustro" }, p2: { img: "renders/coherentes/pb_04_hall_p2.jpg", label: "Perspectiva 2 · Contraplano hacia puerta pivotante Iroko y jardín Norte" } },
+      { id: "PB-07", name: "Patio Claustro Abierto (6,76 m² · 2,60 × 2,60 m)", p1: { img: "renders/coherentes/pb_07_patio_p1.jpg", label: "Perspectiva 1 · Eje central con Acer palmatum y tarima Iroko" }, p2: { img: "renders/coherentes/pb_07_patio_p2.jpg", label: "Perspectiva 2 · Ángulo diagonal hacia galerías acristaladas P1 en U" } },
+      { id: "PB-08", name: "Cocina con Isla Santos Fine (10,85 m² + Despensa 4,03 m²)", p1: { img: "renders/coherentes/pb_08_cocina_p1.jpg", label: "Perspectiva 1 · Isla con Bora Pure y vistas directas al Patio Claustro" }, p2: { img: "renders/coherentes/pb_08_cocina_p2.jpg", label: "Perspectiva 2 · Contraplano hacia columnas, despensa y ventana Este" } },
+      { id: "PB-10 / 11 / 16", name: "Salón + Comedor + Barra Bar In-Out (47,52 m² diáfanos)", p1: { img: "renders/coherentes/pb_10_salon_p1.jpg", label: "Perspectiva 1 · Vista Oeste hacia chimenea estanca, TV 77\" y Porche Sur" }, p2: { img: "renders/coherentes/pb_10_salon_p2.jpg", label: "Perspectiva 2 · Contraplano Este hacia comedor, barra bar y Patio Claustro" } },
+      { id: "PB-14", name: "Porche Sur Techado y Churrasqueira (28,08 m²)", p1: { img: "renders/coherentes/pb_14_porche_p1.jpg", label: "Perspectiva 1 · Vista Este hacia la churrasqueira de granito gallego" }, p2: { img: "renders/coherentes/pb_14_porche_p2.jpg", label: "Perspectiva 2 · Contraplano Oeste desde la churrasqueira hacia el jardín" } },
+      { id: "PB-05", name: "Despacho / Habitación Invitados (8,96 m²)", p1: { img: "renders/coherentes/pb_05_despacho_p1.jpg", label: "Perspectiva 1 · Puesto de trabajo con luz Norte sin reflejos" }, p2: null },
+      { id: "PB-06", name: "Baño Completo PB Bisagra (10,08 m²)", p1: null, p2: null },
+      { id: "PB-12 / PB-09", name: "Escalera Volada Roble y Pasillo Seguro 1,20 m (8,28 m²)", p1: null, p2: null },
+      { id: "PB-13", name: "Lavandería + Sala Técnica Passivhaus Noreste (6,20 m²)", p1: null, p2: null },
+      { id: "PB-13T / PB-01", name: "Almacén Jardinería/Herramientas (5,70 m²) + Pérgola 2 Coches (21,60 m²)", p1: null, p2: null }
     ];
 
     const P1_ROOMS = [
-      { id: "PA-09 / PA-16", name: "Galería Mirador Claustro y Rincón Estudio (35,65 m²)", p1: null, p2: null },
-      { id: "PA-19", name: "Baño Compartido Hijos / Invitados (9,20 m²)", p1: null, p2: null },
-      { id: "PA-19B", name: "Sala Multiusos Atardecer / Cine (16,43 m²)", p1: null, p2: null },
-      { id: "PA-25", name: "Dormitorio 4 / Invitados / Despacho P1 (16,24 m²)", p1: null, p2: null },
-      { id: "PA-17", name: "Dormitorio Infantil Niña (14,68 m²)", p1: null, p2: null },
-      { id: "PA-18", name: "Dormitorio Infantil Niño (14,24 m²)", p1: null, p2: null },
-      { id: "PA-20", name: "Master Suite Matrimonio (13,35 m²)", p1: null, p2: null },
-      { id: "PA-21", name: "Gran Vestidor Suite en U (17,10 m²)", p1: null, p2: null },
-      { id: "PA-22", name: "Baño Privado Suite (15,20 m²)", p1: null, p2: null }
+      { id: "PA-16 / PA-09", name: "Galería Distribuidora Claustro Compacta (14,12 m²)", p1: null, p2: null },
+      { id: "PA-25", name: "Dormitorio 4 / Invitados Noroeste a pie de escalera (9,52 m²)", p1: null, p2: null },
+      { id: "PA-19", name: "Baño Compartido Hijos / Invitados (6,16 m²)", p1: null, p2: null },
+      { id: "PA-17", name: "Dormitorio Infantil Niña Suroeste (12,58 m²)", p1: null, p2: null },
+      { id: "PA-18", name: "Dormitorio Infantil Niño Sur (10,54 m²)", p1: null, p2: null },
+      { id: "PA-20", name: "Master Suite Matrimonio Sureste (13,60 m²)", p1: null, p2: null },
+      { id: "PA-21", name: "Vestidor Suite Optimizado (6,20 m²)", p1: null, p2: null },
+      { id: "PA-22", name: "Baño Privado Suite Optimizado (6,20 m²)", p1: null, p2: null }
     ];
 
     const layerState = {
+      'layer-carpinterias': true,
       'layer-cotas': true,
       'layer-electricidad': true,
       'layer-aerotermia': true,
@@ -307,7 +300,6 @@
 
     async function loadInteractiveFloor(floor) {
       const map = {
-        sot: { btn: 'btn-floor-sot', svg: 'propuestas/compilador_agnostico/plano_planta_sotano.svg' },
         pb:  { btn: 'btn-floor-pb',  svg: 'propuestas/compilador_agnostico/plano_planta_baja.svg' },
         p1:  { btn: 'btn-floor-p1',  svg: 'propuestas/compilador_agnostico/plano_planta_alta.svg' }
       };
