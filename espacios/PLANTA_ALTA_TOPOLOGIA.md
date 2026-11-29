@@ -8,7 +8,7 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
    * **Dormitorio Infantil Niña (`PA-17`):** Puerta `P-13` (`X=6.50..5.65, Y=13.80`) pegada a la pared divisoria Este, abatiendo contra el tabique y no hacia el centro.
    * **Baño Compartido Hijos (`PA-19`):** Puerta `P-11` (`X=6.65..7.50, Y=13.80`) pegada a la pared divisoria Oeste, abatiendo contra el tabique, liberando 1,75 m limpios en el muro frontal para lavabos y sanitarios.
    * **Dormitorio Infantil Niño (`PA-18`):** Puerta `P-14` (`X=9.35..10.20, Y=13.80`) pegada a la pared divisoria Oeste, abatiendo contra el tabique para dejar todo el centro y testero libre a armarios y cama.
-   * **Master Suite (`PA-20`):** Puerta noble `P-15` (`X=12.05..12.90, Y=13.80`) pegada a pared divisoria Oeste.
+   * **Master Suite (`PA-20` / `PA-21`):** Puerta noble `P-15` (`X=11.55, Y=13.65..12.80`) en el muro Oeste del vestidor/distribuidor privado, accediendo desde la galería `PA-16` (estilo suite de hotel 5*), que distribuye al Baño Privado (`PA-22`, Norte) y al Dormitorio Principal (`PA-20`, Sur mediante corredera `P-16`).
 3. **Distribución simétrica y porche:** `PA-17`, `PA-19`, `PA-18` y `PA-20` vuelan 1:1 sobre el Porche Sur techado (`Y = 18.80 m`).
 
 ---
@@ -163,8 +163,8 @@ Este documento actúa como el **Master Plan Semántico de Planta Primera (+3,15 
 | **P-13** | `PUERTA_BATIENTE` | Galería PA-16 -> Dormitorio Niña PA-17 | `(6.50, 13.80) -> (5.65, 13.80)` | **Batiente 0,85 m (+Y) pegada a pared este abriendo hacia el tabique** |
 | **P-11** | `PUERTA_BATIENTE` | Galería PA-16 -> Baño Hijos PA-19 | `(6.65, 13.80) -> (7.50, 13.80)` | **Batiente fonoaislante 0,85 m (+Y) pegada a pared oeste abriendo hacia el tabique** |
 | **P-14** | `PUERTA_BATIENTE` | Galería PA-16 -> Dormitorio Niño PA-18 | `(9.35, 13.80) -> (10.20, 13.80)` | **Batiente acústica 0,85 m (+Y) pegada a pared oeste abriendo hacia el tabique** |
-| **P-15** | `PUERTA_BATIENTE` | Galería PA-16 -> Master Suite PA-20 | `(12.05, 13.80) -> (12.90, 13.80)` | **Acceso noble Suite 0,85 m (+Y) pegada a pared oeste abriendo hacia el tabique** |
-| **P-16** | `PUERTA_CORREDERA` | Master Suite PA-20 -> Vestidor PA-21 | `(12.60, 13.80) -> (13.60, 13.80)` | Corredera embutida 1,00 m |
+| **P-15** | `PUERTA_BATIENTE` | Galería PA-16 -> Vestidor / Master Suite PA-21 | `(11.55, 13.65) -> (11.55, 12.80)` | **Acceso noble Master Suite 0,85 m (+X) desde galería a vestidor/distribuidor privado** |
+| **P-16** | `PUERTA_CORREDERA` | Vestidor PA-21 -> Dormitorio Suite PA-20 | `(12.60, 13.80) -> (13.60, 13.80)` | Corredera embutida roble 1,00 m |
 | **P-17** | `PUERTA_CORREDERA` | Vestidor PA-21 -> Baño Suite PA-22 | `(12.60, 11.80) -> (13.60, 11.80)` | Corredera vidrio/roble 1,00 m |
 | **C-11** | `VENTANA` | Ventana Oeste Multiusos PA-25 | `(3.85, 10.60) -> (3.85, 12.40)` | Ventana tarde 1,80 m |
 | **C-11N** | `VENTANA` | Ventana Norte Multiusos PA-25 | `(4.80, 9.80) -> (6.80, 9.80)` | Ventana norte panorámica 2,00 m |
