@@ -106,4 +106,18 @@ Superficie equivalente de contrata: `132,00 m²` cerrados + `50 %` de `14,00 m²
 ### Recomendación Estratégica por Fases
 1. **Dejar la segregación hecha desde el inicio** (incluyendo las dos acometidas independientes en la zanja Oeste y los dos derribos de una sola vez).
 2. **Si necesitáis reducir hipoteca en vuestra casa principal:** Vender el solar segregado de `400 m²` (`~125.000 – 145.000 €`) os financia de golpe las demoliciones, la segregación y el salto de calidades/garaje cerrado.
-3. **Si tenéis capacidad financiera o queréis construir patrimonio en Fase 2:** La **Opción B (Funcional Inversión · `132 m²` · `~301.250 €` en obra simultánea o `~321.500 €` en Fase 2)** ofrece la **mejor relación inversión/renta (`~6,5 %` neto sobre obra, `~1.950 €/mes` con reducción fiscal del 50 % en IRPF)** y una plusvalía latente inmediata al terminar la obra (`~480.000 €` valor de mercado frente a `~431.000 €` de coste total incluyendo solar).
+3. **Si tenéis capacidad financiera o queréis construir patrimonio en Fase 2:** La **Opción B (Funcional Inversión · `133,20 m²` · `~301.250 €` en obra simultánea o `~321.500 €` en Fase 2)** ofrece la **mejor relación inversión/renta (`~6,5 %` neto sobre obra, `~1.950 €/mes` con reducción fiscal del 50 % en IRPF)** y una plusvalía latente inmediata al terminar la obra (`~480.000 €` valor de mercado frente a `~431.000 €` de coste total incluyendo solar).
+
+---
+
+## 6. Planos CAD (PB + P1) y Renders Fotorrealistas Generados
+
+* **Single Source of Truth (SSOT):**
+  * Planta Baja (`74,00 m²` cerrados · `18,5 % ≤ 20 %`): [`espacios/alquiler_400m2/PLANTA_BAJA_TOPOLOGIA.md`](../espacios/alquiler_400m2/PLANTA_BAJA_TOPOLOGIA.md)
+  * Planta Alta (`59,20 m²` cerrados · Total `133,20 m² ≤ 140 m²`): [`espacios/alquiler_400m2/PLANTA_ALTA_TOPOLOGIA.md`](../espacios/alquiler_400m2/PLANTA_ALTA_TOPOLOGIA.md)
+* **Planos CAD Multi-Capa (SVG / PNG / DXF):**
+  * Carpeta [`propuestas/alquiler_400m2/`](../propuestas/alquiler_400m2/) — incluye `plano_planta_baja.svg/.png/.dxf`, `plano_planta_alta.svg/.png/.dxf` y láminas independientes por capa en `propuestas/alquiler_400m2/capas/`.
+* **Renders Exteriores y Conjunto 1.300 m²:**
+  * Exterior Casa Alquiler (`400 m²` NO): [`renders/coherentes/casa_alquiler_400m2_exterior.jpg`](../renders/coherentes/casa_alquiler_400m2_exterior.jpg)
+  * Vista Aérea del Conjunto Completo (Vivienda Principal `900 m²` + Casa Alquiler `400 m²`): [`renders/coherentes/conjunto_aereo_dos_viviendas_1300m2.jpg`](../renders/coherentes/conjunto_aereo_dos_viviendas_1300m2.jpg)
+

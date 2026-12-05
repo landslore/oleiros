@@ -102,11 +102,23 @@
             <button id="btn-floor-p1" onclick="loadInteractiveFloor('p1')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white cursor-pointer">
               Planta Alta P1 (+3,15 m)
             </button>
+            <button id="btn-floor-alquiler_pb" onclick="loadInteractiveFloor('alquiler_pb')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-teal-300 border border-teal-500/40 hover:text-white cursor-pointer">
+              🏠 Alquiler PB (400 m²)
+            </button>
+            <button id="btn-floor-alquiler_p1" onclick="loadInteractiveFloor('alquiler_p1')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-teal-300 border border-teal-500/40 hover:text-white cursor-pointer">
+              🏠 Alquiler P1 (400 m²)
+            </button>
             <a href="propuestas/compilador_agnostico/plano_planta_baja.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-900/60 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-emerald-500/40 transition">
               ⬇ PB.dxf
             </a>
             <a href="propuestas/compilador_agnostico/plano_planta_alta.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-900/60 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-emerald-500/40 transition">
               ⬇ P1.dxf
+            </a>
+            <a href="propuestas/alquiler_400m2/plano_planta_baja.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-teal-900/60 hover:bg-teal-700 text-teal-300 hover:text-white border border-teal-500/40 transition">
+              ⬇ ALQ-PB.dxf
+            </a>
+            <a href="propuestas/alquiler_400m2/plano_planta_alta.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-teal-900/60 hover:bg-teal-700 text-teal-300 hover:text-white border border-teal-500/40 transition">
+              ⬇ ALQ-P1.dxf
             </a>
           </div>
         </div>
@@ -295,7 +307,11 @@
       { title: "P1 · Cotas y Carpinterías", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.png", tag: "COTAS", color: "sky" },
       { title: "P1 · Capa Electricidad", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.png", tag: "REBT", color: "amber" },
       { title: "P1 · Aerotermia & VMC", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.png", tag: "VMC", color: "purple" },
-      { title: "P1 · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.png", tag: "10/15cm", color: "rose" }
+      { title: "P1 · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.png", tag: "10/15cm", color: "rose" },
+      { title: "Alquiler 400m² · PB Integrado", svg: "propuestas/alquiler_400m2/plano_planta_baja.svg", png: "propuestas/alquiler_400m2/plano_planta_baja.png", tag: "ALQ PB", color: "teal" },
+      { title: "Alquiler 400m² · PB Cotas & Mob.", svg: "propuestas/alquiler_400m2/capas/plano_planta_baja_cotas.svg", png: "propuestas/alquiler_400m2/capas/plano_planta_baja_cotas.png", tag: "ALQ PB", color: "teal" },
+      { title: "Alquiler 400m² · P1 Integrado", svg: "propuestas/alquiler_400m2/plano_planta_alta.svg", png: "propuestas/alquiler_400m2/plano_planta_alta.png", tag: "ALQ P1", color: "teal" },
+      { title: "Alquiler 400m² · P1 Cotas & Mob.", svg: "propuestas/alquiler_400m2/capas/plano_planta_alta_cotas.svg", png: "propuestas/alquiler_400m2/capas/plano_planta_alta_cotas.png", tag: "ALQ P1", color: "teal" }
     ];
 
     const ZONAS = [
@@ -379,7 +395,9 @@
     ];
 
     const FACHADAS = [
-      { title: "Vista Aérea 3/4 · Parcela 900 m² (+ 400 m² Segregada NO)", desc: "Implantación completa sobre terreno llano: vial Oeste (12 m segregada + 13,21 m propios), carril al Garaje Cerrado, claustro en U con arce japonés, Porche Sur 3,20 m, piscina y seto alto de privacidad Sur.", img: "renders/coherentes/vista_aerea_parcela_900m2.jpg" },
+      { title: "Conjunto Aéreo 1.300 m² · Vivienda Principal (900 m²) + Casa Alquiler (400 m² NO)", desc: "Vista aérea completa de las dos parcelas segregadas en el mismo lado del vial Oeste: Casa de Alquiler Compacta B+1 (133,20 m²) en el NO con muro Este ciego y seto alto separador frente a la Vivienda Principal (270,40 m²) con garaje cerrado, claustro y piscina.", img: "renders/coherentes/conjunto_aereo_dos_viviendas_1300m2.jpg" },
+      { title: "Casa de Alquiler 400 m² (NO) · Exterior B+1 (133,20 m² · 3D + Despacho)", desc: "Arquitectura hermana en blanco roto NCS S 0502-Y, zócalo de granito gallego, pérgola 2 coches + Wallbox VE en retranqueo Oeste, porche Sur de Iroko, jardín privado y fachada Este 100 % ciega para privacidad absoluta.", img: "renders/coherentes/casa_alquiler_400m2_exterior.jpg" },
+      { title: "Vista Aérea 3/4 · Parcela 900 m² (+ 400 m² Segregada NO)", desc: "Implantación de la vivienda principal sobre terreno llano con la parcela segregada NO reservada en verde: vial Oeste (12 m segregada + 13,21 m propios), carril al Garaje Cerrado, claustro en U con arce japonés, Porche Sur 3,20 m y piscina.", img: "renders/coherentes/vista_aerea_parcela_900m2.jpg" },
       { title: "Fachada Oeste (Acceso Principal · Garaje Cerrado + Porche Oeste)", desc: "Garaje cerrado 2 coches (32,48 m²) con cubierta vegetal sedum y puerta seccional RAL 9005, porche peatonal Oeste con puerta pivotante Iroko, y muro ciego escudo del Salón TV 85\"-98\".", img: "renders/coherentes/fachada_oeste.jpg" },
       { title: "Fachada Sur (Porche Techado 3,20 m, Piscina y 4 Piezas Sur)", desc: "Voladizo P1 1:1 con 4 ventanas simétricas (baño traslúcido central), correderas Cor Vision Plus, pasaplatos Barra Bar In-Out, churrasqueira de granito Sureste y piscina de 7,5×3,5 m.", img: "renders/coherentes/fachada_sur.jpg" },
       { title: "Fachada Norte (Alzado Posterior Privado + Claustro en U)", desc: "Sin acceso principal (trasladado al Oeste): ventanas horizontales de Despacho (2,80 m) y Lavandería (1,60 m), cubierta vegetal del garaje al NO y copa del arce japonés entre las alas P1.", img: "renders/coherentes/fachada_norte.jpg" },
@@ -526,9 +544,11 @@
 
     async function loadInteractiveFloor(floor) {
       const map = {
-        site: { btn: 'btn-floor-site', svg: 'propuestas/compilador_agnostico/plano_implantacion_parcela_900m2.svg' },
-        pb:   { btn: 'btn-floor-pb',   svg: 'propuestas/compilador_agnostico/plano_planta_baja.svg' },
-        p1:   { btn: 'btn-floor-p1',   svg: 'propuestas/compilador_agnostico/plano_planta_alta.svg' }
+        site:        { btn: 'btn-floor-site',        svg: 'propuestas/compilador_agnostico/plano_implantacion_parcela_900m2.svg' },
+        pb:          { btn: 'btn-floor-pb',          svg: 'propuestas/compilador_agnostico/plano_planta_baja.svg' },
+        p1:          { btn: 'btn-floor-p1',          svg: 'propuestas/compilador_agnostico/plano_planta_alta.svg' },
+        alquiler_pb: { btn: 'btn-floor-alquiler_pb', svg: 'propuestas/alquiler_400m2/plano_planta_baja.svg' },
+        alquiler_p1: { btn: 'btn-floor-alquiler_p1', svg: 'propuestas/alquiler_400m2/plano_planta_alta.svg' }
       };
       Object.entries(map).forEach(([k, v]) => {
         const el = document.getElementById(v.btn);
