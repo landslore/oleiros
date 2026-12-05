@@ -120,4 +120,6 @@ Superficie equivalente de contrata: `132,00 m²` cerrados + `50 %` de `14,00 m²
 * **Renders Exteriores y Conjunto 1.300 m²:**
   * Exterior Casa Alquiler (`400 m²` NO): [`renders/coherentes/casa_alquiler_400m2_exterior.jpg`](../renders/coherentes/casa_alquiler_400m2_exterior.jpg)
   * Vista Aérea del Conjunto Completo (Vivienda Principal `900 m²` + Casa Alquiler `400 m²`): [`renders/coherentes/conjunto_aereo_dos_viviendas_1300m2.jpg`](../renders/coherentes/conjunto_aereo_dos_viviendas_1300m2.jpg)
+* **Estrategia Financiera Maestra en 2 Fases (Construir Casa Pequeña Primero → Vivir/Ahorrar → Casa Grande):**
+  * [`docs/ESTRATEGIA_FINANCIERA_2_FASES_OLEIROS.md`](./ESTRATEGIA_FINANCIERA_2_FASES_OLEIROS.md)
 

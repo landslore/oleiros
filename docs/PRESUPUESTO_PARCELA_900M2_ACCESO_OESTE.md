@@ -4,7 +4,8 @@
 > **Rama:** `feature/ajuste-parcela-acceso-oeste`  
 > **Ubicación:** Concello de Oleiros (A Coruña) · Terreno llano (`±0,00 m`)  
 > **Fuentes SSOT:** [`PLANTA_BAJA_TOPOLOGIA.md`](../espacios/PLANTA_BAJA_TOPOLOGIA.md), [`PLANTA_ALTA_TOPOLOGIA.md`](../espacios/PLANTA_ALTA_TOPOLOGIA.md), [`IMPLANTACION_PARCELA_900M2.md`](../espacios/IMPLANTACION_PARCELA_900M2.md)  
-> **Script y CSV:** [`generar_presupuesto_900m2_y_alquiler.py`](../generar_presupuesto_900m2_y_alquiler.py) · [`presupuesto_vivienda_900m2.csv`](../presupuesto_vivienda_900m2.csv)
+> **Script y CSV:** [`generar_presupuesto_900m2_y_alquiler.py`](../generar_presupuesto_900m2_y_alquiler.py) · [`presupuesto_vivienda_900m2.csv`](../presupuesto_vivienda_900m2.csv)  
+> **Plan Financiero Real (`200k €` suelo · `450k €` liquidez · 2 Fases):** [`ESTRATEGIA_FINANCIERA_2_FASES_OLEIROS.md`](./ESTRATEGIA_FINANCIERA_2_FASES_OLEIROS.md)
 
 ---
 
