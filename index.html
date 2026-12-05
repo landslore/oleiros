@@ -63,7 +63,7 @@
           🔎 Zoom por Zonas (1:20/1:25)
         </button>
         <button id="tab-fachadas" onclick="switchTab('fachadas')" class="nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition">
-          🏛️ 4 Fachadas
+          🏛️ Fachadas + Aérea
         </button>
         <button id="tab-pb" onclick="switchTab('pb')" class="nav-tab px-3.5 py-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 font-semibold cursor-pointer transition">
           🛋️ Planta Baja (PB)
@@ -379,10 +379,11 @@
     ];
 
     const FACHADAS = [
-      { title: "Fachada Norte (Acceso Noble Ajardinado)", desc: "Referencia visual de paleta material canónica: revoque NCS S 0502-Y, zócalo granito silvestre, carpinterías RAL 9005 y madera Iroko FSC.", img: "renders/coherentes/fachada_norte.jpg" },
-      { title: "Fachada Sur (Porche Techado 3,20 m y 4 Piezas Sur)", desc: "Voladizo continuo P1 con falso techo y tarima Iroko, correderas Cortizo Cor Vision Plus, churrasqueira de granito al Este junto a Barra Bar In-Out.", img: "renders/coherentes/fachada_sur.jpg" },
-      { title: "Fachada Este (Cocina, Barra Bar y Ala Suite)", desc: "Ventanal longitudinal sobre bancada Santos hacia jardín privado Este, salida exterior de Despensa y ala Este de Master Suite.", img: "renders/coherentes/fachada_este.jpg" },
-      { title: "Fachada Oeste (Escudo Garaje Cerrado + Llegada Oeste)", desc: "Referencia exterior Oeste previa a la actualización a garaje cerrado 2 coches y porche peatonal Oeste (renders nuevos pendientes de confirmar ajustes).", img: "renders/coherentes/fachada_oeste.jpg" }
+      { title: "Vista Aérea 3/4 · Parcela 900 m² (+ 400 m² Segregada NO)", desc: "Implantación completa sobre terreno llano: vial Oeste (12 m segregada + 13,21 m propios), carril al Garaje Cerrado, claustro en U con arce japonés, Porche Sur 3,20 m, piscina y seto alto de privacidad Sur.", img: "renders/coherentes/vista_aerea_parcela_900m2.jpg" },
+      { title: "Fachada Oeste (Acceso Principal · Garaje Cerrado + Porche Oeste)", desc: "Garaje cerrado 2 coches (32,48 m²) con cubierta vegetal sedum y puerta seccional RAL 9005, porche peatonal Oeste con puerta pivotante Iroko, y muro ciego escudo del Salón TV 85\"-98\".", img: "renders/coherentes/fachada_oeste.jpg" },
+      { title: "Fachada Sur (Porche Techado 3,20 m, Piscina y 4 Piezas Sur)", desc: "Voladizo P1 1:1 con 4 ventanas simétricas (baño traslúcido central), correderas Cor Vision Plus, pasaplatos Barra Bar In-Out, churrasqueira de granito Sureste y piscina de 7,5×3,5 m.", img: "renders/coherentes/fachada_sur.jpg" },
+      { title: "Fachada Norte (Alzado Posterior Privado + Claustro en U)", desc: "Sin acceso principal (trasladado al Oeste): ventanas horizontales de Despacho (2,80 m) y Lavandería (1,60 m), cubierta vegetal del garaje al NO y copa del arce japonés entre las alas P1.", img: "renders/coherentes/fachada_norte.jpg" },
+      { title: "Fachada Este (Jardín Privado · Cocina Santos y Master Suite)", desc: "Ventana corrida de 3,60 m sobre bancada Santos, puerta de servicio Despensa al NE, dos ventanas simétricas en Vestidor/Baño Suite P1 y churrasqueira de granito al Sureste.", img: "renders/coherentes/fachada_este.jpg" }
     ];
 
     const PB_ROOMS = [
