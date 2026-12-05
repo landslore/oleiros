@@ -8,14 +8,16 @@
 
 ## 1. Documentos Maestros Globales
 
-1. [SISTEMA_COORDENADAS_Y_EJES.md](./SISTEMA_COORDENADAS_Y_EJES.md):
-   * Origen `(0,0)`, escala (`50 px = 1,00 m`), ejes estructurales (A–E y 1–6) y cotas Z en altura.
-2. [CRITERIOS_MATERIALES_Y_ARMONIA.md](./CRITERIOS_MATERIALES_Y_ARMONIA.md):
+1. [IMPLANTACION_PARCELA_900M2.md](./IMPLANTACION_PARCELA_900M2.md):
+   * Segregación de parcela matriz (`1.300 m²` → `400 m²` NO + `900 m²` principal), frente vial Oeste (`12,00 + 13,21 m`), demoliciones, retranqueos y alineación paralela a linde NE.
+2. [SISTEMA_COORDENADAS_Y_EJES.md](./SISTEMA_COORDENADAS_Y_EJES.md):
+   * Origen `(0,0)`, escala (`50 px = 1,00 m`), ejes estructurales y cotas Z en altura.
+3. [CRITERIOS_MATERIALES_Y_ARMONIA.md](./CRITERIOS_MATERIALES_Y_ARMONIA.md):
    * **Pliego Canónico de Acabados:** Paleta cromática (NCS S 0502-Y, NCS S 2005-Y20R, RAL 9005 ST), maderas nobles (Roble natural interior, Iroko exterior), piedra caliza, porcelánicos C2/C3 e iluminación cálida (2.700 K CRI>90). Reglas de oro anti-ruptura de armonía.
-3. [PLANTA_BAJA_TOPOLOGIA.md](./PLANTA_BAJA_TOPOLOGIA.md):
-   * Bounding boxes de todas las estancias de PB (`109,25 m²` útiles interiores), grafo de adyacencias, red de puertas (C-01 a C-07, P-01 a P-06) y conexiones con exteriores.
-4. [PLANTA_ALTA_TOPOLOGIA.md](./PLANTA_ALTA_TOPOLOGIA.md):
-   * Bounding boxes de todas las estancias de P1 (`89,40 m²` útiles interiores), red de circulación, carpinterías (C-10 a C-15, P-07 a P-12) y coordinación de cargas con PB.
+4. [PLANTA_BAJA_TOPOLOGIA.md](./PLANTA_BAJA_TOPOLOGIA.md):
+   * Bounding boxes de PB (`126,56 m²` vivienda cerrada + `32,48 m²` garaje cerrado = `159,04 m²` ocupación PB · 17,67 %), acceso Oeste, carpinterías, mobiliario e instalaciones.
+5. [PLANTA_ALTA_TOPOLOGIA.md](./PLANTA_ALTA_TOPOLOGIA.md):
+   * Bounding boxes de P1 (`111,36 m²` cerrados · 4 piezas Sur de `3,00 × 4,80 m = 14,40 m²` + Suite + Multiusos), claustro 1:1 (`3,20 × 3,20 m`) e instalaciones.
 
 ---
 
