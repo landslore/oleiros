@@ -62,7 +62,7 @@ class RoomData:
 
     @property
     def is_green_or_garden(self) -> bool:
-        t = (self.name + " " + self.notes).lower()
+        t = self.name.lower()
         return any(k in t for k in ["jardín", "jardin", "césped", "cesped", "pradera", "vegetación"])
 
     @property
@@ -74,6 +74,11 @@ class RoomData:
     def is_tile(self) -> bool:
         t = (self.name + " " + self.notes).lower()
         return any(k in t for k in ["baño", "bano", "gres", "cerámico", "ceramico", "porcelánico", "porcelanico", "c3", "cocina", "lavandería"])
+
+    @property
+    def is_staircase(self) -> bool:
+        t = self.name.lower()
+        return "escalera" in t or self.room_id.lower().endswith("-12")
 
 
 class DimensionData:
@@ -129,6 +134,36 @@ class RadiantZone:
         self.length_str = length_str.strip()
 
 
+class OpeningData:
+    def __init__(self, op_id: str, op_type: str, desc: str,
+                 x1: float, y1: float, x2: float, y2: float, spec: str = ""):
+        self.op_id = op_id.strip()
+        self.op_type = op_type.strip().upper()
+        self.desc = desc.strip()
+        self.x1 = x1
+        self.y1 = y1
+        self.x2 = x2
+        self.y2 = y2
+        self.spec = spec.strip()
+
+
+class FurnitureData:
+    def __init__(self, furn_id: str, furn_type: str, room_id: str,
+                 x1: float, y1: float, x2: float, y2: float,
+                 label: str = "", spec: str = ""):
+        self.furn_id = furn_id.strip()
+        self.furn_type = furn_type.strip().upper()
+        self.room_id = room_id.strip()
+        self.x1 = min(x1, x2)
+        self.y1 = min(y1, y2)
+        self.x2 = max(x1, x2)
+        self.y2 = max(y1, y2)
+        self.width = round(self.x2 - self.x1, 2)
+        self.height = round(self.y2 - self.y1, 2)
+        self.label = label.strip() or self.furn_id
+        self.spec = spec.strip()
+
+
 # ==============================================================================
 # 2. PARSER ESTRICTO DE MARKDOWN ARQUITECTÓNICO (MULTI-CAPA)
 # ==============================================================================
@@ -156,6 +191,8 @@ class FloorTopology:
         self.aero_runs: List[PolylineRun] = []
         self.radiant_nodes: List[PointNode] = []
         self.radiant_zones: List[RadiantZone] = []
+        self.openings: List[OpeningData] = []
+        self.furniture: List[FurnitureData] = []
         self._parse()
 
     @staticmethod
@@ -163,6 +200,12 @@ class FloorTopology:
         return cell.replace("**", "").replace("`", "").strip()
 
     def _detect_section(self, heading_lower: str) -> Optional[str]:
+        if "matriz" in heading_lower or "bounding" in heading_lower or "estancias" in heading_lower:
+            return "rooms"
+        if "layer-mobiliario" in heading_lower or "mobiliario" in heading_lower or "furniture" in heading_lower:
+            return "mobiliario"
+        if "layer-carpinterias" in heading_lower or "carpinter" in heading_lower:
+            return "carpinterias"
         if "layer-cotas" in heading_lower or ("cotas" in heading_lower and ("interior" in heading_lower or "perimetral" in heading_lower)):
             return "cotas"
         if "layer-electricidad" in heading_lower or "electricidad" in heading_lower:
@@ -171,8 +214,6 @@ class FloorTopology:
             return "aerotermia"
         if "layer-suelo-radiante" in heading_lower or "suelo radiante" in heading_lower:
             return "suelo_radiante"
-        if "matriz" in heading_lower or "bounding" in heading_lower or "estancias" in heading_lower:
-            return "rooms"
         return None
 
     def _parse(self):
@@ -328,6 +369,29 @@ class FloorTopology:
                 label = self._clean(cols[5]) if len(cols) > 5 else node_id
                 self.radiant_nodes.append(PointNode(node_id, node_type, room_id, x, y, spec, label))
 
+        elif section == "carpinterias":
+            m = self.RANGE_RE.search(row_text)
+            if not m:
+                return
+            x1, y1, x2, y2 = map(float, m.groups())
+            op_id = self._clean(cols[0])
+            op_type = self._clean(cols[1]) if len(cols) > 1 else "VENTANA"
+            desc = self._clean(cols[2]) if len(cols) > 2 else ""
+            spec = self._clean(cols[4]) if len(cols) > 4 else ""
+            self.openings.append(OpeningData(op_id, op_type, desc, x1, y1, x2, y2, spec))
+
+        elif section == "mobiliario":
+            m = self.RANGE_RE.search(row_text)
+            if not m:
+                return
+            x1, y1, x2, y2 = map(float, m.groups())
+            furn_id = self._clean(cols[0])
+            furn_type = self._clean(cols[1]) if len(cols) > 1 else "MUEBLE"
+            room_id = self._clean(cols[2]) if len(cols) > 2 else ""
+            label = self._clean(cols[4]) if len(cols) > 4 else furn_id
+            spec = self._clean(cols[5]) if len(cols) > 5 else ""
+            self.furniture.append(FurnitureData(furn_id, furn_type, room_id, x1, y1, x2, y2, label, spec))
+
     @property
     def total_useful_area(self) -> float:
         s = 0.0
@@ -353,31 +417,49 @@ class FloorTopology:
 
 class MarkdownCadRenderer:
     def __init__(self, topology: FloorTopology, enabled_layers: Optional[List[str]] = None,
-                 sheet_subtitle: str = "PLANO INTEGRADO MULTI-CAPA (4 DISCIPLINAS)"):
+                 sheet_subtitle: str = "PLANO INTEGRADO MULTI-CAPA (4 DISCIPLINAS)",
+                 crop_box: Optional[Tuple[float, float, float, float]] = None,
+                 room_ids_filter: Optional[List[str]] = None,
+                 zone_title: Optional[str] = None):
         self.topo = topology
-        self.rooms = topology.rooms
+        self.crop_box = crop_box
+        self.room_ids_filter = set(room_ids_filter) if room_ids_filter else None
+        self.zone_title = zone_title
+        if self.room_ids_filter:
+            self.rooms = [r for r in topology.rooms if r.room_id in self.room_ids_filter]
+        else:
+            self.rooms = topology.rooms
         self.W = 1920
         self.H = 1360
         self.sheet_subtitle = sheet_subtitle
         self.enabled_layers = set(enabled_layers) if enabled_layers is not None else {
-            "layer-cotas", "layer-electricidad", "layer-aerotermia", "layer-suelo-radiante"
+            "layer-cotas", "layer-electricidad", "layer-aerotermia", "layer-suelo-radiante", "layer-mobiliario"
         }
 
-        # Auto-escalar de forma agnóstica para encajar planta + cotas perimetrales en área gráfica [90..1340] x [115..1250]
-        min_x, min_y, max_x, max_y = self.topo.bounding_box
-        pad_l, pad_r, pad_t, pad_b = 3.2, 2.8, 3.6, 2.8
-        span_x = max((max_x - min_x) + pad_l + pad_r, 10.0)
-        span_y = max((max_y - min_y) + pad_t + pad_b, 10.0)
-
-        avail_w = 1260.0
-        avail_h = 1160.0
-        self.S = min(avail_w / span_x, avail_h / span_y, 62.0)
-
-        # Centrar el dibujo dentro de X=[50..1350], Y=[55..1305]
-        plan_w_px = (max_x - min_x) * self.S
-        plan_h_px = (max_y - min_y) * self.S
-        self.OX = 700.0 - plan_w_px / 2.0 - min_x * self.S + 20.0
-        self.OY = 685.0 - plan_h_px / 2.0 - min_y * self.S + 15.0
+        if crop_box:
+            min_x, min_y, max_x, max_y = crop_box
+            pad_l, pad_r, pad_t, pad_b = 0.9, 0.9, 0.9, 0.9
+            span_x = max((max_x - min_x) + pad_l + pad_r, 4.0)
+            span_y = max((max_y - min_y) + pad_t + pad_b, 4.0)
+            avail_w = 1260.0
+            avail_h = 1160.0
+            self.S = min(avail_w / span_x, avail_h / span_y, 140.0)
+            plan_w_px = (max_x - min_x) * self.S
+            plan_h_px = (max_y - min_y) * self.S
+            self.OX = 700.0 - plan_w_px / 2.0 - min_x * self.S + 20.0
+            self.OY = 685.0 - plan_h_px / 2.0 - min_y * self.S + 15.0
+        else:
+            min_x, min_y, max_x, max_y = self.topo.bounding_box
+            pad_l, pad_r, pad_t, pad_b = 3.2, 2.8, 3.6, 2.8
+            span_x = max((max_x - min_x) + pad_l + pad_r, 10.0)
+            span_y = max((max_y - min_y) + pad_t + pad_b, 10.0)
+            avail_w = 1260.0
+            avail_h = 1160.0
+            self.S = min(avail_w / span_x, avail_h / span_y, 62.0)
+            plan_w_px = (max_x - min_x) * self.S
+            plan_h_px = (max_y - min_y) * self.S
+            self.OX = 700.0 - plan_w_px / 2.0 - min_x * self.S + 20.0
+            self.OY = 685.0 - plan_h_px / 2.0 - min_y * self.S + 15.0
 
     def X(self, xm: float) -> float:
         return self.OX + xm * self.S
@@ -398,7 +480,8 @@ class MarkdownCadRenderer:
         out.append(f'<rect x="20" y="20" width="{self.W - 40}" height="{self.H - 40}" fill="none" stroke="#334155" stroke-width="0.6"/>')
         out.append(f'<rect x="28" y="28" width="1340" height="{self.H - 56}" fill="url(#cad-grid-major)" stroke="#1e293b" stroke-width="0.8"/>')
 
-        # Capas arquitectónicas base
+        # Capas arquitectónicas y técnicas dentro del marco de dibujo acotado
+        out.append('<g id="cad-canvas-content" clip-path="url(#cad-drawing-area)">')
         out.append(self._render_structural_axes())
         out.append(self._render_room_floors())
         out.append(self._render_walls())
@@ -406,6 +489,10 @@ class MarkdownCadRenderer:
         # Capa independiente 4: Suelo radiante (sobre pavimento, debajo de mobiliario/sellos)
         if "layer-suelo-radiante" in self.enabled_layers:
             out.append(self._render_layer_suelo_radiante())
+
+        # Capa independiente 5: Mobiliario fijo y sanitario CAD
+        if "layer-mobiliario" in self.enabled_layers:
+            out.append(self._render_layer_mobiliario())
 
         # Sellos de estancia
         out.append(self._render_room_stamps())
@@ -421,6 +508,7 @@ class MarkdownCadRenderer:
         # Capa independiente 1: Cotas interiores y perimetrales
         if "layer-cotas" in self.enabled_layers:
             out.append(self._render_layer_cotas())
+        out.append('</g>')
 
         # Cuadro de superficies, leyenda de capas técnicas y cajetín ISO 7200
         out.append(self._render_schedule_and_title_block())
@@ -432,6 +520,9 @@ class MarkdownCadRenderer:
         g = max(self.S, 20.0)
         return f"""
         <defs>
+          <clipPath id="cad-drawing-area">
+            <rect x="28" y="28" width="1340" height="{self.H - 56}"/>
+          </clipPath>
           <pattern id="cad-grid-major" width="{g:.2f}" height="{g:.2f}" patternUnits="userSpaceOnUse">
             <path d="M {g:.2f} 0 L 0 0 0 {g:.2f}" fill="none" stroke="#1e293b" stroke-width="0.45"/>
             <circle cx="0" cy="0" r="0.9" fill="#334155"/>
@@ -465,7 +556,7 @@ class MarkdownCadRenderer:
         out = ['<g id="ejes-estructurales" opacity="0.55">']
         x_coords = sorted(list({round(r.x1, 2) for r in self.rooms} | {round(r.x2, 2) for r in self.rooms}))
         y_coords = sorted(list({round(r.y1, 2) for r in self.rooms} | {round(r.y2, 2) for r in self.rooms}))
-        min_x, min_y, max_x, max_y = self.topo.bounding_box
+        min_x, min_y, max_x, max_y = self.crop_box if self.crop_box else self.topo.bounding_box
 
         labels_v = "A B C D E F G H I J K L M N O P".split()
         for idx, xm in enumerate(x_coords):
@@ -490,16 +581,33 @@ class MarkdownCadRenderer:
             rx, ry, rw, rh = self.X(r.x1), self.Y(r.y1), self.L(r.width), self.L(r.height)
             if r.is_void_or_patio:
                 fill_pat, stroke_col, sw = "url(#hatch-void-patio)", "#10b981", "1.8"
+            elif r.is_tile:
+                fill_pat, stroke_col, sw = "url(#hatch-tile)", "#0284c7", "0.8"
             elif r.is_green_or_garden:
                 fill_pat, stroke_col, sw = "url(#hatch-grass)", "#10b981", "1.0"
             elif r.is_wood_deck:
                 fill_pat, stroke_col, sw = "url(#hatch-wood-deck)", "#38bdf8", "0.8"
-            elif r.is_tile:
-                fill_pat, stroke_col, sw = "url(#hatch-tile)", "#0284c7", "0.8"
             else:
                 fill_pat, stroke_col, sw = "#0b1324", "#475569", "0.8"
 
             out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="{fill_pat}" stroke="{stroke_col}" stroke-width="{sw}"/>')
+
+            if r.is_staircase:
+                num_treads = max(int(round(r.height / 0.25)), 8)
+                tread_h = rh / num_treads
+                for k in range(1, num_treads):
+                    ty = ry + k * tread_h
+                    out.append(f'<line x1="{rx + 2:.1f}" y1="{ty:.1f}" x2="{rx + rw - 2:.1f}" y2="{ty:.1f}" stroke="#fbbf24" stroke-width="0.75" opacity="0.75"/>')
+                mx = rx + rw / 2.0
+                y_start = ry + tread_h * 1.2
+                y_end = ry + rh - tread_h * 1.2
+                out.append(f'<circle cx="{mx:.1f}" cy="{y_start:.1f}" r="3.2" fill="#fbbf24"/>')
+                out.append(f'<line x1="{mx:.1f}" y1="{y_start:.1f}" x2="{mx:.1f}" y2="{y_end:.1f}" stroke="#fbbf24" stroke-width="1.4"/>')
+                out.append(f'<polygon points="{mx:.1f},{y_end + 4:.1f} {mx - 4.5:.1f},{y_end - 4:.1f} {mx + 4.5:.1f},{y_end - 4:.1f}" fill="#fbbf24"/>')
+                is_p1 = "alta" in self.topo.file_name.lower()
+                dir_lbl = "BAJA ↓" if is_p1 else "SUBE ↓"
+                out.append(f'<rect x="{mx - 18:.1f}" y="{y_end - 18:.1f}" width="36" height="10" rx="2" fill="#070b14" fill-opacity="0.9" stroke="#fbbf24" stroke-width="0.7"/>')
+                out.append(f'<text x="{mx:.1f}" y="{y_end - 10.8:.1f}" fill="#fde047" font-family="monospace" font-size="5.5" font-weight="800" text-anchor="middle">{dir_lbl}</text>')
 
             if r.is_void_or_patio:
                 out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#10b981" stroke-width="0.7" stroke-dasharray="5,4" opacity="0.55"/>')
@@ -515,15 +623,101 @@ class MarkdownCadRenderer:
         out = ['<g id="muros-y-cerramientos">']
         for r in self.rooms:
             rx, ry, rw, rh = self.X(r.x1), self.Y(r.y1), self.L(r.width), self.L(r.height)
-            out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>')
+            out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="none" stroke="#94a3b8" stroke-width="1.6"/>')
+        out.append('</g>')
+        out.append(self._render_layer_carpinterias())
+        return "\n".join(out)
+
+    def _render_layer_carpinterias(self) -> str:
+        out = ['<g id="layer-carpinterias">']
+        for op in self.topo.openings:
+            if self.crop_box:
+                min_ox, max_ox = min(op.x1, op.x2), max(op.x1, op.x2)
+                min_oy, max_oy = min(op.y1, op.y2), max(op.y1, op.y2)
+                if max_ox < self.crop_box[0] - 0.5 or min_ox > self.crop_box[2] + 0.5 or max_oy < self.crop_box[1] - 0.5 or min_oy > self.crop_box[3] + 0.5:
+                    continue
+            x1p, y1p = self.X(op.x1), self.Y(op.y1)
+            x2p, y2p = self.X(op.x2), self.Y(op.y2)
+            mx, my = (x1p + x2p) / 2.0, (y1p + y2p) / 2.0
+            is_horiz = abs(y2p - y1p) <= abs(x2p - x1p)
+            length_px = math.hypot(x2p - x1p, y2p - y1p)
+            t = op.op_type
+
+            # 1. VANO_DIAFANO: borrar la línea de muro divisorio para indicar espacio 100% abierto
+            if t == "VANO_DIAFANO":
+                out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="#0b1324" stroke-width="4.2"/>')
+                out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="#334155" stroke-width="0.6" stroke-dasharray="2,6" opacity="0.65"/>')
+                continue
+
+            # Romper muro base donde va la carpintería
+            out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="#070b14" stroke-width="3.6"/>')
+
+            if t in ("PUERTA_BATIENTE", "PUERTA_PIVOTANTE"):
+                col = "#34d399" if t == "PUERTA_BATIENTE" else "#fbbf24"
+                spec_u = op.spec.upper()
+                if is_horiz:
+                    dy = -length_px if "(-Y)" in spec_u else length_px
+                    dx = 0.0
+                    leaf_x, leaf_y = x1p, y1p + dy
+                else:
+                    dx = -length_px if "(-X)" in spec_u else length_px
+                    dy = 0.0
+                    leaf_x, leaf_y = x1p + dx, y1p
+
+                # Hoja abierta desde la bisagra (x1p, y1p) hacia (leaf_x, leaf_y)
+                out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{leaf_x:.1f}" y2="{leaf_y:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                # Vector desde bisagra hasta el extremo libre del marco cerrado (x2p, y2p)
+                vlx, vly = x2p - x1p, y2p - y1p
+                cross = vlx * dy - vly * dx
+                sweep = 1 if cross > 0 else 0
+                out.append(f'<path d="M {x2p:.1f},{y2p:.1f} A {length_px:.1f},{length_px:.1f} 0 0,{sweep} {leaf_x:.1f},{leaf_y:.1f}" fill="none" stroke="{col}" stroke-width="0.85" stroke-dasharray="3,2" opacity="0.9"/>')
+                out.append(f'<text x="{mx:.1f}" y="{my - 3:.1f}" fill="{col}" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">{esc(op.op_id)}</text>')
+
+            elif t in ("PUERTA_CORREDERA", "PUERTA_GARAJE"):
+                col = "#2dd4bf" if t == "PUERTA_CORREDERA" else "#fb923c"
+                off = 2.0
+                if is_horiz:
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p - off:.1f}" x2="{mx + 4:.1f}" y2="{y1p - off:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                    out.append(f'<line x1="{mx - 4:.1f}" y1="{y1p + off:.1f}" x2="{x2p:.1f}" y2="{y1p + off:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                else:
+                    out.append(f'<line x1="{x1p - off:.1f}" y1="{y1p:.1f}" x2="{x1p - off:.1f}" y2="{my + 4:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                    out.append(f'<line x1="{x1p + off:.1f}" y1="{my - 4:.1f}" x2="{x1p + off:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="1.6"/>')
+                out.append(f'<text x="{mx:.1f}" y="{my - 4:.1f}" fill="{col}" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">{esc(op.op_id)}</text>')
+
+            else:
+                # VENTANA, VENTANAL_CORREDERA, VENTANA_PASAPLATOS
+                col = "#fbbf24" if "PASAPLATOS" in t else "#38bdf8"
+                off = 2.2
+                if is_horiz:
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p - off:.1f}" x2="{x2p:.1f}" y2="{y2p - off:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p + off:.1f}" x2="{x2p:.1f}" y2="{y2p + off:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="0.7" opacity="0.7"/>')
+                else:
+                    out.append(f'<line x1="{x1p - off:.1f}" y1="{y1p:.1f}" x2="{x2p - off:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p + off:.1f}" y1="{y1p:.1f}" x2="{x2p + off:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="1.4"/>')
+                    out.append(f'<line x1="{x1p:.1f}" y1="{y1p:.1f}" x2="{x2p:.1f}" y2="{y2p:.1f}" stroke="{col}" stroke-width="0.7" opacity="0.7"/>')
+                out.append(f'<text x="{mx:.1f}" y="{my - 4.5:.1f}" fill="{col}" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="1.5" paint-order="stroke">{esc(op.op_id)}</text>')
+
         out.append('</g>')
         return "\n".join(out)
 
     def _render_room_stamps(self) -> str:
         out = ['<g id="sellos-estancias">']
         for r in self.rooms:
-            cx = self.X(r.x1 + r.width / 2.0)
-            cy = self.Y(r.y1 + r.height / 2.0)
+            if "sin_sello" in r.notes.lower() or "subzona" in r.notes.lower():
+                continue
+            if self.crop_box:
+                rx1 = max(r.x1, self.crop_box[0])
+                rx2 = min(r.x2, self.crop_box[2])
+                ry1 = max(r.y1, self.crop_box[1])
+                ry2 = min(r.y2, self.crop_box[3])
+                if rx1 >= rx2 - 0.2 or ry1 >= ry2 - 0.2:
+                    continue
+                cx = self.X((rx1 + rx2) / 2.0)
+                cy = self.Y((ry1 + ry2) / 2.0)
+            else:
+                cx = self.X(r.x1 + r.width / 2.0)
+                cy = self.Y(r.y1 + r.height / 2.0)
             if r.is_void_or_patio:
                 cy -= self.L(0.85)
             elif r.height >= 2.8:
@@ -545,6 +739,11 @@ class MarkdownCadRenderer:
     def _render_layer_cotas(self) -> str:
         out = ['<g id="layer-cotas">']
         for d in self.topo.dimensions:
+            if self.crop_box:
+                min_dx, max_dx = min(d.x1, d.x2), max(d.x1, d.x2)
+                min_dy, max_dy = min(d.y1, d.y2), max(d.y1, d.y2)
+                if max_dx < self.crop_box[0] - 0.5 or min_dx > self.crop_box[2] + 0.5 or max_dy < self.crop_box[1] - 0.5 or min_dy > self.crop_box[3] + 0.5:
+                    continue
             is_horiz = abs(d.y2 - d.y1) <= abs(d.x2 - d.x1)
             is_total = "total" in d.dim_type
             is_interior = "interior" in d.dim_type
@@ -808,6 +1007,424 @@ class MarkdownCadRenderer:
         return "\n".join(out)
 
     # --------------------------------------------------------------------------
+    # CAPA INDEPENDIENTE 5: layer-mobiliario (Mobiliario Fijo, Sanitario y Camas)
+    # --------------------------------------------------------------------------
+    def _render_layer_mobiliario(self) -> str:
+        out = ['<g id="layer-mobiliario">']
+        for f in self.topo.furniture:
+            if self.crop_box:
+                if f.x2 < self.crop_box[0] - 0.2 or f.x1 > self.crop_box[2] + 0.2 or f.y2 < self.crop_box[1] - 0.2 or f.y1 > self.crop_box[3] + 0.2:
+                    continue
+            rx, ry = self.X(f.x1), self.Y(f.y1)
+            rw, rh = self.L(f.width), self.L(f.height)
+            t = f.furn_type
+
+            if "CAMA" in t:
+                # Armazón exterior
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="#1e293b" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.1"/>')
+                # Colchón interior
+                out.append(f'<rect x="{rx+2.5:.1f}" y="{ry+2.5:.1f}" width="{rw-5:.1f}" height="{rh-5:.1f}" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.7"/>')
+                
+                is_single = (f.width <= 1.25) or (f.height <= 1.25) or ("INDIVIDUAL" in t)
+                
+                # Orientación cabecero (si está pegado a pared este X2)
+                if rw >= rh:
+                    # Cabecero en X2 (Este)
+                    pw = self.L(0.40)
+                    px_pos = rx + rw - pw - 4
+                    if is_single:
+                        ph = rh - 12
+                        out.append(f'<rect x="{px_pos:.1f}" y="{ry+6:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    else:
+                        ph = (rh - 14) / 2.0
+                        out.append(f'<rect x="{px_pos:.1f}" y="{ry+4.5:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                        out.append(f'<rect x="{px_pos:.1f}" y="{ry+rh-ph-4.5:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    # Doblez embozo sábanas
+                    fold_x = px_pos - 8
+                    out.append(f'<line x1="{fold_x:.1f}" y1="{ry+4:.1f}" x2="{fold_x:.1f}" y2="{ry+rh-4:.1f}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>')
+                else:
+                    # Cabecero en Y1 (Norte)
+                    ph = self.L(0.40)
+                    py_pos = ry + 4
+                    if is_single:
+                        pw = rw - 12
+                        out.append(f'<rect x="{rx+6:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    else:
+                        pw = (rw - 14) / 2.0
+                        out.append(f'<rect x="{rx+4.5:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                        out.append(f'<rect x="{rx+rw-pw-4.5:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="0.75"/>')
+                    fold_y = py_pos + ph + 8
+                    out.append(f'<line x1="{rx+4:.1f}" y1="{fold_y:.1f}" x2="{rx+rw-4:.1f}" y2="{fold_y:.1f}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2"/>')
+
+                out.append(f'<text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 2:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "LEGO" in t or "JUEGO" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="4" fill="#064e3b" fill-opacity="0.85" stroke="#34d399" stroke-width="1.2"/>')
+                nx = max(int(round(f.width / 0.35)), 2)
+                ny = max(int(round(f.height / 0.35)), 2)
+                for ix in range(nx):
+                    for iy in range(ny):
+                        cx = rx + (ix + 0.5) * (rw / nx)
+                        cy = ry + (iy + 0.5) * (rh / ny)
+                        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.2" fill="#047857" stroke="#6ee7b7" stroke-width="0.5"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#a7f3d0" font-family="monospace" font-size="4.4" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "PANTALLA" in t or "CINE" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="1" fill="#0369a1" fill-opacity="0.75" stroke="#38bdf8" stroke-width="1.4"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#bae6fd" font-family="monospace" font-size="4.2" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "MUEBLE_TV" in t or "CONSOLA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.0"/>')
+                n_bays = max(int(round(max(rw, rh) / self.L(0.60))), 2)
+                if rw >= rh:
+                    for k in range(1, n_bays):
+                        dx = rx + k * (rw / n_bays)
+                        out.append(f'<line x1="{dx:.1f}" y1="{ry:.1f}" x2="{dx:.1f}" y2="{ry+rh:.1f}" stroke="#334155" stroke-width="0.6"/>')
+                    if "MUEBLE_TV" in t or "PANTALLA" in t:
+                        tv_w = min(rw * 0.85, self.L(2.40))
+                        out.append(f'<line x1="{rx+(rw-tv_w)/2:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+(rw+tv_w)/2:.1f}" y2="{ry+rh-2:.1f}" stroke="#38bdf8" stroke-width="2.2"/>')
+                else:
+                    for k in range(1, n_bays):
+                        dy = ry + k * (rh / n_bays)
+                        out.append(f'<line x1="{rx:.1f}" y1="{dy:.1f}" x2="{rx+rw:.1f}" y2="{dy:.1f}" stroke="#334155" stroke-width="0.6"/>')
+                    if "MUEBLE_TV" in t or "PANTALLA" in t:
+                        tv_h = min(rh * 0.85, self.L(2.40))
+                        out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry+(rh-tv_h)/2:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+(rh+tv_h)/2:.1f}" stroke="#38bdf8" stroke-width="2.2"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "MESILLA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.9"/>')
+                out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="{min(rw, rh)*0.22:.1f}" fill="none" stroke="#facc15" stroke-width="0.8"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.4:.1f}" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "ARMARIO" in t:
+                # Armario empotrado con muretes de remate y hojas correderas
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#0f172a" fill-opacity="0.95" stroke="#64748b" stroke-width="1.0"/>')
+                if rw >= rh:
+                    # Muretes laterales
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx:.1f}" y2="{ry+rh:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    out.append(f'<line x1="{rx+rw:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    # Hojas correderas superpuestas
+                    hw = rw / 2.0
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+hw+2:.1f}" y2="{ry+rh-2:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    out.append(f'<line x1="{rx+hw-2:.1f}" y1="{ry+rh-5:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh-5:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    # Aspa interior sutil de armario empotrado
+                    out.append(f'<line x1="{rx+3:.1f}" y1="{ry+3:.1f}" x2="{rx+rw-3:.1f}" y2="{ry+rh-7:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                    out.append(f'<line x1="{rx+rw-3:.1f}" y1="{ry+3:.1f}" x2="{rx+3:.1f}" y2="{ry+rh-7:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                else:
+                    # Muretes superior e inferior
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    out.append(f'<line x1="{rx:.1f}" y1="{ry+rh:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#cbd5e1" stroke-width="2.2"/>')
+                    # Hojas correderas verticales
+                    hh = rh / 2.0
+                    out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+hh+2:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    out.append(f'<line x1="{rx+rw-5:.1f}" y1="{ry+hh-2:.1f}" x2="{rx+rw-5:.1f}" y2="{ry+rh:.1f}" stroke="#94a3b8" stroke-width="1.3"/>')
+                    out.append(f'<line x1="{rx+3:.1f}" y1="{ry+3:.1f}" x2="{rx+rw-7:.1f}" y2="{ry+rh-3:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                    out.append(f'<line x1="{rx+rw-7:.1f}" y1="{ry+3:.1f}" x2="{rx+3:.1f}" y2="{ry+rh-3:.1f}" stroke="#334155" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.4" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "TOCADOR" in t or "ESCRITORIO" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="1.0"/>')
+                scx = rx - 8 if rw < rh else rx + rw/2
+                scy = ry + rh/2 if rw < rh else ry + rh + 8
+                out.append(f'<circle cx="{scx:.1f}" cy="{scy:.1f}" r="5.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BUTACA" in t or "SOFA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>')
+                if rh > rw:
+                    bw = min(rw * 0.28, 8.0)
+                    if f.x1 >= 5.0:
+                        # Sofá en el lado Este, mirando hacia Oeste (respaldo al Este)
+                        out.append(f'<rect x="{rx+rw-bw-1:.1f}" y="{ry+1:.1f}" width="{bw:.1f}" height="{rh-2:.1f}" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.7"/>')
+                        out.append(f'<rect x="{rx+3:.1f}" y="{ry+4:.1f}" width="{rw-bw-5:.1f}" height="{rh-8:.1f}" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
+                    else:
+                        out.append(f'<rect x="{rx+1:.1f}" y="{ry+1:.1f}" width="{bw:.1f}" height="{rh-2:.1f}" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.7"/>')
+                        out.append(f'<rect x="{rx+bw+2:.1f}" y="{ry+4:.1f}" width="{rw-bw-5:.1f}" height="{rh-8:.1f}" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
+                else:
+                    out.append(f'<rect x="{rx+3:.1f}" y="{ry+3:.1f}" width="{rw-6:.1f}" height="{rh-6:.1f}" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#e2e8f0" font-family="monospace" font-size="4.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "MESITA" in t or "VELADOR" in t:
+                out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="{min(rw,rh)/2:.1f}" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.5:.1f}" fill="#94a3b8" font-family="monospace" font-size="4.0" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "LIBRERIA" in t or "ESTANTERIA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.0"/>')
+                if rh >= rw:
+                    n_shelves = max(int(round(f.height / 0.40)), 2)
+                    for k in range(1, n_shelves):
+                        sy = ry + k * (rh / n_shelves)
+                        out.append(f'<line x1="{rx+1:.1f}" y1="{sy:.1f}" x2="{rx+rw-1:.1f}" y2="{sy:.1f}" stroke="#475569" stroke-width="0.7"/>')
+                else:
+                    n_shelves = max(int(round(f.width / 0.40)), 2)
+                    for k in range(1, n_shelves):
+                        sx = rx + k * (rw / n_shelves)
+                        out.append(f'<line x1="{sx:.1f}" y1="{ry+1:.1f}" x2="{sx:.1f}" y2="{ry+rh-1:.1f}" stroke="#475569" stroke-width="0.7"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "REPOSAPIES" in t or "OTOMANA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
+                out.append(f'<rect x="{rx+2:.1f}" y="{ry+2:.1f}" width="{rw-4:.1f}" height="{rh-4:.1f}" rx="2.5" fill="#334155" stroke="#94a3b8" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.5:.1f}" fill="#cbd5e1" font-family="monospace" font-size="3.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "LAMPARA" in t:
+                cx, cy = rx + rw/2.0, ry + rh/2.0
+                r = min(rw, rh) * 0.42
+                out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#0f172a" stroke="#facc15" stroke-width="1.0"/>')
+                out.append(f'<line x1="{cx-r*0.6:.1f}" y1="{cy:.1f}" x2="{cx+r*0.6:.1f}" y2="{cy:.1f}" stroke="#facc15" stroke-width="0.8"/>')
+                out.append(f'<line x1="{cx:.1f}" y1="{cy-r*0.6:.1f}" x2="{cx:.1f}" y2="{cy+r*0.6:.1f}" stroke="#facc15" stroke-width="0.8"/>')
+                out.append(f'<text x="{cx:.1f}" y="{cy - r - 2:.1f}" fill="#fde047" font-family="monospace" font-size="3.8" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "DUCHA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#082f49" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.3"/>')
+                out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                out.append(f'<line x1="{rx+rw:.1f}" y1="{ry:.1f}" x2="{rx:.1f}" y2="{ry+rh:.1f}" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="3,3"/>')
+                out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="8.5" fill="none" stroke="#38bdf8" stroke-width="1.1"/>')
+                out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="2.2" fill="#38bdf8"/>')
+                out.append(f'<rect x="{rx+4:.1f}" y="{ry+12:.1f}" width="4" height="{rh-24:.1f}" rx="1" fill="#0284c7" stroke="#38bdf8" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh-7:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BANERA" in t or "HIDROMASAJE" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>')
+                out.append(f'<rect x="{rx+3:.1f}" y="{ry+3:.1f}" width="{rw-6:.1f}" height="{rh-6:.1f}" rx="12" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
+                if rh >= rw:
+                    for k in (0.25, 0.50, 0.75):
+                        out.append(f'<circle cx="{rx+5:.1f}" cy="{ry+rh*k:.1f}" r="1.8" fill="#38bdf8"/>')
+                        out.append(f'<circle cx="{rx+rw-5:.1f}" cy="{ry+rh*k:.1f}" r="1.8" fill="#38bdf8"/>')
+                    out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh*0.12:.1f}" r="2.5" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                else:
+                    for k in (0.25, 0.50, 0.75):
+                        out.append(f'<circle cx="{rx+rw*k:.1f}" cy="{ry+5:.1f}" r="1.8" fill="#38bdf8"/>')
+                        out.append(f'<circle cx="{rx+rw*k:.1f}" cy="{ry+rh-5:.1f}" r="1.8" fill="#38bdf8"/>')
+                    out.append(f'<circle cx="{rx+rw*0.12:.1f}" cy="{ry+rh/2:.1f}" r="2.5" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="5.0" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "ESPEJO" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="1" fill="#3b0764" fill-opacity="0.65" stroke="#c084fc" stroke-width="1.3"/>')
+                out.append(f'<line x1="{rx+1:.1f}" y1="{ry+4:.1f}" x2="{rx+rw-1:.1f}" y2="{ry+rh-4:.1f}" stroke="#e9d5ff" stroke-width="0.7" stroke-dasharray="2,3"/>')
+                out.append(f'<text x="{rx+rw+5:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#e9d5ff" font-family="monospace" font-size="4.6" font-weight="700">{esc(f.label)}</text>')
+
+            elif "MAMPARA" in t:
+                out.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx+rw:.1f}" y2="{ry+rh:.1f}" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>')
+                out.append(f'<line x1="{rx-2:.1f}" y1="{ry-2:.1f}" x2="{rx+2:.1f}" y2="{ry+2:.1f}" stroke="#7dd3fc" stroke-width="1.5"/>')
+                out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+rw+2:.1f}" y2="{ry+rh+2:.1f}" stroke="#7dd3fc" stroke-width="1.5"/>')
+
+            elif "LAVABO" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>')
+                if "DOBLE" in t or (rw >= 1.2 * rh and rw >= self.L(1.30)):
+                    sw = min(rw * 0.34, self.L(0.50))
+                    sh = min(rh * 0.68, self.L(0.38))
+                    s1_x = rx + rw * 0.28 - sw / 2.0
+                    s2_x = rx + rw * 0.72 - sw / 2.0
+                    sy = ry + (rh - sh) / 2.0
+                    out.append(f'<rect x="{s1_x:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="6" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{s1_x+sw/2:.1f}" cy="{sy+3:.1f}" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                    out.append(f'<rect x="{s2_x:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="6" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{s2_x+sw/2:.1f}" cy="{sy+3:.1f}" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                else:
+                    sw = min(rw * 0.65, self.L(0.55))
+                    sh = min(rh * 0.65, self.L(0.40))
+                    sx = rx + (rw - sw) / 2.0
+                    sy = ry + (rh - sh) / 2.0
+                    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="5" fill="#082f49" stroke="#7dd3fc" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{sx+sw/2:.1f}" cy="{sy+3:.1f}" r="2.2" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                if rw >= rh:
+                    out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh + 8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+                else:
+                    out.append(f'<text x="{rx-5:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.2" font-weight="800" text-anchor="end">{esc(f.label)}</text>')
+
+            elif "INODORO" in t:
+                # Cisterna pegada a la pared correspondiente
+                if rw >= rh:
+                    cw = min(rw * 0.35, 12.0)
+                    out.append(f'<rect x="{rx+rw-cw:.1f}" y="{ry:.1f}" width="{cw:.1f}" height="{rh:.1f}" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>')
+                    out.append(f'<rect x="{rx+rw-cw+2:.1f}" y="{ry+rh/2-4:.1f}" width="4.5" height="8" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>')
+                    bw = rw - cw - 2
+                    bh = rh * 0.75
+                    bx = rx + 2
+                    by = ry + (rh - bh) / 2.0
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>')
+                    out.append(f'<rect x="{bx+3:.1f}" y="{by+3:.1f}" width="{bw-6:.1f}" height="{bh-6:.1f}" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>')
+                else:
+                    ch = min(rh * 0.35, 12.0)
+                    out.append(f'<rect x="{rx:.1f}" y="{ry+rh-ch:.1f}" width="{rw:.1f}" height="{ch:.1f}" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>')
+                    out.append(f'<rect x="{rx+rw/2-4:.1f}" y="{ry+rh-ch+2.5:.1f}" width="8" height="4.5" rx="1" fill="#070b14" stroke="#94a3b8" stroke-width="0.6"/>')
+                    bw = rw * 0.75
+                    bh = rh - ch - 2
+                    bx = rx + (rw - bw) / 2.0
+                    by = ry + 2
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>')
+                    out.append(f'<rect x="{bx+3:.1f}" y="{by+3:.1f}" width="{bw-6:.1f}" height="{bh-6:.1f}" rx="5" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">WC</text>')
+
+            elif "CHIMENEA" in t:
+                # Chimenea estanca Passivhaus 3 caras con hogar refractario
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="#1e1b4b" fill-opacity="0.85" stroke="#f59e0b" stroke-width="1.3"/>')
+                out.append(f'<rect x="{rx+4:.1f}" y="{ry+4:.1f}" width="{rw-8:.1f}" height="{rh-8:.1f}" rx="2" fill="#451a03" stroke="#d97706" stroke-width="0.8"/>')
+                out.append(f'<line x1="{rx+rw-2:.1f}" y1="{ry+4:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+rh-4:.1f}" stroke="#fbbf24" stroke-width="2.2"/>')
+                out.append(f'<line x1="{rx+4:.1f}" y1="{ry+2:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+2:.1f}" stroke="#fbbf24" stroke-width="1.8"/>')
+                out.append(f'<line x1="{rx+4:.1f}" y1="{ry+rh-2:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+rh-2:.1f}" stroke="#fbbf24" stroke-width="1.8"/>')
+                fcx, fcy = rx + rw/2, ry + rh/2
+                out.append(f'<circle cx="{fcx:.1f}" cy="{fcy:.1f}" r="5.0" fill="#ea580c" fill-opacity="0.9"/>')
+                out.append(f'<circle cx="{fcx:.1f}" cy="{fcy:.1f}" r="2.2" fill="#fef08a"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh+9:.1f}" fill="#f59e0b" font-family="monospace" font-size="4.6" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "ISLA" in t:
+                # Isla Santos Fine con placa de inducción Bora Pure y barra de desayuno
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="#0f172a" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.2"/>')
+                if rh >= rw:
+                    bw, bh = rw * 0.72, min(self.L(0.75), rh * 0.35)
+                    bx = rx + (rw - bw) / 2.0
+                    by = ry + self.L(0.30)
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="2" fill="#020617" stroke="#e0f2fe" stroke-width="0.8"/>')
+                    bcx, bcy = bx + bw/2.0, by + bh/2.0
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="5.0" fill="#0369a1" stroke="#38bdf8" stroke-width="0.8"/>')
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="2.0" fill="#e0f2fe"/>')
+                    for ox in (-bw*0.28, bw*0.28):
+                        for oy in (-bh*0.26, bh*0.26):
+                            out.append(f'<circle cx="{bcx+ox:.1f}" cy="{bcy+oy:.1f}" r="3.2" fill="none" stroke="#67e8f9" stroke-width="0.6"/>')
+                    out.append(f'<line x1="{rx+2:.1f}" y1="{ry+rh*0.60:.1f}" x2="{rx+rw-2:.1f}" y2="{ry+rh*0.60:.1f}" stroke="#475569" stroke-width="0.7" stroke-dasharray="3,2"/>')
+                    n_stools = 3
+                    for s_i in range(n_stools):
+                        sy = ry + rh * 0.66 + s_i * (rh * 0.28 / max(n_stools-1, 1))
+                        sx = rx + rw + 7
+                        out.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.8" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/>')
+                        out.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="2.0" fill="#475569"/>')
+                else:
+                    bw, bh = min(self.L(0.75), rw * 0.35), rh * 0.72
+                    bx = rx + self.L(0.30)
+                    by = ry + (rh - bh) / 2.0
+                    out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="2" fill="#020617" stroke="#e0f2fe" stroke-width="0.8"/>')
+                    bcx, bcy = bx + bw/2.0, by + bh/2.0
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="5.0" fill="#0369a1" stroke="#38bdf8" stroke-width="0.8"/>')
+                    out.append(f'<circle cx="{bcx:.1f}" cy="{bcy:.1f}" r="2.0" fill="#e0f2fe"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#bae6fd" font-family="monospace" font-size="4.8" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BANCADA" in t or "ENCIMERA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#0f172a" stroke="#64748b" stroke-width="1.0"/>')
+                if rh >= rw and rh >= self.L(1.80):
+                    sw, sh = rw * 0.70, self.L(0.70)
+                    sx = rx + (rw - sw) / 2.0
+                    sy = ry + rh * 0.45 - sh / 2.0
+                    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="3" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{sx+sw/2:.1f}" cy="{sy+4:.1f}" r="2.0" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                elif rw > rh and rw >= self.L(1.80):
+                    sw, sh = self.L(0.70), rh * 0.70
+                    sx = rx + rw * 0.45 - sw / 2.0
+                    sy = ry + (rh - sh) / 2.0
+                    out.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="3" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{sx+4:.1f}" cy="{sy+sh/2:.1f}" r="2.0" fill="#e2e8f0" stroke="#0284c7" stroke-width="0.6"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BARRA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>')
+                out.append(f'<line x1="{rx+4:.1f}" y1="{ry+rh/2:.1f}" x2="{rx+rw-4:.1f}" y2="{ry+rh/2:.1f}" stroke="#0284c7" stroke-width="0.6" stroke-dasharray="4,2"/>')
+                n_stools = max(int(round(max(rw, rh) / self.L(0.65))), 2)
+                if rw >= rh:
+                    for k in range(n_stools):
+                        stx = rx + (k + 0.5) * (rw / n_stools)
+                        sty = ry - 8
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="4.8" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>')
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="2.0" fill="#38bdf8"/>')
+                else:
+                    for k in range(n_stools):
+                        sty = ry + (k + 0.5) * (rh / n_stools)
+                        stx = rx - 8
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="4.8" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>')
+                        out.append(f'<circle cx="{stx:.1f}" cy="{sty:.1f}" r="2.0" fill="#38bdf8"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#bae6fd" font-family="monospace" font-size="4.6" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "VINOTECA" in t or "MUEBLE_BAR" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#c084fc" stroke-width="1.1"/>')
+                n_cells = max(int(round(max(rw, rh) / self.L(0.35))), 3)
+                if rh >= rw:
+                    for k in range(1, n_cells):
+                        cy_val = ry + k * (rh / n_cells)
+                        out.append(f'<line x1="{rx+2:.1f}" y1="{cy_val:.1f}" x2="{rx+rw-2:.1f}" y2="{cy_val:.1f}" stroke="#4c1d95" stroke-width="0.6"/>')
+                        out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{cy_val - (rh/n_cells)/2:.1f}" r="2.2" fill="#7c3aed" fill-opacity="0.7"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#e9d5ff" font-family="monospace" font-size="4.4" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "MESA_COMEDOR" in t:
+                cw, ch = rw * 0.72, rh * 0.65
+                cx = rx + (rw - cw) / 2.0
+                cy_m = ry + (rh - ch) / 2.0
+                out.append(f'<rect x="{cx:.1f}" y="{cy_m:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>')
+                out.append(f'<rect x="{cx+3:.1f}" y="{cy_m+3:.1f}" width="{cw-6:.1f}" height="{ch-6:.1f}" rx="2" fill="#0f172a" stroke="#78350f" stroke-width="0.6"/>')
+                n_chairs_side = 4
+                for k in range(n_chairs_side):
+                    chair_x = cx + (k + 0.5) * (cw / n_chairs_side)
+                    out.append(f'<rect x="{chair_x-4.5:.1f}" y="{cy_m-8:.1f}" width="9" height="6" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                    out.append(f'<rect x="{chair_x-4.5:.1f}" y="{cy_m+ch+2:.1f}" width="9" height="6" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                out.append(f'<rect x="{cx-8:.1f}" y="{cy_m+ch/2-4.5:.1f}" width="6" height="9" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                out.append(f'<rect x="{cx+cw+2:.1f}" y="{cy_m+ch/2-4.5:.1f}" width="6" height="9" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="0.7"/>')
+                out.append(f'<text x="{cx+cw/2:.1f}" y="{cy_m+ch/2 + 2:.1f}" fill="#fde68a" font-family="monospace" font-size="5.2" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "CHURRASQUEIRA" in t or "BARBACOA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>')
+                pw, ph = rw * 0.75, rh * 0.55
+                px_pos = rx + (rw - pw) / 2.0
+                py_pos = ry + rh * 0.15
+                out.append(f'<rect x="{px_pos:.1f}" y="{py_pos:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="2" fill="#451a03" stroke="#ea580c" stroke-width="1.0"/>')
+                n_bars = 6
+                for b in range(1, n_bars):
+                    by_bar = py_pos + b * (ph / n_bars)
+                    out.append(f'<line x1="{px_pos+2:.1f}" y1="{by_bar:.1f}" x2="{px_pos+pw-2:.1f}" y2="{by_bar:.1f}" stroke="#fb923c" stroke-width="0.8"/>')
+                fw, fh = rw * 0.50, rh * 0.20
+                fx = rx + (rw - fw) / 2.0
+                fy_sink = ry + rh * 0.74
+                out.append(f'<rect x="{fx:.1f}" y="{fy_sink:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="2" fill="#082f49" stroke="#38bdf8" stroke-width="0.7"/>')
+                out.append(f'<circle cx="{fx+fw/2:.1f}" cy="{fy_sink+fh/2:.1f}" r="1.8" fill="#e2e8f0"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#fdba74" font-family="monospace" font-size="4.6" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "ARCE" in t or "ARBOL" in t:
+                cx_tree, cy_tree = rx + rw/2.0, ry + rh/2.0
+                rad = min(rw, rh) * 0.46
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="{rad:.1f}" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,2"/>')
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="{rad*0.75:.1f}" fill="#047857" fill-opacity="0.65" stroke="#34d399" stroke-width="0.8"/>')
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="{rad*0.42:.1f}" fill="#065f46" stroke="#6ee7b7" stroke-width="0.6"/>')
+                out.append(f'<circle cx="{cx_tree:.1f}" cy="{cy_tree:.1f}" r="2.8" fill="#78350f" stroke="#d97706" stroke-width="0.8"/>')
+                for ang in (0, 60, 120, 180, 240, 300):
+                    rad_ang = math.radians(ang)
+                    bx_br = cx_tree + rad * 0.65 * math.cos(rad_ang)
+                    by_br = cy_tree + rad * 0.65 * math.sin(rad_ang)
+                    out.append(f'<line x1="{cx_tree:.1f}" y1="{cy_tree:.1f}" x2="{bx_br:.1f}" y2="{by_br:.1f}" stroke="#b45309" stroke-width="0.8"/>')
+                out.append(f'<text x="{cx_tree:.1f}" y="{cy_tree+rad+7:.1f}" fill="#6ee7b7" font-family="monospace" font-size="4.5" font-weight="800" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "LAVADORA" in t or "SECADORA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0"/>')
+                if rw >= rh and rw >= self.L(1.0):
+                    hw = rw / 2.0
+                    for i in range(2):
+                        mx = rx + i * hw
+                        out.append(f'<rect x="{mx+2:.1f}" y="{ry+2:.1f}" width="{hw-4:.1f}" height="{rh-4:.1f}" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="0.6"/>')
+                        out.append(f'<circle cx="{mx+hw/2:.1f}" cy="{ry+rh/2:.1f}" r="{min(hw,rh)*0.32:.1f}" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                        out.append(f'<circle cx="{mx+hw/2:.1f}" cy="{ry+rh/2:.1f}" r="2.0" fill="#7dd3fc"/>')
+                else:
+                    out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="{min(rw,rh)*0.35:.1f}" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>')
+                    out.append(f'<circle cx="{rx+rw/2:.1f}" cy="{ry+rh/2:.1f}" r="2.0" fill="#7dd3fc"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2:.1f}" fill="#7dd3fc" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BICIS" in t or "TALLER" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#0f172a" stroke="#a3e635" stroke-width="1.0"/>')
+                n_slats = max(int(round(max(rw, rh) / self.L(0.60))), 2)
+                if rh >= rw:
+                    for k in range(1, n_slats):
+                        sy_s = ry + k * (rh / n_slats)
+                        out.append(f'<line x1="{rx+2:.1f}" y1="{sy_s:.1f}" x2="{rx+rw-2:.1f}" y2="{sy_s:.1f}" stroke="#4d7c0f" stroke-width="0.8"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#bef264" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+            elif "BANCO" in t or "CONSOLA" in t:
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.0"/>')
+                out.append(f'<line x1="{rx+3:.1f}" y1="{ry+rh/2:.1f}" x2="{rx+rw-3:.1f}" y2="{ry+rh/2:.1f}" stroke="#64748b" stroke-width="0.5"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#e2e8f0" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
+        out.append('</g>')
+        return "\n".join(out)
+
+    # --------------------------------------------------------------------------
     # PANEL LATERAL DERECHO: CUADRO ESTANCIAS + LEYENDA CAPAS + CAJETÍN ISO 7200
     # --------------------------------------------------------------------------
     def _render_schedule_and_title_block(self) -> str:
@@ -844,9 +1461,11 @@ class MarkdownCadRenderer:
 
         # Total superficie útil
         row_y += 5
+        area_total = sum(r.area_m2 for r in self.rooms if not r.is_void_or_patio and not r.is_green_or_garden)
         out.append(f'<rect x="{px + 10}" y="{row_y - 11}" width="{pw - 20}" height="22" fill="#1e293b" rx="4"/>')
-        out.append(f'<text x="{px + 20}" y="{row_y + 3}" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">TOTAL SUPERFICIE ÚTIL COMPUTABLE:</text>')
-        out.append(f'<text x="{px + pw - 20}" y="{row_y + 3}" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">{self.topo.total_useful_area:.2f} m²</text>')
+        lbl_area = "SUPERFICIE ÚTIL ZONA:" if self.crop_box else "TOTAL SUPERFICIE ÚTIL COMPUTABLE:"
+        out.append(f'<text x="{px + 20}" y="{row_y + 3}" fill="#f8fafc" font-family="monospace" font-size="7.3" font-weight="700">{lbl_area}</text>')
+        out.append(f'<text x="{px + pw - 20}" y="{row_y + 3}" fill="#38bdf8" font-family="monospace" font-size="8.4" font-weight="800" text-anchor="end">{area_total:.2f} m²</text>')
 
         # Leyenda de capas técnicas SVG independientes
         leg_y = row_y + 24
@@ -920,6 +1539,13 @@ class MarkdownCadRenderer:
         out.append(f'<text x="{px + 29}" y="{ly - 0.8}" fill="#fde68a" font-family="monospace" font-size="5.8" font-weight="800" text-anchor="middle">T</text>')
         out.append(f'<text x="{px + 42}" y="{ly}" fill="#cbd5e1" font-family="monospace" font-size="6.0">Termostato Zonal (h=1,45 m)</text>')
 
+        if len(self.topo.furniture) > 0:
+            ly += 24
+            # 5. layer-mobiliario
+            out.append(f'<rect x="{px + 24}" y="{ly - 8}" width="20" height="10" rx="1.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>')
+            out.append(f'<text x="{px + 66}" y="{ly}" fill="#cbd5e1" font-family="monospace" font-size="7.0" font-weight="800">layer-mobiliario</text>')
+            out.append(f'<text x="{px + 195}" y="{ly}" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="6.8">Mobiliario Fijo, Sanitario y Equipamiento CAD ({len(self.topo.furniture)} elem.)</text>')
+
         # Nota arquitectura agnóstica
         ly += 24
         out.append(f'<text x="{px + 24}" y="{ly}" fill="#64748b" font-family="monospace" font-size="5.6">Capas independientes &lt;g id="layer-*"&gt; conmutables en visores SVG/CAD.</text>')
@@ -929,7 +1555,8 @@ class MarkdownCadRenderer:
         caj_y = py + ph - caj_h - 10
         out.append(f'<rect x="{px + 10}" y="{caj_y}" width="{pw - 20}" height="{caj_h}" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 20}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 35}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">{esc(self.topo.title.upper())}</text>')
+        title_text = self.zone_title if self.zone_title else self.topo.title.upper()
+        out.append(f'<text x="{px + 22}" y="{caj_y + 35}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">{esc(title_text)}</text>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 49}" fill="#fbbf24" font-family="monospace" font-size="6.8" font-weight="800">{esc(self.sheet_subtitle)}</text>')
         out.append(f'<line x1="{px + 15}" y1="{caj_y + 57}" x2="{px + pw - 15}" y2="{caj_y + 57}" stroke="#334155" stroke-width="0.6"/>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 72}" fill="#cbd5e1" font-family="monospace" font-size="6.0">MOTOR: markdown_cad_compiler.py (100% Agnóstico al Dato)</text>')
@@ -1004,12 +1631,14 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
     layers_cfg = [
         ("00_EJES", 8, "DASHDOT", 13),
         ("01_MUROS", 7, "CONTINUOUS", 35),
+        ("01B_CARPINTERIAS", 4, "CONTINUOUS", 25),
         ("02_ESTANCIAS_TEXTOS", 4, "CONTINUOUS", 18),
         ("03_COTAS", 140, "CONTINUOUS", 18),
         ("04_ELECTRICIDAD", 2, "CONTINUOUS", 25),
         ("05_AEROTERMIA_VMC", 150, "CONTINUOUS", 25),
         ("06_SUELO_RADIANTE", 30, "CONTINUOUS", 18),
         ("07_CAJETIN", 7, "CONTINUOUS", 25),
+        ("08_MOBILIARIO", 8, "CONTINUOUS", 18),
     ]
     for lname, color, ltype, lw in layers_cfg:
         if lname not in doc.layers:
@@ -1048,6 +1677,18 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
         col_wall = 3 if (r.is_void_or_patio or r.is_green_or_garden) else 256
         msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "01_MUROS", "color": col_wall})
 
+        if r.is_staircase:
+            num_treads = max(int(round(r.height / 0.25)), 8)
+            tread_m = r.height / num_treads
+            for k in range(1, num_treads):
+                ym_t = r.y1 + k * tread_m
+                msp.add_line((r.x1 + 0.05, cy(ym_t)), (r.x2 - 0.05, cy(ym_t)), dxfattribs={"layer": "01_MUROS", "color": 2})
+            mx = (r.x1 + r.x2) / 2.0
+            msp.add_circle((mx, cy(r.y1 + 0.30)), 0.08, dxfattribs={"layer": "01_MUROS", "color": 2})
+            msp.add_line((mx, cy(r.y1 + 0.30)), (mx, cy(r.y2 - 0.30)), dxfattribs={"layer": "01_MUROS", "color": 2})
+            msp.add_line((mx, cy(r.y2 - 0.22)), (mx - 0.14, cy(r.y2 - 0.45)), dxfattribs={"layer": "01_MUROS", "color": 2})
+            msp.add_line((mx, cy(r.y2 - 0.22)), (mx + 0.14, cy(r.y2 - 0.45)), dxfattribs={"layer": "01_MUROS", "color": 2})
+
         if r.is_void_or_patio:
             msp.add_line((r.x1, cy(r.y1)), (r.x2, cy(r.y2)), dxfattribs={"layer": "01_MUROS", "color": 3, "linetype": "DASHED"})
             msp.add_line((r.x2, cy(r.y1)), (r.x1, cy(r.y2)), dxfattribs={"layer": "01_MUROS", "color": 3, "linetype": "DASHED"})
@@ -1061,6 +1702,45 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
         add_text(r.room_id, cx_r, cy_r + 0.24, 0.16, "02_ESTANCIAS_TEXTOS", color=4)
         add_text(r.name[:26], cx_r, cy_r, 0.14, "02_ESTANCIAS_TEXTOS", color=7)
         add_text(f"{r.area_m2:.2f} m2", cx_r, cy_r - 0.22, 0.13, "02_ESTANCIAS_TEXTOS", color=3)
+
+    # 1B. Carpinterías (puertas, correderas, ventanas y pasos diáfanos)
+    for op in topo.openings:
+        x1d, y1d = op.x1, cy(op.y1)
+        x2d, y2d = op.x2, cy(op.y2)
+        is_horiz = abs(y2d - y1d) <= abs(x2d - x1d)
+        L_op = math.hypot(x2d - x1d, y2d - y1d)
+        mx_d, my_d = (x1d + x2d) / 2.0, (y1d + y2d) / 2.0
+        t = op.op_type
+
+        if t == "VANO_DIAFANO":
+            msp.add_line((x1d, y1d), (x2d, y2d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": 8, "linetype": "DASHED"})
+            continue
+
+        if t in ("PUERTA_BATIENTE", "PUERTA_PIVOTANTE"):
+            col = 3 if t == "PUERTA_BATIENTE" else 2
+            spec_u = op.spec.upper()
+            if is_horiz:
+                # En CAD Y crece hacia arriba: (+Y en MD = Sur = -Y en CAD)
+                dy_cad = L_op if "(-Y)" in spec_u else -L_op
+                msp.add_line((x1d, y1d), (x1d, y1d + dy_cad), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                sa, ea = (0.0, 90.0) if dy_cad > 0 else (270.0, 360.0)
+                msp.add_arc((x1d, y1d), L_op, sa, ea, dxfattribs={"layer": "01B_CARPINTERIAS", "color": col, "linetype": "DASHED"})
+            else:
+                dx_cad = -L_op if "(-X)" in spec_u else L_op
+                msp.add_line((x1d, y1d), (x1d + dx_cad, y1d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                sa, ea = (180.0, 270.0) if dx_cad < 0 else (270.0, 360.0)
+                msp.add_arc((x1d, y1d), L_op, sa, ea, dxfattribs={"layer": "01B_CARPINTERIAS", "color": col, "linetype": "DASHED"})
+            add_text(op.op_id, mx_d, my_d + 0.14, 0.11, "01B_CARPINTERIAS", color=col)
+        else:
+            col = 2 if "PASAPLATOS" in t else (30 if "GARAJE" in t else 4)
+            off = 0.06
+            if is_horiz:
+                msp.add_line((x1d, y1d - off), (x2d, y2d - off), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                msp.add_line((x1d, y1d + off), (x2d, y2d + off), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+            else:
+                msp.add_line((x1d - off, y1d), (x2d - off, y2d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+                msp.add_line((x1d + off, y1d), (x2d + off, y2d), dxfattribs={"layer": "01B_CARPINTERIAS", "color": col})
+            add_text(op.op_id, mx_d, my_d + 0.14, 0.11, "01B_CARPINTERIAS", color=col)
 
     # 2. Capa Cotas (03_COTAS)
     for d in topo.dimensions:
@@ -1237,6 +1917,20 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
                                close=True, dxfattribs={"layer": "06_SUELO_RADIANTE", "color": 30})
             add_text("T", nx, ny, 0.13, "06_SUELO_RADIANTE", color=30)
 
+    # 6B. Capa Mobiliario Fijo y Sanitario CAD (08_MOBILIARIO)
+    for f in topo.furniture:
+        fx1, fx2 = f.x1, f.x2
+        fy1, fy2 = cy(f.y1), cy(f.y2)
+        min_fy, max_fy = min(fy1, fy2), max(fy1, fy2)
+        is_san = any(k in f.furn_type for k in ("DUCHA", "LAVABO", "INODORO", "MAMPARA", "BANERA", "HIDROMASAJE"))
+        col = 4 if is_san else 8
+        if "MAMPARA" in f.furn_type:
+            msp.add_line((fx1, fy1), (fx2, fy2), dxfattribs={"layer": "08_MOBILIARIO", "color": 4})
+        else:
+            msp.add_lwpolyline([(fx1, min_fy), (fx2, min_fy), (fx2, max_fy), (fx1, max_fy)],
+                               close=True, dxfattribs={"layer": "08_MOBILIARIO", "color": col})
+            add_text(f.label, (fx1 + fx2) / 2.0, (min_fy + max_fy) / 2.0, 0.10, "08_MOBILIARIO", color=col)
+
     # 6. Cajetín técnico lateral (07_CAJETIN)
     bx = max_x + 3.2
     by = cy(max_y)
@@ -1296,11 +1990,75 @@ def validate_vertical_consistency(topologies: List[FloorTopology]) -> List[str]:
 # ==============================================================================
 
 LAYER_SHEETS = [
-    ("cotas", ["layer-cotas"], "CAPA 1: COTAS INTERIORES Y PERIMETRALES (layer-cotas)"),
-    ("electricidad", ["layer-electricidad"], "CAPA 2: ELECTRICIDAD, WALLBOX VE Y RJ45 (layer-electricidad)"),
+    ("cotas", ["layer-cotas", "layer-mobiliario"], "CAPA 1: DISTRIBUCIÓN, MOBILIARIO Y COTAS (layer-cotas)"),
+    ("mobiliario", ["layer-mobiliario"], "CAPA 5: DISTRIBUCIÓN Y MOBILIARIO FIJO CAD (layer-mobiliario)"),
+    ("electricidad", ["layer-electricidad", "layer-mobiliario"], "CAPA 2: ELECTRICIDAD, WALLBOX VE Y RJ45 (layer-electricidad)"),
     ("aerotermia", ["layer-aerotermia"], "CAPA 3: AEROTERMIA 200L Y VMC ZEHNDER (layer-aerotermia)"),
     ("suelo_radiante", ["layer-suelo-radiante"], "CAPA 4: SUELO RADIANTE-REFRESCANTE 10/15cm (layer-suelo-radiante)"),
 ]
+
+ZONAS_CONFIG = {
+    "plano_planta_baja": [
+        {
+            "id": "plano_pb_zona_este_cocina_bar_churrasqueira",
+            "title": "ZOOM ZONA ESTE: DESPENSA · COCINA SANTOS · BARRA BAR · CHURRASQUEIRA",
+            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
+            "crop_box": (10.50, 6.50, 15.00, 19.10),
+            "rooms": ["PB-08B", "PB-08", "PB-16", "PB-14"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_pb_zona_sur_salon_comedor_porche",
+            "title": "ZOOM ZONA SUR: SALÓN PANTALLA 85\"-98\" OESTE · COMEDOR · PORCHE TECHADO",
+            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
+            "crop_box": (3.60, 11.20, 12.20, 19.10),
+            "rooms": ["PB-10", "PB-11", "PB-14", "PB-09"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_pb_zona_norte_acceso_despacho_bano",
+            "title": "ZOOM ZONA NORTE: ACCESO · DESPACHO SUITE · BAÑO COMPLETO · LAVANDERÍA",
+            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
+            "crop_box": (3.60, 3.60, 14.80, 12.00),
+            "rooms": ["PB-02", "PB-04", "PB-05", "PB-06", "PB-13", "PB-09"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_pb_zona_claustro_central_escalera",
+            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO · ARCE JAPONÉS · ESCALERA VOLADA",
+            "subtitle": "ZOOM DE ZONA 1:20 · BIOCLIMÁTICA Y NÚCLEO VERTICAL",
+            "crop_box": (6.40, 7.80, 12.20, 12.20),
+            "rooms": ["PB-07", "PB-07B", "PB-12", "PB-09"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        }
+    ],
+    "plano_planta_alta": [
+        {
+            "id": "plano_p1_zona_master_suite_este",
+            "title": "ZOOM P1 ALA ESTE: MASTER SUITE · VESTIDOR · BAÑO SUITE · BALCÓN",
+            "subtitle": "ZOOM DE ZONA 1:25 · SUITE PRINCIPAL Y TERRAZA PRIVADA",
+            "crop_box": (9.80, 9.40, 15.00, 20.20),
+            "rooms": ["PA-20", "PA-21", "PA-22", "PA-23"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_p1_zona_infantil_dormitorios_bano",
+            "title": "ZOOM P1 ALA OESTE: DORMITORIOS INFANTILES · ZONA LEGO · BAÑO COMPARTIDO",
+            "subtitle": "ZOOM DE ZONA 1:25 · HABITACIONES JUNIOR Y BAÑO INFANTIL",
+            "crop_box": (3.60, 13.40, 12.20, 20.20),
+            "rooms": ["PA-17", "PA-18", "PA-19", "PA-23"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        },
+        {
+            "id": "plano_p1_zona_noroeste_multiusos_lectura",
+            "title": "ZOOM P1 ZONA NORTE: SALA MULTIUSOS · CINE / GAMING · DESEMBARCO",
+            "subtitle": "ZOOM DE ZONA 1:25 · MULTIUSOS, SOFÁS-CAMA Y LECTURA",
+            "crop_box": (3.60, 7.80, 12.00, 14.20),
+            "rooms": ["PA-16", "PA-07B", "PA-25", "PA-12"],
+            "layers": ["layer-cotas", "layer-mobiliario"]
+        }
+    ]
+}
 
 
 def _compile_and_export(topo: FloorTopology, out_dir: str, file_stem: str,
@@ -1318,12 +2076,36 @@ def _compile_and_export(topo: FloorTopology, out_dir: str, file_stem: str,
     print(f"   ✓ {file_stem}.svg ({len(svg_content)} B) + {status_png}")
 
 
+def _compile_and_export_zone(topo: FloorTopology, out_dir: str, zone_cfg: dict):
+    renderer = MarkdownCadRenderer(
+        topo,
+        enabled_layers=zone_cfg.get("layers", ["layer-cotas", "layer-mobiliario"]),
+        sheet_subtitle=zone_cfg["subtitle"],
+        crop_box=zone_cfg["crop_box"],
+        room_ids_filter=zone_cfg.get("rooms"),
+        zone_title=zone_cfg["title"]
+    )
+    svg_content = renderer.render_svg()
+    file_stem = zone_cfg["id"]
+    out_svg_path = os.path.join(out_dir, f"{file_stem}.svg")
+    out_png_path = os.path.join(out_dir, f"{file_stem}.png")
+
+    with open(out_svg_path, "w", encoding="utf-8") as f:
+        f.write(svg_content)
+
+    ok_png = export_svg_to_png(out_svg_path, out_png_path, renderer.W, renderer.H)
+    status_png = f"PNG {os.path.getsize(out_png_path)} B" if ok_png else "PNG FAIL"
+    print(f"   ✓ [ZOOM] {file_stem}.svg ({len(svg_content)} B) + {status_png}")
+
+
 def main():
     target_dir = sys.argv[1] if len(sys.argv) > 1 else "/home/antigravity/landslore/oleiros/espacios"
     out_dir = sys.argv[2] if len(sys.argv) > 2 else "/home/antigravity/landslore/oleiros/propuestas/compilador_agnostico"
     capas_dir = os.path.join(out_dir, "capas")
+    zonas_dir = os.path.join(out_dir, "zonas")
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(capas_dir, exist_ok=True)
+    os.makedirs(zonas_dir, exist_ok=True)
 
     print("=== MOTOR CAD AGNÓSTICO MULTI-CAPA: COMPILANDO PLANOS DESDE MARKDOWN ===")
     print(f"Directorio fuente MD: {target_dir}")
@@ -1362,6 +2144,12 @@ def main():
         # 3. Láminas individuales por disciplina técnica
         for suffix, layers, subtitle in LAYER_SHEETS:
             _compile_and_export(topo, capas_dir, f"{base_name}_{suffix}", layers, subtitle)
+
+        # 4. Planos zoom por zonas funcionales con mobiliario a escala 1:20 / 1:25
+        if base_name in ZONAS_CONFIG:
+            print(f"   -- Generando zooms ampliados para {base_name} --")
+            for zcfg in ZONAS_CONFIG[base_name]:
+                _compile_and_export_zone(topo, zonas_dir, zcfg)
 
     print("\n--- VALIDACIÓN DE CONSISTENCIA VERTICAL ---")
     for r in validate_vertical_consistency(topologies):

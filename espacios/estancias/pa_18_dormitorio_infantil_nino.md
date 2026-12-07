@@ -1,20 +1,35 @@
-# Ficha de Estancia: [PA-18] Dormitorio Infantil Niño (14,50 m²)
-## Planta Primera (+3,15 m) · Morfología Amplia ~215 m² cerrados
-
-* **ID Plano:** `PA-18` (Zona de Descanso, Estudio y Juegos Sur).
-* **Superficie Útil:** `14,50 m²` (Dimensiones interiores: `3,65 m × 4,45 m`).
-* **Cota de Nivel Z:** `+3,15 m` | Altura libre: `2,65 m`.
-* **Ubicación:** Fachada Sur completa sobre el jardín, enrasada con el borde del Porche Sur (volando 3,00 metros sobre él en formato soportal).
-* **Vistas:** Ventanal limpio de suelo a techo orientado al mediodía con vistas al jardín. Cero terrazas abiertas que acumulen hojas o requieran mantenimiento.
-* **Acceso:** Puerta independiente `P-13` (0,82 × 2,10 m) directa desde la Galería Distribuidora `PA-16`.
+# Ficha de Estancia: [PA-18] Dormitorio Infantil Niño (13,50 m²)
+## Planta Primera (+3,15 m) · Dormitorio Creativo & Gran Mesa Lego (Sur Centro-Este)
 
 ---
 
-## 1. Ergonomía, Mobiliario e Instalaciones
+## 1. Identificación y Superficies
 
-* **Cama:** Espacio holgado para cama de 1,05 × 2,00 m (ampliable a 1,35/1,50 m en adolescencia).
-* **Zona de Estudio:** Mesa de estudio suspendida de 2,00 m en pared lateral con luz natural a 90° (cero reflejos en pantalla).
-* **Armario Empotrado:** Frente de armario de 2,20 m de suelo a techo con frentes lisos lacados en blanco lino.
-* **Zona Libre de Juegos:** Espacio central despejado de más de 6 m² para alfombra, juegos o rincón multimedia.
-* **Climatización y Confort:** Suelo radiante-refrescante zonificado y boca de impulsión silenciosa de ventilación mecánica controlada (VMC, 30 m³/h).
-* **Telecomunicaciones:** 2 tomas dobles RJ45 Cat 6A (10 Gbps) en la mesa de estudio enlazadas al rack técnico.
+* **Código Espacial:** `PA-18`
+* **Denominación:** Dormitorio Infantil Niño / Estación de Creación Lego y Juegos.
+* **Superficie Útil:** `13,50 m²` (`2,70 m × 5,00 m`). **Idéntica superficie milimétrica (1:1) que PA-17**.
+* **Cota de Nivel Z:** `+3,15 m` (Tarima de roble europeo natural multicapa 14 mm).
+* **Altura Libre:** `2,65 m` a falso techo continuo con foso perimetral de luz cálida.
+* **Orientación Solar:** **Sur** con ventanal corredera panorámico de suelo a techo `C-15` sobre el Porche Sur.
+* **Acceso:** Puerta batiente fonoaislante `P-14` (0,85 × 2,10 m) en pared norte pegada al tabique oeste, abatiendo hacia la pared.
+
+---
+
+## 2. Amueblamiento y Ergonomía (`layer-mobiliario`)
+
+* **Cama Individual Grande (`MOB-CAMA-18` · 1,05 × 2,00 m en `10.90..11.95, 13.80..15.80`):** Ubicada en la esquina Noreste con cabecero en pared norte. Incluye mesilla suspendida de roble (`MOB-MES-18` · 0,45 × 0,45 m).
+* **Armario Empotrado Acústico (`MOB-ARM-18` · 2,00 × 0,60 m en `9.25..9.85, 14.80..16.80`):** Armario empotrado de suelo a techo ($H = 2,65\text{ m}$) adosado a la pared Oeste. Genera un **colchón acústico de 60 cm de madera y ropa** aislando el dormitorio del baño compartido `PA-19`.
+* **Gran Mesa de Montaje y Construcción Lego (`MOB-LEG-18` · 1,80 × 0,75 m en `11.20..11.95, 16.60..18.40`):**
+  * Mesa corrida de carpintería a medida en roble con altura ergonómica infantil.
+  * Tablero superior adaptado para fijación de bases de montaje Lego.
+  * Módulos inferiores con cajoneras clasificadoras para piezas por colores, formas y sets en curso.
+* **Vitrina / Estantería de Exposición (`MOB-EST-18` · 1,40 × 0,30 m en `9.25..9.55, 17.20..18.60`):** Estantería vitrina para exponer las maquetas y construcciones Lego finalizadas.
+* **Espacio Central Diáfano (> 5,5 m²):** Espacio libre central con alfombra circular acolchada para construcciones en el suelo y tránsito sin obstáculos hacia el ventanal sur `C-15`.
+
+---
+
+## 3. Instalaciones Técnicas
+
+* **Climatización:** Suelo radiante-refrescante `SR-PA-07` (paso 15 cm) con refuerzo perimetral sur `SR-PA-09V` (paso 10 cm). Termostato zonal `SR-TH24`.
+* **Ventilación VMC Zehnder:** Impulsión de aire nuevo filtrado `VMC-I23` (+30 m³/h).
+* **Telecomunicaciones:** 2 tomas dobles RJ45 Cat 6A en la zona de mesa de trabajo.
