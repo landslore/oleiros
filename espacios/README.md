@@ -1,7 +1,7 @@
 # Directorio Maestro de Espacios (`espacios/`) — Single Source of Truth
-## Hogar Oleiros · Parcela 735 m² Santa Cruz (Carretera a las Pedreiras) · Acceso Sur · Garaje Cerrado
+## Hogar Oleiros · Parcela 735 m² Santa Cruz (Opción 2: Casa Pasante · P1 en U Sur · Refugio Norte)
 
-Este directorio contiene la **fuente única de verdad arquitectónica (SSOT)** de la vivienda adaptada a la parcela urbana limpia de **`735 m²`** en **Santa Cruz – As Pedreiras (Oleiros)** (`210.000 €`, frente Sur de `27,25 m` a Carretera de Santa Cruz a las Pedreiras):
+Este directorio contiene la **fuente única de verdad arquitectónica (SSOT)** de la vivienda **Opción 2** adaptada a la parcela urbana limpia de **`735 m²`** en **Santa Cruz – As Pedreiras (Oleiros)** (`210.000 €`, frente Sur de `27,25 m` a Carretera de Santa Cruz a las Pedreiras):
 
 * **Implantación y Encaje Urbanístico (`735 m²` · Ord. 2B):** [`IMPLANTACION_PARCELA_735M2_SANTA_CRUZ.md`](./IMPLANTACION_PARCELA_735M2_SANTA_CRUZ.md)
 * **Planta Baja (`±0,00 m` · `143,36 m²` ocupación cerrada = `19,50 % ≤ 20 %`):** [`PLANTA_BAJA_TOPOLOGIA.md`](./PLANTA_BAJA_TOPOLOGIA.md)

@@ -2016,33 +2016,33 @@ ZONAS_CONFIG = {
     "plano_planta_baja": [
         {
             "id": "plano_pb_zona_este_cocina_bar_churrasqueira",
-            "title": "ZOOM ZONA ESTE: DESPENSA · COCINA SANTOS (18,0 m²) · BARRA BAR · CHURRASQUEIRA",
+            "title": "ZOOM ZONA ESTE: CHURRASQUEIRA NE · BARRA BAR · COCINA SANTOS (18,0 m²) · DESPENSA",
             "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
-            "crop_box": (12.60, 2.70, 17.10, 17.20),
+            "crop_box": (12.60, 9.40, 17.10, 24.00),
             "rooms": ["PB-08B", "PB-08", "PB-16", "PB-14"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_sur_salon_comedor_porche",
-            "title": "ZOOM ZONA SUR: SALÓN PANTALLA 85\"-98\" OESTE · COMEDOR · PORCHE 3,00 m",
-            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
-            "crop_box": (5.00, 9.60, 13.60, 17.20),
+            "title": "ZOOM REFUGIO NORTE: PORCHE 3,00 m · SALÓN TV 85\"-98\" OESTE · COMEDOR PASANTE",
+            "subtitle": "ZOOM DE ZONA 1:25 · REFUGIO PRIVADO TRASERO NORTE",
+            "crop_box": (5.00, 9.40, 13.60, 17.00),
             "rooms": ["PB-10", "PB-11", "PB-14", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_norte_acceso_despacho_bano",
-            "title": "ZOOM ACCESO SUR/OESTE: GARAJE RECTO · PORCHE · MUDROOM · HALL · BAÑO · DESPACHO",
-            "subtitle": "ZOOM DE ZONA 1:25 · LLEGADA EN SECO Y ESCUDO OESTE",
-            "crop_box": (-0.30, 2.60, 13.40, 10.60),
+            "title": "ZOOM ACCESO SUR: GARAJE DIRECTO 5 m · HALL SUR · MUDROOM · BAÑO PB · DESPACHO",
+            "subtitle": "ZOOM DE ZONA 1:25 · LLEGADA EN SECO Y FACHADA SUR",
+            "crop_box": (-0.30, 16.20, 13.40, 25.10),
             "rooms": ["PB-01", "PB-02", "PB-04", "PB-05", "PB-06", "PB-13", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_claustro_central_escalera",
-            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO 2,80×2,80 m · ARCE JAPONÉS · ESCALERA VOLADA",
-            "subtitle": "ZOOM DE ZONA 1:20 · BIOCLIMÁTICA Y NÚCLEO VERTICAL",
-            "crop_box": (7.60, 5.40, 13.50, 10.50),
+            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO 2,80×2,80 m (U SUR) · ARCE JAPONÉS · ESCALERA",
+            "subtitle": "ZOOM DE ZONA 1:20 · BIOCLIMÁTICA SOLAR Y NÚCLEO VERTICAL",
+            "crop_box": (7.60, 16.20, 13.50, 21.40),
             "rooms": ["PB-07", "PB-07B", "PB-12", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         }
@@ -2050,25 +2050,25 @@ ZONAS_CONFIG = {
     "plano_planta_alta": [
         {
             "id": "plano_p1_zona_master_suite_este",
-            "title": "ZOOM P1 ALA ESTE: MASTER SUITE (13,4 m²) · VESTIDOR · BAÑO SUITE PRIVADO",
-            "subtitle": "ZOOM DE ZONA 1:25 · SUITE PRINCIPAL SURESTE",
-            "crop_box": (12.60, 7.00, 17.10, 17.30),
+            "title": "ZOOM P1 ALA ESTE: MASTER SUITE NE (13,4 m²) · VESTIDOR · BAÑO SUITE (U SUR)",
+            "subtitle": "ZOOM DE ZONA 1:25 · SUITE PRINCIPAL SILENCIOSA",
+            "crop_box": (12.60, 9.40, 17.10, 19.60),
             "rooms": ["PA-20", "PA-21", "PA-22"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_p1_zona_infantil_dormitorios_bano",
-            "title": "ZOOM P1 ZONA SUR: DORMITORIOS GEMELOS (13,4 m²) · BAÑO COMPARTIDO CENTRAL",
-            "subtitle": "ZOOM DE ZONA 1:25 · HABITACIONES JUNIOR Y BAÑO INFANTIL",
-            "crop_box": (5.00, 11.60, 14.20, 17.30),
+            "title": "ZOOM P1 ZONA NORTE: DORMITORIOS GEMELOS (13,4 m²) · BAÑO COMPARTIDO CENTRAL",
+            "subtitle": "ZOOM DE ZONA 1:25 · HABITACIONES JUNIOR HACIA PRADERA NORTE",
+            "crop_box": (5.00, 9.40, 14.20, 15.00),
             "rooms": ["PA-17", "PA-18", "PA-19"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_p1_zona_noroeste_multiusos_lectura",
-            "title": "ZOOM P1 ZONA NORTE: SALA MULTIUSOS (13,7 m²) · MIRADOR LECTURA · ESCALERA",
-            "subtitle": "ZOOM DE ZONA 1:25 · MULTIUSOS, SOFÁS-CAMA Y CLAUSTRO",
-            "crop_box": (5.00, 5.50, 13.50, 12.50),
+            "title": "ZOOM P1 U SUR: SALA MULTIUSOS (13,7 m²) · MIRADOR LECTURA SOL SUR · CLAUSTRO",
+            "subtitle": "ZOOM DE ZONA 1:25 · FACHADA ESCULTÓRICA EN U ABIERTA AL SUR",
+            "crop_box": (5.00, 14.20, 13.50, 21.20),
             "rooms": ["PA-16", "PA-07", "PA-07B", "PA-25", "PA-25B", "PA-12"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         }
