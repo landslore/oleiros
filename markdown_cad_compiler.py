@@ -1414,12 +1414,27 @@ class MarkdownCadRenderer:
                         out.append(f'<line x1="{rx+2:.1f}" y1="{sy_s:.1f}" x2="{rx+rw-2:.1f}" y2="{sy_s:.1f}" stroke="#4d7c0f" stroke-width="0.8"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#bef264" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
+            elif "COCHE" in t or "VEHICULO" in t or "AUTO" in t:
+                # Silueta CAD vista superior de vehículo (orientado N-S si rh > rw, E-O si rw >= rh)
+                r_rad = min(rw, rh) * 0.22
+                out.append(f'<rect x="{rx+2:.1f}" y="{ry+2:.1f}" width="{rw-4:.1f}" height="{rh-4:.1f}" rx="{r_rad:.1f}" fill="#0f172a" stroke="#60a5fa" stroke-width="1.2" opacity="0.92"/>')
+                if rh >= rw:
+                    # Orientado N-S (morro al Norte)
+                    out.append(f'<rect x="{rx+rw*0.16:.1f}" y="{ry+rh*0.24:.1f}" width="{rw*0.68:.1f}" height="{rh*0.50:.1f}" rx="{r_rad*0.5:.1f}" fill="#1e293b" stroke="#93c5fd" stroke-width="0.7"/>')
+                    out.append(f'<line x1="{rx+rw*0.18:.1f}" y1="{ry+rh*0.33:.1f}" x2="{rx+rw*0.82:.1f}" y2="{ry+rh*0.33:.1f}" stroke="#38bdf8" stroke-width="0.9"/>')
+                    out.append(f'<line x1="{rx+rw*0.20:.1f}" y1="{ry+rh*0.68:.1f}" x2="{rx+rw*0.80:.1f}" y2="{ry+rh*0.68:.1f}" stroke="#64748b" stroke-width="0.7"/>')
+                    # Faros delanteros (Norte)
+                    out.append(f'<line x1="{rx+rw*0.16:.1f}" y1="{ry+3.5:.1f}" x2="{rx+rw*0.32:.1f}" y2="{ry+3.5:.1f}" stroke="#fde047" stroke-width="1.3"/>')
+                    out.append(f'<line x1="{rx+rw*0.68:.1f}" y1="{ry+3.5:.1f}" x2="{rx+rw*0.84:.1f}" y2="{ry+3.5:.1f}" stroke="#fde047" stroke-width="1.3"/>')
+                else:
+                    out.append(f'<rect x="{rx+rw*0.24:.1f}" y="{ry+rh*0.16:.1f}" width="{rw*0.50:.1f}" height="{rh*0.68:.1f}" rx="{r_rad*0.5:.1f}" fill="#1e293b" stroke="#93c5fd" stroke-width="0.7"/>')
+                    out.append(f'<line x1="{rx+rw*0.67:.1f}" y1="{ry+rh*0.18:.1f}" x2="{rx+rw*0.67:.1f}" y2="{ry+rh*0.82:.1f}" stroke="#38bdf8" stroke-width="0.9"/>')
+                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 2.0:.1f}" fill="#bfdbfe" font-family="monospace" font-size="4.4" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
+
             elif "BANCO" in t or "CONSOLA" in t:
                 out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.0"/>')
                 out.append(f'<line x1="{rx+3:.1f}" y1="{ry+rh/2:.1f}" x2="{rx+rw-3:.1f}" y2="{ry+rh/2:.1f}" stroke="#64748b" stroke-width="0.5"/>')
                 out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#e2e8f0" font-family="monospace" font-size="4.2" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
-                out.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>')
-                out.append(f'<text x="{rx+rw/2:.1f}" y="{ry+rh/2 + 1.8:.1f}" fill="#cbd5e1" font-family="monospace" font-size="4.5" font-weight="700" text-anchor="middle">{esc(f.label)}</text>')
 
         out.append('</g>')
         return "\n".join(out)
@@ -1554,7 +1569,7 @@ class MarkdownCadRenderer:
         caj_h = 122
         caj_y = py + ph - caj_h - 10
         out.append(f'<rect x="{px + 10}" y="{caj_y}" width="{pw - 20}" height="{caj_h}" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 20}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800">HOGAR OLEIROS · LIÁNS (OPCIÓN A · CLAUSTRO EN U)</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 20}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.0" font-weight="800">HOGAR OLEIROS · PARCELA 900 m² (ACCESO OESTE + GARAJE CERRADO)</text>')
         title_text = self.zone_title if self.zone_title else self.topo.title.upper()
         out.append(f'<text x="{px + 22}" y="{caj_y + 35}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">{esc(title_text)}</text>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 49}" fill="#fbbf24" font-family="monospace" font-size="6.8" font-weight="800">{esc(self.sheet_subtitle)}</text>')
@@ -1936,7 +1951,7 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
     by = cy(max_y)
     bw, bh = 8.5, 4.2
     msp.add_lwpolyline([(bx, by), (bx+bw, by), (bx+bw, by+bh), (bx, by+bh)], close=True, dxfattribs={"layer": "07_CAJETIN", "color": 4})
-    add_text("HOGAR OLEIROS - LIANS (OPCION A)", bx + 0.3, by + 3.6, 0.28, "07_CAJETIN", color=4, align=TextEntityAlignment.MIDDLE_LEFT)
+    add_text("HOGAR OLEIROS - PARCELA 900 m2 (ACCESO OESTE)", bx + 0.3, by + 3.6, 0.26, "07_CAJETIN", color=4, align=TextEntityAlignment.MIDDLE_LEFT)
     add_text(topo.title[:44], bx + 0.3, by + 2.9, 0.22, "07_CAJETIN", color=7, align=TextEntityAlignment.MIDDLE_LEFT)
     add_text(f"SUPERFICIE UTIL: {topo.total_useful_area:.2f} m2", bx + 0.3, by + 2.2, 0.20, "07_CAJETIN", color=3, align=TextEntityAlignment.MIDDLE_LEFT)
     add_text("ESCALA REAL 1:1 (1 UD = 1.00 METRO)", bx + 0.3, by + 1.5, 0.18, "07_CAJETIN", color=2, align=TextEntityAlignment.MIDDLE_LEFT)
@@ -2003,31 +2018,31 @@ ZONAS_CONFIG = {
             "id": "plano_pb_zona_este_cocina_bar_churrasqueira",
             "title": "ZOOM ZONA ESTE: DESPENSA · COCINA SANTOS · BARRA BAR · CHURRASQUEIRA",
             "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
-            "crop_box": (10.50, 6.50, 15.00, 19.10),
+            "crop_box": (13.40, 2.70, 18.20, 18.00),
             "rooms": ["PB-08B", "PB-08", "PB-16", "PB-14"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_sur_salon_comedor_porche",
-            "title": "ZOOM ZONA SUR: SALÓN PANTALLA 85\"-98\" OESTE · COMEDOR · PORCHE TECHADO",
+            "title": "ZOOM ZONA SUR: SALÓN PANTALLA 85\"-98\" OESTE · COMEDOR · PORCHE 3,20 m",
             "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
-            "crop_box": (3.60, 11.20, 12.20, 19.10),
+            "crop_box": (5.40, 10.00, 14.60, 18.00),
             "rooms": ["PB-10", "PB-11", "PB-14", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_norte_acceso_despacho_bano",
-            "title": "ZOOM ZONA NORTE: ACCESO · DESPACHO SUITE · BAÑO COMPLETO · LAVANDERÍA",
-            "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
-            "crop_box": (3.60, 3.60, 14.80, 12.00),
-            "rooms": ["PB-02", "PB-04", "PB-05", "PB-06", "PB-13", "PB-09"],
+            "title": "ZOOM ACCESO OESTE: GARAJE CERRADO · PORCHE OESTE · MUDROOM · HALL · BAÑO · DESPACHO",
+            "subtitle": "ZOOM DE ZONA 1:25 · LLEGADA EN SECO Y ESCUDO OESTE",
+            "crop_box": (-0.30, 2.60, 14.50, 11.00),
+            "rooms": ["PB-01", "PB-02", "PB-04", "PB-05", "PB-06", "PB-13", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_claustro_central_escalera",
-            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO · ARCE JAPONÉS · ESCALERA VOLADA",
+            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO 3,20×3,20 m · ARCE JAPONÉS · ESCALERA VOLADA",
             "subtitle": "ZOOM DE ZONA 1:20 · BIOCLIMÁTICA Y NÚCLEO VERTICAL",
-            "crop_box": (6.40, 7.80, 12.20, 12.20),
+            "crop_box": (8.30, 5.60, 14.60, 11.00),
             "rooms": ["PB-07", "PB-07B", "PB-12", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         }
@@ -2035,26 +2050,26 @@ ZONAS_CONFIG = {
     "plano_planta_alta": [
         {
             "id": "plano_p1_zona_master_suite_este",
-            "title": "ZOOM P1 ALA ESTE: MASTER SUITE · VESTIDOR · BAÑO SUITE · BALCÓN",
-            "subtitle": "ZOOM DE ZONA 1:25 · SUITE PRINCIPAL Y TERRAZA PRIVADA",
-            "crop_box": (9.80, 9.40, 15.00, 20.20),
-            "rooms": ["PA-20", "PA-21", "PA-22", "PA-23"],
+            "title": "ZOOM P1 ALA ESTE: MASTER SUITE (14,4 m²) · VESTIDOR · BAÑO SUITE PRIVADO",
+            "subtitle": "ZOOM DE ZONA 1:25 · SUITE PRINCIPAL SURESTE",
+            "crop_box": (13.60, 7.60, 18.20, 18.10),
+            "rooms": ["PA-20", "PA-21", "PA-22"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_p1_zona_infantil_dormitorios_bano",
-            "title": "ZOOM P1 ALA OESTE: DORMITORIOS INFANTILES · ZONA LEGO · BAÑO COMPARTIDO",
+            "title": "ZOOM P1 ZONA SUR: DORMITORIOS GEMELOS (14,4 m²) · BAÑO COMPARTIDO CENTRAL",
             "subtitle": "ZOOM DE ZONA 1:25 · HABITACIONES JUNIOR Y BAÑO INFANTIL",
-            "crop_box": (3.60, 13.40, 12.20, 20.20),
-            "rooms": ["PA-17", "PA-18", "PA-19", "PA-23"],
+            "crop_box": (5.40, 12.40, 15.20, 18.10),
+            "rooms": ["PA-17", "PA-18", "PA-19"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_p1_zona_noroeste_multiusos_lectura",
-            "title": "ZOOM P1 ZONA NORTE: SALA MULTIUSOS · CINE / GAMING · DESEMBARCO",
-            "subtitle": "ZOOM DE ZONA 1:25 · MULTIUSOS, SOFÁS-CAMA Y LECTURA",
-            "crop_box": (3.60, 7.80, 12.00, 14.20),
-            "rooms": ["PA-16", "PA-07B", "PA-25", "PA-12"],
+            "title": "ZOOM P1 ZONA NORTE: SALA MULTIUSOS (15,6 m²) · MIRADOR LECTURA · ESCALERA",
+            "subtitle": "ZOOM DE ZONA 1:25 · MULTIUSOS, SOFÁS-CAMA Y CLAUSTRO",
+            "crop_box": (5.40, 5.70, 14.60, 13.20),
+            "rooms": ["PA-16", "PA-07", "PA-07B", "PA-25", "PA-25B", "PA-12"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         }
     ]
