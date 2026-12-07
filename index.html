@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hogar Oleiros — Parcela 900 m² (+ 400 m² Segregada) · Acceso Oeste · Garaje Cerrado</title>
+  <title>Hogar Oleiros — Parcela 735 m² Santa Cruz (Ctra. a las Pedreiras) · Acceso Sur · Garaje Cerrado</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -45,12 +45,12 @@
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">PARCELA 900 m² (+ 400 m² SEGREGADA NO) · ACCESO OESTE</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">B+1 + GARAJE CERRADO · 270,40 m² · 4 DORMITORIOS</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">PARCELA 735 m² SANTA CRUZ (PEDREIRAS · 210k €) · ACCESO SUR</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">B+1 + GARAJE CERRADO · 245,28 m² · 4 DORMITORIOS</span>
             <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">SINGLE SOURCE OF TRUTH (espacios/*.md)</span>
           </div>
           <h1 class="text-lg md:text-xl font-black text-white tracking-tight mt-0.5">
-            Hogar Oleiros — Implantación 900 m², Planos Multi-Capa &amp; Renders
+            Hogar Oleiros — Santa Cruz 735 m², Planos Multi-Capa &amp; Renders
           </h1>
         </div>
       </div>
@@ -87,14 +87,14 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-extrabold text-white">Visor CAD Interactivo por Capas (Parcela 900 m² · Acceso Oeste · Garaje Cerrado)</h2>
+            <h2 class="text-lg font-extrabold text-white">Visor CAD Interactivo por Capas (Santa Cruz 735 m² · Acceso Sur · Garaje Cerrado)</h2>
             <p class="text-xs text-slate-400">
-              Compilados de forma 100% agnóstica desde <code class="text-emerald-400">espacios/PLANTA_BAJA_TOPOLOGIA.md</code> (159,04 m² ocupación PB cerrada · 17,67 %) y <code class="text-emerald-400">espacios/PLANTA_ALTA_TOPOLOGIA.md</code> (111,36 m² cerrados · Total 270,40 m²).
+              Compilados de forma 100% agnóstica desde <code class="text-emerald-400">espacios/PLANTA_BAJA_TOPOLOGIA.md</code> (143,36 m² ocupación PB cerrada · 19,50 % ≤ 20 %) y <code class="text-emerald-400">espacios/PLANTA_ALTA_TOPOLOGIA.md</code> (101,92 m² cerrados · Total 245,28 m² ≤ 257,25 m²).
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btn-floor-site" onclick="loadInteractiveFloor('site')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-amber-300 border border-amber-500/40 hover:text-white cursor-pointer">
-              🗺️ Implantación 900 m² (+400 NO)
+              🗺️ Implantación Santa Cruz 735 m²
             </button>
             <button id="btn-floor-pb" onclick="loadInteractiveFloor('pb')" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-400 cursor-pointer">
               Planta Baja PB (±0,00 m)
@@ -102,23 +102,11 @@
             <button id="btn-floor-p1" onclick="loadInteractiveFloor('p1')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white cursor-pointer">
               Planta Alta P1 (+3,15 m)
             </button>
-            <button id="btn-floor-alquiler_pb" onclick="loadInteractiveFloor('alquiler_pb')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-teal-300 border border-teal-500/40 hover:text-white cursor-pointer">
-              🏠 Alquiler PB (400 m²)
-            </button>
-            <button id="btn-floor-alquiler_p1" onclick="loadInteractiveFloor('alquiler_p1')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-teal-300 border border-teal-500/40 hover:text-white cursor-pointer">
-              🏠 Alquiler P1 (400 m²)
-            </button>
             <a href="propuestas/compilador_agnostico/plano_planta_baja.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-900/60 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-emerald-500/40 transition">
               ⬇ PB.dxf
             </a>
             <a href="propuestas/compilador_agnostico/plano_planta_alta.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-900/60 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-emerald-500/40 transition">
               ⬇ P1.dxf
-            </a>
-            <a href="propuestas/alquiler_400m2/plano_planta_baja.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-teal-900/60 hover:bg-teal-700 text-teal-300 hover:text-white border border-teal-500/40 transition">
-              ⬇ ALQ-PB.dxf
-            </a>
-            <a href="propuestas/alquiler_400m2/plano_planta_alta.dxf" download class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-teal-900/60 hover:bg-teal-700 text-teal-300 hover:text-white border border-teal-500/40 transition">
-              ⬇ ALQ-P1.dxf
             </a>
           </div>
         </div>
@@ -295,7 +283,7 @@
 
   <script>
     const SHEETS = [
-      { title: "Implantación 900 m² (+400 NO)", svg: "propuestas/compilador_agnostico/plano_implantacion_parcela_900m2.svg", png: "propuestas/compilador_agnostico/plano_implantacion_parcela_900m2.png", tag: "PARCELA", color: "amber" },
+      { title: "Implantación Santa Cruz 735 m²", svg: "propuestas/compilador_agnostico/plano_implantacion_parcela_735m2_santa_cruz.svg", png: "propuestas/compilador_agnostico/plano_implantacion_parcela_735m2_santa_cruz.png", tag: "PARCELA", color: "amber" },
       { title: "PB · Integrado (5 Capas)", svg: "propuestas/compilador_agnostico/plano_planta_baja.svg", png: "propuestas/compilador_agnostico/plano_planta_baja.png", tag: "PB FULL", color: "sky" },
       { title: "PB · Distribución & Mobiliario", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_mobiliario.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_mobiliario.png", tag: "MOBILIARIO", color: "indigo" },
       { title: "PB · Cotas y Carpinterías", svg: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_baja_cotas.png", tag: "COTAS", color: "sky" },
@@ -307,101 +295,94 @@
       { title: "P1 · Cotas y Carpinterías", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_cotas.png", tag: "COTAS", color: "sky" },
       { title: "P1 · Capa Electricidad", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_electricidad.png", tag: "REBT", color: "amber" },
       { title: "P1 · Aerotermia & VMC", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_aerotermia.png", tag: "VMC", color: "purple" },
-      { title: "P1 · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.png", tag: "10/15cm", color: "rose" },
-      { title: "Alquiler 400m² · PB Integrado", svg: "propuestas/alquiler_400m2/plano_planta_baja.svg", png: "propuestas/alquiler_400m2/plano_planta_baja.png", tag: "ALQ PB", color: "teal" },
-      { title: "Alquiler 400m² · PB Cotas & Mob.", svg: "propuestas/alquiler_400m2/capas/plano_planta_baja_cotas.svg", png: "propuestas/alquiler_400m2/capas/plano_planta_baja_cotas.png", tag: "ALQ PB", color: "teal" },
-      { title: "Alquiler 400m² · P1 Integrado", svg: "propuestas/alquiler_400m2/plano_planta_alta.svg", png: "propuestas/alquiler_400m2/plano_planta_alta.png", tag: "ALQ P1", color: "teal" },
-      { title: "Alquiler 400m² · P1 Cotas & Mob.", svg: "propuestas/alquiler_400m2/capas/plano_planta_alta_cotas.svg", png: "propuestas/alquiler_400m2/capas/plano_planta_alta_cotas.png", tag: "ALQ P1", color: "teal" }
+      { title: "P1 · Suelo Radiante", svg: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.svg", png: "propuestas/compilador_agnostico/capas/plano_planta_alta_suelo_radiante.png", tag: "10/15cm", color: "rose" }
     ];
 
     const ZONAS = [
       {
         id: "plano_pb_zona_este_cocina_bar_churrasqueira",
         floor: "pb",
-        title: "PB Zona Este · Despensa, Cocina Santos (18,7 m²), Barra Bar y Churrasqueira",
-        desc: "Gran bancada Este bajo ventana al jardín, isla Santos 3,00 m con Bora Pure mirando al claustro, barra pasaplatos al porche y churrasqueira de granito al Sureste.",
+        title: "PB Zona Este · Despensa, Cocina Santos (18,0 m²), Barra Bar y Churrasqueira",
+        desc: "Gran bancada Este mirando a los 6,30 m de jardín lateral, isla Santos 2,70 m con Bora Pure mirando al claustro, barra pasaplatos al porche y churrasqueira de granito al Sureste.",
         scale: "Escala 1:25",
-        useful: "79,44 m²",
+        useful: "72,48 m²",
         svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_este_cocina_bar_churrasqueira.svg",
         png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_este_cocina_bar_churrasqueira.png",
-        rooms: ["PB-08B Despensa (7,92 m²)", "PB-08 Cocina Santos (18,72 m²)", "PB-16 Barra Bar (14,40 m²)", "PB-14 Porche / Churrasqueira (38,40 m²)"]
+        rooms: ["PB-08B Despensa (7,20 m²)", "PB-08 Cocina Santos (18,00 m²)", "PB-16 Barra Bar (13,68 m²)", "PB-14 Porche / Churrasqueira (33,60 m²)"]
       },
       {
         id: "plano_pb_zona_sur_salon_comedor_porche",
         floor: "pb",
-        title: "PB Zona Sur · Salón Pantalla 85\"-98\" Oeste, Comedor y Porche 3,20 m",
-        desc: "Salón diáfano con muro ciego Oeste (escudo frente a parcela segregada) para pantalla 85\"-98\" con luz Sur lateral a 90º, comedor axial al claustro y gran porche cubierto de 3,20 m.",
+        title: "PB Zona Sur · Salón Pantalla 85\"-98\" Oeste, Comedor y Porche 3,00 m",
+        desc: "Salón diáfano con muro ciego Oeste (escudo frente al carril y galpones vecinos) para pantalla 85\"-98\" con luz Sur lateral a 90º, comedor axial al claustro y gran porche cubierto de 3,00 m.",
         scale: "Escala 1:25",
-        useful: "78,48 m²",
+        useful: "68,48 m²",
         svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_sur_salon_comedor_porche.svg",
         png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_sur_salon_comedor_porche.png",
-        rooms: ["PB-10 Salón Principal (20,80 m²)", "PB-11 Comedor (12,80 m²)", "PB-14 Porche Sur (38,40 m²)", "PB-09 Galería (6,48 m²)"]
+        rooms: ["PB-10 Salón Principal (18,24 m²)", "PB-11 Comedor (10,64 m²)", "PB-14 Porche Sur (33,60 m²)", "PB-09 Galería (6,00 m²)"]
       },
       {
         id: "plano_pb_zona_norte_acceso_despacho_bano",
         floor: "pb",
-        title: "PB Acceso Oeste · Garaje Cerrado, Porche Oeste, Mudroom, Hall, Baño y Despacho",
-        desc: "Garaje cerrado 2 coches + racks surf/bicis con paso en seco al Mudroom/Lavandería, acceso peatonal protegido por el Oeste con vista axial al claustro, baño bisagra y despacho Norte.",
+        title: "PB Acceso Sur/Oeste · Garaje Recto, Porche Vuelo, Mudroom, Hall, Baño y Despacho",
+        desc: "Garaje cerrado 2 coches (30,24 m²) con puerta doble al Sur (entrada 100 % recta desde vado SO), paso en seco al Mudroom/Lavandería, vuelo peatonal Iroko, baño bisagra y despacho Norte.",
         scale: "Escala 1:25",
-        useful: "78,88 m²",
+        useful: "69,16 m²",
         svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_norte_acceso_despacho_bano.svg",
         png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_norte_acceso_despacho_bano.png",
-        rooms: ["PB-01 Garaje Cerrado (32,48 m²)", "PB-02 Porche Oeste (3,60 m²)", "PB-13 Mudroom/Lav. (8,00 m²)", "PB-04 Hall (6,72 m²)", "PB-06 Baño PB (8,40 m²)", "PB-05 Despacho (13,20 m²)"]
+        rooms: ["PB-01 Garaje Cerrado (30,24 m²)", "PB-02 Porche Vuelo (2,10 m²)", "PB-13 Mudroom/Lav. (7,40 m²)", "PB-04 Hall (5,50 m²)", "PB-06 Baño PB (7,00 m²)", "PB-05 Despacho (10,92 m²)"]
       },
       {
         id: "plano_pb_zona_claustro_central_escalera",
         floor: "pb",
-        title: "PB Zona Central · Patio Claustro 3,20×3,20 m, Arce Japonés y Escalera Volada",
-        desc: "Corazón bioclimático ampliado: claustro abierto 3,20 × 3,20 m con Acer palmatum sobre tarima Iroko, galerías acristaladas y escalera volada de roble.",
+        title: "PB Zona Central · Patio Claustro 2,80×2,80 m, Arce Japonés y Escalera Volada",
+        desc: "Corazón bioclimático 1:1 en 735 m²: claustro abierto 2,80 × 2,80 m con Acer palmatum sobre tarima Iroko, galerías acristaladas y escalera volada de roble.",
         scale: "Escala 1:20",
-        useful: "25,84 m²",
+        useful: "22,38 m²",
         svg: "propuestas/compilador_agnostico/zonas/plano_pb_zona_claustro_central_escalera.svg",
         png: "propuestas/compilador_agnostico/zonas/plano_pb_zona_claustro_central_escalera.png",
-        rooms: ["PB-07 Patio Claustro (10,24 m²)", "PB-07B Galería Sur (3,84 m²)", "PB-12 Escalera Volada (5,28 m²)", "PB-09 Galería (6,48 m²)"]
+        rooms: ["PB-07 Patio Claustro (7,84 m²)", "PB-07B Galería Sur (3,92 m²)", "PB-12 Escalera Volada (4,62 m²)", "PB-09 Galería (6,00 m²)"]
       },
       {
         id: "plano_p1_zona_master_suite_este",
         floor: "p1",
-        title: "P1 Ala Este · Master Suite (14,4 m²), Vestidor (8,6 m²) y Baño Privado (8,6 m²)",
-        desc: "Suite Sureste de 31,68 m² totales con cama King centrada, paso diáfano 1,80 m al vestidor y baño privado con bañera hidromasaje, ducha y doble lavabo.",
+        title: "P1 Ala Este · Master Suite (13,4 m²), Vestidor (8,3 m²) y Baño Privado (8,3 m²)",
+        desc: "Suite Sureste de 30,00 m² totales con vistas al jardín Este (6,30 m) y valle Sur, cama King centrada, paso diáfano 1,70 m al vestidor y baño privado con bañera hidromasaje y ducha.",
         scale: "Escala 1:25",
-        useful: "31,68 m²",
+        useful: "30,00 m²",
         svg: "propuestas/compilador_agnostico/zonas/plano_p1_zona_master_suite_este.svg",
         png: "propuestas/compilador_agnostico/zonas/plano_p1_zona_master_suite_este.png",
-        rooms: ["PA-20 Dormitorio Matrimonio (14,40 m²)", "PA-21 Vestidor Suite (8,64 m²)", "PA-22 Baño Hidromasaje (8,64 m²)"]
+        rooms: ["PA-20 Dormitorio Matrimonio (13,44 m²)", "PA-21 Vestidor Suite (8,28 m²)", "PA-22 Baño Hidromasaje (8,28 m²)"]
       },
       {
         id: "plano_p1_zona_infantil_dormitorios_bano",
         floor: "p1",
-        title: "P1 Zona Sur · Dormitorios Gemelos (14,4 m²) y Baño Compartido Central",
-        desc: "Habitaciones infantiles 100 % gemelas de 3,00 × 4,80 m (+30 cm más anchas), baño central con doble lavabo 1,80 m, bañera infantil y ducha walk-in.",
+        title: "P1 Zona Sur · Dormitorios Gemelos (13,4 m²) y Baño Compartido Central",
+        desc: "Habitaciones infantiles 100 % gemelas de 2,80 × 4,80 m, baño central con doble lavabo 1,60 m, bañera infantil y ducha walk-in.",
         scale: "Escala 1:25",
-        useful: "43,20 m²",
+        useful: "40,32 m²",
         svg: "propuestas/compilador_agnostico/zonas/plano_p1_zona_infantil_dormitorios_bano.svg",
         png: "propuestas/compilador_agnostico/zonas/plano_p1_zona_infantil_dormitorios_bano.png",
-        rooms: ["PA-17 Dormitorio Niña (14,40 m²)", "PA-19 Baño Niños (14,40 m²)", "PA-18 Dormitorio Niño (14,40 m²)"]
+        rooms: ["PA-17 Dormitorio Niña (13,44 m²)", "PA-19 Baño Niños (13,44 m²)", "PA-18 Dormitorio Niño (13,44 m²)"]
       },
       {
         id: "plano_p1_zona_noroeste_multiusos_lectura",
         floor: "p1",
-        title: "P1 Zona Norte · Sala Multiusos / Cine (15,6 m²), Rincón Lectura y Escalera",
-        desc: "Sala polivalente ampliada sobre cubierta plana del garaje con dos sofás-cama, cine 100\" y escritorio NO, más mirador de lectura panorámico frente al claustro.",
+        title: "P1 Zona Norte · Sala Multiusos / Cine (13,7 m²), Rincón Lectura y Escalera",
+        desc: "Sala polivalente sobre cubierta vegetal del garaje con sofá-cama y cine 100\", más mirador de lectura panorámico frente al arce japonés del claustro.",
         scale: "Escala 1:25",
-        useful: "36,48 m²",
+        useful: "31,60 m²",
         svg: "propuestas/compilador_agnostico/zonas/plano_p1_zona_noroeste_multiusos_lectura.svg",
         png: "propuestas/compilador_agnostico/zonas/plano_p1_zona_noroeste_multiusos_lectura.png",
-        rooms: ["PA-25 Multiusos / Cine (15,56 m²)", "PA-16 Galería (9,80 m²)", "PA-07B Mirador Lectura (7,04 m²)", "PA-12 Escalera (4,08 m²)"]
+        rooms: ["PA-25 Multiusos / Cine (13,66 m²)", "PA-16 Galería (8,82 m²)", "PA-07B Mirador Lectura (5,60 m²)", "PA-12 Escalera (3,52 m²)"]
       }
     ];
 
     const FACHADAS = [
-      { title: "Conjunto Aéreo 1.300 m² · Vivienda Principal (900 m²) + Casa Alquiler (400 m² NO)", desc: "Vista aérea completa de las dos parcelas segregadas en el mismo lado del vial Oeste: Casa de Alquiler Compacta B+1 (133,20 m²) en el NO con muro Este ciego y seto alto separador frente a la Vivienda Principal (270,40 m²) con garaje cerrado, claustro y piscina.", img: "renders/coherentes/conjunto_aereo_dos_viviendas_1300m2.jpg" },
-      { title: "Casa de Alquiler 400 m² (NO) · Exterior B+1 (133,20 m² · 3D + Despacho)", desc: "Arquitectura hermana en blanco roto NCS S 0502-Y, zócalo de granito gallego, pérgola 2 coches + Wallbox VE en retranqueo Oeste, porche Sur de Iroko, jardín privado y fachada Este 100 % ciega para privacidad absoluta.", img: "renders/coherentes/casa_alquiler_400m2_exterior.jpg" },
-      { title: "Vista Aérea 3/4 · Parcela 900 m² (+ 400 m² Segregada NO)", desc: "Implantación de la vivienda principal sobre terreno llano con la parcela segregada NO reservada en verde: vial Oeste (12 m segregada + 13,21 m propios), carril al Garaje Cerrado, claustro en U con arce japonés, Porche Sur 3,20 m y piscina.", img: "renders/coherentes/vista_aerea_parcela_900m2.jpg" },
-      { title: "Fachada Oeste (Acceso Principal · Garaje Cerrado + Porche Oeste)", desc: "Garaje cerrado 2 coches (32,48 m²) con cubierta vegetal sedum y puerta seccional RAL 9005, porche peatonal Oeste con puerta pivotante Iroko, y muro ciego escudo del Salón TV 85\"-98\".", img: "renders/coherentes/fachada_oeste.jpg" },
-      { title: "Fachada Sur (Porche Techado 3,20 m, Piscina y 4 Piezas Sur)", desc: "Voladizo P1 1:1 con 4 ventanas simétricas (baño traslúcido central), correderas Cor Vision Plus, pasaplatos Barra Bar In-Out, churrasqueira de granito Sureste y piscina de 7,5×3,5 m.", img: "renders/coherentes/fachada_sur.jpg" },
-      { title: "Fachada Norte (Alzado Posterior Privado + Claustro en U)", desc: "Sin acceso principal (trasladado al Oeste): ventanas horizontales de Despacho (2,80 m) y Lavandería (1,60 m), cubierta vegetal del garaje al NO y copa del arce japonés entre las alas P1.", img: "renders/coherentes/fachada_norte.jpg" },
-      { title: "Fachada Este (Jardín Privado · Cocina Santos y Master Suite)", desc: "Ventana corrida de 3,60 m sobre bancada Santos, puerta de servicio Despensa al NE, dos ventanas simétricas en Vestidor/Baño Suite P1 y churrasqueira de granito al Sureste.", img: "renders/coherentes/fachada_este.jpg" }
+      { title: "Fachada Sur (Porche Techado 3,00 m, Piscina y 4 Piezas Sur)", desc: "Voladizo P1 1:1 con 4 ventanas simétricas (baño traslúcido central), correderas Cor Vision Plus, pasaplatos Barra Bar In-Out, churrasqueira de granito Sureste y piscina privada tras el seto frontal.", img: "renders/coherentes/fachada_sur.jpg" },
+      { title: "Fachada Oeste (Garaje Cerrado + Escudo Acústico Oeste)", desc: "Garaje cerrado 2 coches (30,24 m²) con cubierta vegetal sedum, porche peatonal Iroko y muro ciego escudo del Salón TV 85\"-98\" frente a edificaciones vecinas.", img: "renders/coherentes/fachada_oeste.jpg" },
+      { title: "Fachada Norte (Alzado Posterior Privado + Claustro en U)", desc: "Retranqueo Norte ≥ 3,20 m con ventanas horizontales de Despacho y Mudroom, cubierta vegetal del garaje al NO y copa del arce japonés entre las alas P1.", img: "renders/coherentes/fachada_norte.jpg" },
+      { title: "Fachada Este (Jardín Lateral 6,30 m · Cocina Santos y Master Suite)", desc: "Ventana corrida sobre bancada Santos, puerta de servicio Despensa al NE, dos ventanas simétricas en Vestidor/Baño Suite P1 y churrasqueira de granito al Sureste.", img: "renders/coherentes/fachada_este.jpg" }
     ];
 
     const PB_ROOMS = [
@@ -544,11 +525,9 @@
 
     async function loadInteractiveFloor(floor) {
       const map = {
-        site:        { btn: 'btn-floor-site',        svg: 'propuestas/compilador_agnostico/plano_implantacion_parcela_900m2.svg' },
-        pb:          { btn: 'btn-floor-pb',          svg: 'propuestas/compilador_agnostico/plano_planta_baja.svg' },
-        p1:          { btn: 'btn-floor-p1',          svg: 'propuestas/compilador_agnostico/plano_planta_alta.svg' },
-        alquiler_pb: { btn: 'btn-floor-alquiler_pb', svg: 'propuestas/alquiler_400m2/plano_planta_baja.svg' },
-        alquiler_p1: { btn: 'btn-floor-alquiler_p1', svg: 'propuestas/alquiler_400m2/plano_planta_alta.svg' }
+        site: { btn: 'btn-floor-site', svg: 'propuestas/compilador_agnostico/plano_implantacion_parcela_735m2_santa_cruz.svg' },
+        pb:   { btn: 'btn-floor-pb',   svg: 'propuestas/compilador_agnostico/plano_planta_baja.svg' },
+        p1:   { btn: 'btn-floor-p1',   svg: 'propuestas/compilador_agnostico/plano_planta_alta.svg' }
       };
       Object.entries(map).forEach(([k, v]) => {
         const el = document.getElementById(v.btn);

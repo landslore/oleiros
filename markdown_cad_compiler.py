@@ -1569,7 +1569,7 @@ class MarkdownCadRenderer:
         caj_h = 122
         caj_y = py + ph - caj_h - 10
         out.append(f'<rect x="{px + 10}" y="{caj_y}" width="{pw - 20}" height="{caj_h}" fill="#0f172a" stroke="#38bdf8" stroke-width="1.0" rx="4"/>')
-        out.append(f'<text x="{px + 22}" y="{caj_y + 20}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.0" font-weight="800">HOGAR OLEIROS · PARCELA 900 m² (ACCESO OESTE + GARAJE CERRADO)</text>')
+        out.append(f'<text x="{px + 22}" y="{caj_y + 20}" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.0" font-weight="800">HOGAR OLEIROS · PARCELA 735 m² SANTA CRUZ (ACCESO SUR + GARAJE CERRADO)</text>')
         title_text = self.zone_title if self.zone_title else self.topo.title.upper()
         out.append(f'<text x="{px + 22}" y="{caj_y + 35}" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="8.0" font-weight="700">{esc(title_text)}</text>')
         out.append(f'<text x="{px + 22}" y="{caj_y + 49}" fill="#fbbf24" font-family="monospace" font-size="6.8" font-weight="800">{esc(self.sheet_subtitle)}</text>')
@@ -1951,7 +1951,7 @@ def export_topology_to_dxf(topo: FloorTopology, dxf_path: str) -> bool:
     by = cy(max_y)
     bw, bh = 8.5, 4.2
     msp.add_lwpolyline([(bx, by), (bx+bw, by), (bx+bw, by+bh), (bx, by+bh)], close=True, dxfattribs={"layer": "07_CAJETIN", "color": 4})
-    add_text("HOGAR OLEIROS - PARCELA 900 m2 (ACCESO OESTE)", bx + 0.3, by + 3.6, 0.26, "07_CAJETIN", color=4, align=TextEntityAlignment.MIDDLE_LEFT)
+    add_text("HOGAR OLEIROS - PARCELA 735 m2 SANTA CRUZ (ACCESO SUR)", bx + 0.3, by + 3.6, 0.26, "07_CAJETIN", color=4, align=TextEntityAlignment.MIDDLE_LEFT)
     add_text(topo.title[:44], bx + 0.3, by + 2.9, 0.22, "07_CAJETIN", color=7, align=TextEntityAlignment.MIDDLE_LEFT)
     add_text(f"SUPERFICIE UTIL: {topo.total_useful_area:.2f} m2", bx + 0.3, by + 2.2, 0.20, "07_CAJETIN", color=3, align=TextEntityAlignment.MIDDLE_LEFT)
     add_text("ESCALA REAL 1:1 (1 UD = 1.00 METRO)", bx + 0.3, by + 1.5, 0.18, "07_CAJETIN", color=2, align=TextEntityAlignment.MIDDLE_LEFT)
@@ -2016,33 +2016,33 @@ ZONAS_CONFIG = {
     "plano_planta_baja": [
         {
             "id": "plano_pb_zona_este_cocina_bar_churrasqueira",
-            "title": "ZOOM ZONA ESTE: DESPENSA · COCINA SANTOS · BARRA BAR · CHURRASQUEIRA",
+            "title": "ZOOM ZONA ESTE: DESPENSA · COCINA SANTOS (18,0 m²) · BARRA BAR · CHURRASQUEIRA",
             "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
-            "crop_box": (13.40, 2.70, 18.20, 18.00),
+            "crop_box": (12.60, 2.70, 17.10, 17.20),
             "rooms": ["PB-08B", "PB-08", "PB-16", "PB-14"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_sur_salon_comedor_porche",
-            "title": "ZOOM ZONA SUR: SALÓN PANTALLA 85\"-98\" OESTE · COMEDOR · PORCHE 3,20 m",
+            "title": "ZOOM ZONA SUR: SALÓN PANTALLA 85\"-98\" OESTE · COMEDOR · PORCHE 3,00 m",
             "subtitle": "ZOOM DE ZONA 1:25 · DISTRIBUCIÓN Y MOBILIARIO DETALLADO",
-            "crop_box": (5.40, 10.00, 14.60, 18.00),
+            "crop_box": (5.00, 9.60, 13.60, 17.20),
             "rooms": ["PB-10", "PB-11", "PB-14", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_norte_acceso_despacho_bano",
-            "title": "ZOOM ACCESO OESTE: GARAJE CERRADO · PORCHE OESTE · MUDROOM · HALL · BAÑO · DESPACHO",
+            "title": "ZOOM ACCESO SUR/OESTE: GARAJE RECTO · PORCHE · MUDROOM · HALL · BAÑO · DESPACHO",
             "subtitle": "ZOOM DE ZONA 1:25 · LLEGADA EN SECO Y ESCUDO OESTE",
-            "crop_box": (-0.30, 2.60, 14.50, 11.00),
+            "crop_box": (-0.30, 2.60, 13.40, 10.60),
             "rooms": ["PB-01", "PB-02", "PB-04", "PB-05", "PB-06", "PB-13", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_pb_zona_claustro_central_escalera",
-            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO 3,20×3,20 m · ARCE JAPONÉS · ESCALERA VOLADA",
+            "title": "ZOOM ZONA CENTRAL: PATIO CLAUSTRO 2,80×2,80 m · ARCE JAPONÉS · ESCALERA VOLADA",
             "subtitle": "ZOOM DE ZONA 1:20 · BIOCLIMÁTICA Y NÚCLEO VERTICAL",
-            "crop_box": (8.30, 5.60, 14.60, 11.00),
+            "crop_box": (7.60, 5.40, 13.50, 10.50),
             "rooms": ["PB-07", "PB-07B", "PB-12", "PB-09"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         }
@@ -2050,25 +2050,25 @@ ZONAS_CONFIG = {
     "plano_planta_alta": [
         {
             "id": "plano_p1_zona_master_suite_este",
-            "title": "ZOOM P1 ALA ESTE: MASTER SUITE (14,4 m²) · VESTIDOR · BAÑO SUITE PRIVADO",
+            "title": "ZOOM P1 ALA ESTE: MASTER SUITE (13,4 m²) · VESTIDOR · BAÑO SUITE PRIVADO",
             "subtitle": "ZOOM DE ZONA 1:25 · SUITE PRINCIPAL SURESTE",
-            "crop_box": (13.60, 7.60, 18.20, 18.10),
+            "crop_box": (12.60, 7.00, 17.10, 17.30),
             "rooms": ["PA-20", "PA-21", "PA-22"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_p1_zona_infantil_dormitorios_bano",
-            "title": "ZOOM P1 ZONA SUR: DORMITORIOS GEMELOS (14,4 m²) · BAÑO COMPARTIDO CENTRAL",
+            "title": "ZOOM P1 ZONA SUR: DORMITORIOS GEMELOS (13,4 m²) · BAÑO COMPARTIDO CENTRAL",
             "subtitle": "ZOOM DE ZONA 1:25 · HABITACIONES JUNIOR Y BAÑO INFANTIL",
-            "crop_box": (5.40, 12.40, 15.20, 18.10),
+            "crop_box": (5.00, 11.60, 14.20, 17.30),
             "rooms": ["PA-17", "PA-18", "PA-19"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         },
         {
             "id": "plano_p1_zona_noroeste_multiusos_lectura",
-            "title": "ZOOM P1 ZONA NORTE: SALA MULTIUSOS (15,6 m²) · MIRADOR LECTURA · ESCALERA",
+            "title": "ZOOM P1 ZONA NORTE: SALA MULTIUSOS (13,7 m²) · MIRADOR LECTURA · ESCALERA",
             "subtitle": "ZOOM DE ZONA 1:25 · MULTIUSOS, SOFÁS-CAMA Y CLAUSTRO",
-            "crop_box": (5.40, 5.70, 14.60, 13.20),
+            "crop_box": (5.00, 5.50, 13.50, 12.50),
             "rooms": ["PA-16", "PA-07", "PA-07B", "PA-25", "PA-25B", "PA-12"],
             "layers": ["layer-cotas", "layer-mobiliario"]
         }

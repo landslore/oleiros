@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1180" width="1920" height="1180">
+<defs>
+  <pattern id="grid-site" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.5"/>
+  </pattern>
+</defs>
+<rect width="1920" height="1180" fill="#070b14"/>
+<rect x="24" y="24" width="1348" height="1132" fill="url(#grid-site)" stroke="#334155" stroke-width="1.2"/>
+<polygon points="200.6,900.8 1204.6,1006.3 1204.6,1167.5 200.6,1062.0" fill="#111827" stroke="#475569" stroke-width="1.3"/>
+<line x1="213.8" y1="982.8" x2="1191.4" y2="1085.5" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="10,8"/>
+<line x1="988.0" y1="994.1" x2="1067.2" y2="1002.5" stroke="#e2e8f0" stroke-width="4.2" opacity="0.85"/>
+<line x1="988.0" y1="1017.9" x2="1067.2" y2="1026.2" stroke="#e2e8f0" stroke-width="4.2" opacity="0.85"/>
+<line x1="988.0" y1="1041.7" x2="1067.2" y2="1050.0" stroke="#e2e8f0" stroke-width="4.2" opacity="0.85"/>
+<line x1="988.0" y1="1065.5" x2="1067.2" y2="1073.8" stroke="#e2e8f0" stroke-width="4.2" opacity="0.85"/>
+<line x1="988.0" y1="1089.2" x2="1067.2" y2="1097.6" stroke="#e2e8f0" stroke-width="4.2" opacity="0.85"/>
+<line x1="988.0" y1="1113.0" x2="1067.2" y2="1121.3" stroke="#e2e8f0" stroke-width="4.2" opacity="0.85"/>
+<text x="921.9" y="1125.1" fill="#fca5a5" font-family="monospace" font-size="9.5" font-weight="800" text-anchor="end" stroke="#070b14" stroke-width="2.5" paint-order="stroke">PASO DE CEBRA EXISTENTE (SE) ──►</text>
+<text x="637.9" y="1018.4" fill="#cbd5e1" font-family="monospace" font-size="11.5" font-weight="800" text-anchor="middle" transform="rotate(6 637.9 1018.4)">CARRETERA DE SANTA CRUZ A LAS PEDREIRAS (27,25 m)</text>
+<polygon points="200.6,419.5 311.6,419.5 311.6,842.2 200.6,842.2" fill="#1e293b" stroke="#64748b" stroke-width="1" stroke-dasharray="4,4" opacity="0.6"/>
+<text x="256.1" y="630.8" fill="#94a3b8" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(-90 256.1 630.8)">EDIF. ANTIGUAS VECINO OESTE</text>
+<polygon points="1098.9,551.6 1209.9,551.6 1209.9,789.3 1098.9,789.3" fill="#1e293b" stroke="#64748b" stroke-width="1" stroke-dasharray="4,4" opacity="0.6"/>
+<text x="1154.4" y="670.4" fill="#94a3b8" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(90 1154.4 670.4)">CHALET MODERNO VECINO ESTE</text>
+<polygon points="345.9,181.7 1021.4,236.2 1048.7,982.0 332.7,906.8" fill="#064e3b" fill-opacity="0.30" stroke="#10b981" stroke-width="2.5"/>
+<line x1="335.4" y1="774.9" x2="1043.4" y2="849.4" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6,5" opacity="0.75"/>
+<text x="847.9" y="818.3" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">Línea retranqueo frontal 5,00 m (Casa a 10–14 m)</text>
+<line x1="573.1" y1="921.5" x2="1040.8" y2="970.6" stroke="#22c55e" stroke-width="5.5" stroke-dasharray="3,6" stroke-linecap="round" opacity="0.9"/>
+<text x="808.3" y="922.4" fill="#4ade80" font-family="monospace" font-size="9.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2.5" paint-order="stroke">CIERRE GRANITO 0,6 m + SETO ALTO PRIVACIDAD (h = 1,9 m)</text>
+<polygon points="425.2,456.4 567.9,456.4 567.9,931.5 425.2,916.5" fill="#334155" fill-opacity="0.60" stroke="#94a3b8" stroke-width="1.2"/>
+<path d="M 553.3,927.3 L 553.3,482.9 L 566.5,474.9" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="6,4"/>
+<text x="493.9" y="683.7" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle" transform="rotate(-90 493.9 683.7)" stroke="#070b14" stroke-width="2.5" paint-order="stroke">ACCESO RECTO COCHES (5,4 m) ──►</text>
+<text x="496.5" y="961.0" fill="#38bdf8" font-family="monospace" font-size="9.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="2.5" paint-order="stroke">VADO MOTORIZADO SO (lejos paso cebra)</text>
+<polygon points="425.2,308.5 567.9,308.5 567.9,456.4 425.2,456.4" fill="#1e293b" stroke="#fb923c" stroke-width="2.2"/>
+<polygon points="528.2,456.4 567.9,456.4 567.9,493.4 528.2,493.4" fill="#78350f" fill-opacity="0.65" stroke="#fbbf24" stroke-width="1.5"/>
+<polygon points="567.9,308.5 863.8,308.5 863.8,593.8 567.9,593.8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.4"/>
+<polygon points="567.9,593.8 863.8,593.8 863.8,673.1 567.9,673.1" fill="#78350f" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.8"/>
+<polygon points="567.9,424.7 863.8,424.7 863.8,673.1 567.9,673.1" fill="none" stroke="#a855f7" stroke-width="1.7" stroke-dasharray="7,4"/>
+<polygon points="694.7,382.5 768.7,382.5 768.7,456.4 694.7,456.4" fill="#14532d" stroke="#4ade80" stroke-width="1.8"/>
+<polygon points="678.8,739.1 877.0,739.1 877.0,831.6 678.8,831.6" fill="#0284c7" fill-opacity="0.60" stroke="#38bdf8" stroke-width="2.0"/>
+<text x="496.5" y="378.5" fill="#fdba74" font-family="monospace" font-size="10.0" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">GARAJE CERRADO</text>
+<text x="496.5" y="392.5" fill="#fed7aa" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.5" paint-order="stroke">2 coches · 30,2 m²</text>
+<text x="715.8" y="481.2" fill="#e0f2fe" font-family="monospace" font-size="11.0" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">VIVIENDA B+1</text>
+<text x="715.8" y="495.2" fill="#7dd3fc" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.5" paint-order="stroke">PB 113,1 m² · P1 101,9 m²</text>
+<text x="731.7" y="415.5" fill="#bbf7d0" font-family="monospace" font-size="8.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">CLAUSTRO</text>
+<text x="731.7" y="429.5" fill="#86efac" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.5" paint-order="stroke">2,8×2,8 m</text>
+<text x="715.8" y="636.5" fill="#fde68a" font-family="monospace" font-size="9.8" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">PORCHE SUR 3,00 m (33,6 m²)</text>
+<text x="777.9" y="781.4" fill="#e0f2fe" font-family="monospace" font-size="9.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">PISCINA 7,5×3,5 m</text>
+<text x="777.9" y="795.4" fill="#bae6fd" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle" stroke="#070b14" stroke-width="2.5" paint-order="stroke">Sol Sur privado</text>
+<text x="715.8" y="263.6" fill="#86efac" font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle">Retranqueo Norte: 3,20 – 4,55 m (≥ 3,00 m OK)</text>
+<text x="951.0" y="485.5" fill="#86efac" font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle" transform="rotate(90 951.0 485.5)">JARDÍN ESTE ~6,30 m</text>
+<text x="683.7" y="177.2" fill="#fb923c" font-family="monospace" font-size="11.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">25,65 m (Norte)</text>
+<text x="1093.2" y="609.1" fill="#fb923c" font-family="monospace" font-size="11.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">28,25 m (Este)</text>
+<text x="281.2" y="544.2" fill="#fb923c" font-family="monospace" font-size="11.5" font-weight="800" text-anchor="middle" stroke="#070b14" stroke-width="3" paint-order="stroke">27,45 m (Oeste)</text>
+<circle cx="345.9" cy="181.7" r="4.5" fill="#fb923c" stroke="#070b14" stroke-width="1.4"/>
+<circle cx="1021.4" cy="236.2" r="4.5" fill="#fb923c" stroke="#070b14" stroke-width="1.4"/>
+<circle cx="1048.7" cy="982.0" r="4.5" fill="#fb923c" stroke="#070b14" stroke-width="1.4"/>
+<circle cx="332.7" cy="906.8" r="4.5" fill="#fb923c" stroke="#070b14" stroke-width="1.4"/>
+<circle cx="1280.0" cy="108.0" r="36" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+<polygon points="1280.0,80.0 1271.0,114.0 1280.0,106.0 1289.0,114.0" fill="#f97316"/>
+<text x="1280.0" y="70.0" fill="#f97316" font-family="monospace" font-size="14" font-weight="900" text-anchor="middle">N</text>
+<text x="1280.0" y="132.0" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">S</text>
+<text x="44" y="48" fill="#f8fafc" font-family="monospace" font-size="15.5" font-weight="800">PLANO DE IMPLANTACIÓN — PARCELA 735 m² SANTA CRUZ (CARRETERA A LAS PEDREIRAS · OLEIROS)</text>
+<text x="44" y="66" fill="#94a3b8" font-family="monospace" font-size="11">SOLAR LIMPIO (210k €) · ACCESO SUR RECTO A GARAJE NO · JARDÍN PRIVADO SUR (10–11,2 m) + PISCINA</text>
+<rect x="1384.0" y="24.0" width="512.0" height="1132.0" fill="#0b1120" stroke="#334155" stroke-width="1.2"/>
+<rect x="1384.0" y="24.0" width="512.0" height="34" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<text x="1400.0" y="46.0" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="800">CUADRO URBANÍSTICO — SANTA CRUZ 735 m² (ORD. 2B)</text>
+<text x="1400.0" y="86.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">PARCELA URBANA LIMPIA</text>
+<text x="1880.0" y="86.0" fill="#f8fafc" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">735,00 m² (polígono 732.4 m²)</text>
+<line x1="1398.0" y1="95.0" x2="1882.0" y2="95.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="114.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Precio Solar / Demoliciones</text>
+<text x="1880.0" y="114.0" fill="#4ade80" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">210.000 € · 0 € derribos</text>
+<line x1="1398.0" y1="123.0" x2="1882.0" y2="123.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="142.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Frente Vial Sur (Carretera)</text>
+<text x="1880.0" y="142.0" fill="#cbd5e1" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">27,25 m (Paso cebra en SE)</text>
+<line x1="1398.0" y1="151.0" x2="1882.0" y2="151.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="170.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Linderos (O / E / N)</text>
+<text x="1880.0" y="170.0" fill="#cbd5e1" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">27,45 m / 28,25 m / 25,65 m</text>
+<line x1="1398.0" y1="179.0" x2="1882.0" y2="179.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="198.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Ocupación Máx. PB (20%)</text>
+<text x="1880.0" y="198.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">147,00 m² legales en PB</text>
+<line x1="1398.0" y1="207.0" x2="1882.0" y2="207.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="226.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">  · PB Vivienda Cerrada</text>
+<text x="1880.0" y="226.0" fill="#e0f2fe" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">113,12 m² (11,2×10,8 - claustro)</text>
+<line x1="1398.0" y1="235.0" x2="1882.0" y2="235.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="254.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">  · PB Garaje Cerrado</text>
+<text x="1880.0" y="254.0" fill="#fdba74" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">30,24 m² (5,40×5,60 m · 2 coches)</text>
+<line x1="1398.0" y1="263.0" x2="1882.0" y2="263.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="282.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">  · TOTAL OCUPACIÓN PB</text>
+<text x="1880.0" y="282.0" fill="#4ade80" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">143,36 m² (19,50 % ≤ 20 %) OK</text>
+<line x1="1398.0" y1="291.0" x2="1882.0" y2="291.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="310.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Edificabilidad Máx. (0,35)</text>
+<text x="1880.0" y="310.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">257,25 m² legales B+1</text>
+<line x1="1398.0" y1="319.0" x2="1882.0" y2="319.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="338.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">  · Planta Alta P1</text>
+<text x="1880.0" y="338.0" fill="#d8b4fe" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">101,92 m² (4 piezas Sur 2,80 m)</text>
+<line x1="1398.0" y1="347.0" x2="1882.0" y2="347.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="366.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">  · TOTAL CONSTRUIDO B+1</text>
+<text x="1880.0" y="366.0" fill="#38bdf8" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">245,28 m² (0,334 ≤ 0,350) OK</text>
+<line x1="1398.0" y1="375.0" x2="1882.0" y2="375.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="394.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Porche Sur Techado</text>
+<text x="1880.0" y="394.0" fill="#fde68a" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">33,60 m² (11,20 × 3,00 m)</text>
+<line x1="1398.0" y1="403.0" x2="1882.0" y2="403.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="422.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Patio Claustro 1:1</text>
+<text x="1880.0" y="422.0" fill="#86efac" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">7,84 m² (2,80 × 2,80 m abierto)</text>
+<line x1="1398.0" y1="431.0" x2="1882.0" y2="431.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="450.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Jardín Privado Sur + Este</text>
+<text x="1880.0" y="450.0" fill="#4ade80" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">~310 m² continuos + Piscina</text>
+<line x1="1398.0" y1="459.0" x2="1882.0" y2="459.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="478.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Retranqueo Frontal Sur</text>
+<text x="1880.0" y="478.0" fill="#4ade80" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">10,0 – 14,2 m (≥ 5,00 m OK)</text>
+<line x1="1398.0" y1="487.0" x2="1882.0" y2="487.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="506.0" fill="#94a3b8" font-family="monospace" font-size="10.5" font-weight="700">Retranqueos (N / O / E)</text>
+<text x="1880.0" y="506.0" fill="#4ade80" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="end">≥ 3,20 m / ≥ 3,15 m / ~6,30 m OK</text>
+<line x1="1398.0" y1="515.0" x2="1882.0" y2="515.0" stroke="#1e293b" stroke-width="0.8"/>
+<text x="1400.0" y="556.0" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="800">LEYENDA DE IMPLANTACIÓN</text>
+<rect x="1400.0" y="570.0" width="18" height="12" fill="#064e3b" stroke="#10b981" stroke-width="1.6"/>
+<text x="1428.0" y="580.0" fill="#cbd5e1" font-family="monospace" font-size="10">Parcela 735 m² Santa Cruz — Orientación Sur franca</text>
+<rect x="1400.0" y="596.0" width="18" height="12" fill="#1e293b" stroke="#fb923c" stroke-width="1.6"/>
+<text x="1428.0" y="606.0" fill="#cbd5e1" font-family="monospace" font-size="10">Garaje Cerrado PB-01 (entrada 100 % recta desde vado SO)</text>
+<rect x="1400.0" y="622.0" width="18" height="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+<text x="1428.0" y="632.0" fill="#cbd5e1" font-family="monospace" font-size="10">Vivienda PB (113,12 m²) + Claustro 2,80×2,80 m</text>
+<rect x="1400.0" y="648.0" width="18" height="12" fill="none" stroke="#a855f7" stroke-width="1.6"/>
+<text x="1428.0" y="658.0" fill="#cbd5e1" font-family="monospace" font-size="10">Proyección Planta Alta P1 (+3,15 m · vuela 1:1 Porche Sur)</text>
+<rect x="1400.0" y="674.0" width="18" height="12" fill="#78350f" stroke="#f59e0b" stroke-width="1.6"/>
+<text x="1428.0" y="684.0" fill="#cbd5e1" font-family="monospace" font-size="10">Porche Sur 3,00 m (33,6 m²) + Churrasqueira SE</text>
+<rect x="1400.0" y="700.0" width="18" height="12" fill="#0284c7" stroke="#38bdf8" stroke-width="1.6"/>
+<text x="1428.0" y="710.0" fill="#cbd5e1" font-family="monospace" font-size="10">Piscina Salina 7,5×3,5 m soleada al Sur</text>
+<rect x="1400.0" y="726.0" width="18" height="12" fill="#14532d" stroke="#22c55e" stroke-width="1.6"/>
+<text x="1428.0" y="736.0" fill="#cbd5e1" font-family="monospace" font-size="10">Cierre granito 0,6 m + seto alto privacidad a carretera Sur</text>
+<rect x="1398.0" y="780.0" width="484.0" height="150" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<text x="1410.0" y="802.0" fill="#38bdf8" font-family="monospace" font-size="10.5" font-weight="800">CLAVES ARQUITECTÓNICAS (CALLE AL SUR)</text>
+<text x="1410.0" y="826.0" fill="#e2e8f0" font-family="monospace" font-size="9.6">1. Casa retranqueada al Norte: 10–11,2 m de jardín Sur privado.</text>
+<text x="1410.0" y="846.0" fill="#e2e8f0" font-family="monospace" font-size="9.6">2. Vado en esquina SO lejos del paso de cebra existente en SE.</text>
+<text x="1410.0" y="866.0" fill="#e2e8f0" font-family="monospace" font-size="9.6">3. Entrada 100 % recta a Garaje Cerrado sin cruzar el jardín.</text>
+<text x="1410.0" y="886.0" fill="#e2e8f0" font-family="monospace" font-size="9.6">4. Garaje + Salón ciego Oeste escudan los galpones vecinos.</text>
+<text x="1410.0" y="906.0" fill="#e2e8f0" font-family="monospace" font-size="9.6">5. Solar limpio (0 € derribo/segregación) + vistas valle Sur.</text>
+<rect x="1398.0" y="1070" width="484.0" height="74" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+<text x="1410.0" y="1094" fill="#f8fafc" font-family="monospace" font-size="11.5" font-weight="900">HOGAR OLEIROS — SANTA CRUZ 735 m² (PEDREIRAS)</text>
+<text x="1410.0" y="1114" fill="#94a3b8" font-family="monospace" font-size="9.8">Rama: feature/parcela-santa-cruz-pedreiras-735m2 · B+1 + Garaje</text>
+<text x="1410.0" y="1132" fill="#34d399" font-family="monospace" font-size="9.8" font-weight="700">SSOT: espacios/IMPLANTACION_PARCELA_735M2_SANTA_CRUZ.md</text>
+</svg>
